@@ -1,0 +1,24 @@
+{"title":"How your eye sees","beats":[
+{"say":"Your eye is a hollow ball that works much like a camera.","marks":[
+ {"kind":"model","id":"eye","parts":[
+  {"id":"globe","solid":"ball","size":[6,6,6],"material":"matte","tint":"white","hollow":0.92},
+  {"id":"iris","solid":"patch","on":"globe","tint":"blue","outline":[[0,28],[20,20],[28,0],[20,-20],[0,-28],[-20,-20],[-28,0],[-20,20]]},
+  {"id":"pupil","solid":"patch","on":"globe","tint":"black","outline":[[0,12],[8.5,8.5],[12,0],[8.5,-8.5],[0,-12],[-8.5,-8.5],[-12,0],[-8.5,8.5]]},
+  {"id":"cornea","solid":"ball","size":[3.4,3.4,1.8],"at":[0,0,2.6],"material":"glass","tint":"white"}
+ ],"view":{"turn":35,"tilt":10}}]},
+{"say":"Light enters through the clear cornea and the dark opening called the pupil.","marks":[
+ {"kind":"change","target":"eye","parts":[
+  {"id":"cornea","label":"cornea"},
+  {"id":"beam","solid":"arrow","from":[0,0,9],"to":[0,0,3.7],"thick":0.18,"material":"glow","tint":"yellow","label":"light"}],"view":{"turn":60,"tilt":8}}]},
+{"say":"Just behind it, a soft lens bends the light to a sharp point.","marks":[
+ {"kind":"change","target":"eye","parts":[
+  {"id":"globe","cut":180},
+  {"id":"lens","solid":"ball","size":[2.2,2.2,1],"at":[0,0,1.8],"material":"glass","tint":"teal","label":"lens"},
+  {"solid":"pipe","points":[[0,0.7,3.4],[0,0.75,1.8],[0,0,-2.7]],"thick":0.08,"material":"glow","tint":"yellow"},
+  {"solid":"pipe","points":[[0,-0.7,3.4],[0,-0.75,1.8],[0,0,-2.7]],"thick":0.08,"material":"glow","tint":"yellow"}],
+  "view":{"turn":90,"tilt":8}}]},
+{"say":"The retina at the back turns that picture into signals for the optic nerve.","marks":[
+ {"kind":"change","target":"eye","highlight":["retina","nerve"],"parts":[
+  {"id":"retina","solid":"turned","axis":"-z","profile":[[2.6,0.6],[2.3,1.4],[1.6,2.2],[0.8,2.6],[0,2.7]],"curved":true,"material":"matte","tint":"red","cut":180,"label":"retina"},
+  {"id":"nerve","solid":"pipe","points":[[0,-0.3,-2.8],[0,-0.7,-4],[0,-0.8,-5.5]],"curved":true,"thick":0.8,"material":"matte","tint":"orange","label":"optic nerve"}]}]}
+]}

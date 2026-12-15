@@ -1,0 +1,128 @@
+/* The HUD's look, from the native HUD it carries on: gold on near-black, Avenir Next, letter-spaced
+   capitals. Every colour comes from here. */
+:root {
+  --bg: transparent;
+  /* Rows, then what sits on them, then what the pointer is over. */
+  --surface: #0b0b0a;
+  --surface-raised: #11110f;
+  --surface-strong: #1f1c11;
+  --panel-strong: #11110f;
+  --panel-fill: rgb(5 5 5 / 0.97);
+  --border: #716022;
+  --border-soft: #3b3217;
+  --border-faint: rgb(181 166 111 / 0.3);
+  --border-strong: #c9a227;
+  --text: #e6d8a5;
+  --text-strong: #f0e5bb;
+  --muted: #b5a66f;
+  --dim: #a09466;
+  --gold: #c9a227;
+  --gold-hot: #e0bc3d;
+  --glow: rgb(201 162 39 / 0.34);
+  --glow-soft: rgb(201 162 39 / 0.12);
+  --bg-hover: #1f1c11;
+  --bg-elevated: #0f0e0a;
+  --bg-muted: var(--surface-strong);
+  --popover: var(--bg-elevated);
+  --card: var(--bg-elevated);
+  /* Menus and what floats over the panels. */
+  --overlay-fill: linear-gradient(135deg, #1a170b, #0d0d0b);
+  --overlay-shadow: 0 9px 30px rgb(0 0 0 / 0.6);
+  --dialog-dim: rgb(0 0 0 / 0.55);
+  --viewer-dim: rgb(0 0 0 / 0.9);
+  --accent: #c9a227;
+  --accent-foreground: #140f00;
+  --accent-hover: #e0bc3d;
+  --ring: #b5a66f;
+  --media-bg: #000000;
+  --media-foreground: #ffffff;
+  --media-veil: rgb(17 17 15 / 0.88);
+  /* Needs the user, failed, refused; and done, allowed. */
+  --danger: #e8756d;
+  --danger-line: #da564f;
+  --danger-fill: rgb(92 34 31 / 0.16);
+  --danger-fill-hover: rgb(92 34 31 / 0.4);
+  --ok: #46bc74;
+  --ok-fill: rgb(30 102 61 / 0.14);
+  --ok-fill-hover: rgb(30 102 61 / 0.34);
+  --code-bg: #080807;
+  --font: "Avenir Next", Avenir, "Century Gothic", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs: 11.5px;
+  --text-sm: 13px;
+  --radius-sm: 7px;
+  --radius-md: 8px;
+  --radius-row: 9px;
+  --radius-xl: 11px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 6px rgb(0 0 0 / 0.5);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-7: 32px;
+  --cursor-action: pointer;
+  --duration-fast: 100ms;
+  --duration-normal: 180ms;
+  --duration-slow: 300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --body-size: 14px;
+  /* The space between a message's blocks: one line of its text. */
+  --chat-block-gap: 12px;
+  --code-size: 12px;
+  --line-height: 1.45;
+  /* From the window's edge to the panels. */
+  --gap: 12px;
+  /* Between panels that share a side. */
+  --panel-gap: 20px;
+  --panel-width: 440px;
+  /* The upper panel on each side, so the lower ones start level with each other. */
+  --upper-panel-height: 228px;
+  /* What the panel's outline keeps clear of its content. */
+  --panel-inset: 22px;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  /* Only inner panes scroll; the root must also reject focus-driven scrolling. */
+  overflow: clip;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  color: var(--text);
+  font: 500 var(--body-size) / var(--line-height) var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--border-soft);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border);
+}
+
+::selection {
+  background: rgb(201 162 39 / 0.32);
+}

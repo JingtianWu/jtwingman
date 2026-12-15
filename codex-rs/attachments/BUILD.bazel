@@ -1,0 +1,17 @@
+load("//:defs.bzl", "codex_rust_crate")
+
+filegroup(
+    name = "workbook_fixtures",
+    srcs = glob(["tests/fixtures/**"]),
+    visibility = ["//codex-rs/core:__pkg__"],
+)
+
+codex_rust_crate(
+    name = "attachments",
+    compile_data = glob(["tests/fixtures/**"]) + [
+        "//codex-rs/utils/pdf:tests/fixtures/long.pdf",
+        "//codex-rs/utils/pdf:tests/fixtures/mixed.pdf",
+        "//codex-rs/utils/pdf:tests/fixtures/scanned.pdf",
+    ],
+    crate_name = "codex_attachments",
+)

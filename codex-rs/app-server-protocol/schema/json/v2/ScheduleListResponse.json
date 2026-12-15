@@ -1,0 +1,203 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "ScheduleRunStatus": {
+      "enum": [
+        "ok",
+        "error"
+      ],
+      "type": "string"
+    },
+    "ScheduleTiming": {
+      "description": "When a schedule runs; times in Unix seconds.",
+      "oneOf": [
+        {
+          "description": "Once.",
+          "properties": {
+            "at": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "at"
+              ],
+              "title": "AtScheduleTimingType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "at",
+            "type"
+          ],
+          "title": "AtScheduleTiming",
+          "type": "object"
+        },
+        {
+          "description": "Repeatedly, `everySeconds` apart.",
+          "properties": {
+            "everySeconds": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "every"
+              ],
+              "title": "EveryScheduleTimingType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "everySeconds",
+            "type"
+          ],
+          "title": "EveryScheduleTiming",
+          "type": "object"
+        },
+        {
+          "description": "A cron expression in an IANA time zone (the user's when none).",
+          "properties": {
+            "expr": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "cron"
+              ],
+              "title": "CronScheduleTimingType",
+              "type": "string"
+            },
+            "tz": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "expr",
+            "type"
+          ],
+          "title": "CronScheduleTiming",
+          "type": "object"
+        }
+      ]
+    },
+    "ScheduledJob": {
+      "description": "Something JT runs on a schedule: a watch, a reminder or a task.",
+      "properties": {
+        "createdAt": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/ScheduledJobKind"
+        },
+        "lastError": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastRunAt": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "lastStatus": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ScheduleRunStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "description": "The schedule in the user's words.",
+          "type": "string"
+        },
+        "nextRunAt": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "timing": {
+          "$ref": "#/definitions/ScheduleTiming"
+        },
+        "updatedAt": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "createdAt",
+        "enabled",
+        "id",
+        "kind",
+        "name",
+        "timing",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "ScheduledJobKind": {
+      "oneOf": [
+        {
+          "description": "A watch: a check JT runs with no model call.",
+          "enum": [
+            "watch"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A reminder: the user's words, told back with no model call.",
+          "enum": [
+            "reminder"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A task: background work JT starts at the time.",
+          "enum": [
+            "task"
+          ],
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "properties": {
+    "data": {
+      "description": "The data folder's schedules, the soonest to run first; those that will not run last.",
+      "items": {
+        "$ref": "#/definitions/ScheduledJob"
+      },
+      "type": "array"
+    },
+    "nextCursor": {
+      "description": "Opaque cursor to pass to the next call to continue after the last item. If None, there are no more items to return.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "data"
+  ],
+  "title": "ScheduleListResponse",
+  "type": "object"
+}

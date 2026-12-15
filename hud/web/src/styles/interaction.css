@@ -1,0 +1,31 @@
+/* Keep page text and document links selectable, including anchors with button
+   roles; suppress accidental drag selections on controls and navigation. */
+button,
+select,
+summary,
+[role="button"]:not(a),
+[role="tab"],
+.btn,
+.settings-row--toggle,
+.sidebar,
+.settings-sidebar {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable]:not([contenteditable="false"]) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 1.5px solid var(--ring);
+  outline-offset: 1px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}

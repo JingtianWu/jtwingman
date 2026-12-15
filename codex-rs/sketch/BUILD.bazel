@@ -1,0 +1,10 @@
+load("//:defs.bzl", "codex_rust_crate")
+
+codex_rust_crate(
+    name = "sketch",
+    compile_data = glob([
+        "fixtures/**",
+        "lessons/**",
+    ]),
+    crate_name = "codex_sketch",
+)

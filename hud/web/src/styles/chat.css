@@ -1,0 +1,1502 @@
+/* =============================================
+   RIGHT PANEL (JT)
+   ============================================= */
+jt-right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--panel-gap);
+  width: var(--panel-width);
+}
+
+.chat-section {
+  flex: 1 1 0;
+}
+
+/* The connection, while there is something to say about it. */
+.status {
+  flex: none;
+  margin-top: 6px;
+  color: var(--dim);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* JT: a voice problem replaces the status line while it lasts. */
+.status--problem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--danger-line) 72%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--danger-fill);
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+
+.status--problem > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+jt-chat {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.chat-empty {
+  color: var(--dim);
+  padding: 32px 0;
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* =============================================
+   THREAD
+   ============================================= */
+.chat {
+  --chat-thread-max-width: 48rem;
+  --chat-thread-gutter: 0px;
+  --chat-composer-side-inset: 0px;
+  --chat-composer-bottom-gap: 0px;
+  --chat-thread-side-inset: 0px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+/* Chat thread - scrollable middle section, transparent */
+.chat-thread {
+  --chat-thread-padding-top: 14px;
+  --chat-thread-padding-bottom: 6px;
+
+  flex: 1 1 0;
+  /* Always scrolling, so its thin bar never moves the messages. */
+  overflow-y: scroll;
+  overflow-x: hidden;
+  overflow-anchor: none;
+  -webkit-user-select: text;
+  user-select: text;
+  /* The scroller sits in the panel's margin, so the messages keep the panel's full width. */
+  margin-inline-end: -12px;
+  padding: var(--chat-thread-padding-top) 6px var(--chat-thread-padding-bottom) 0;
+  min-height: 0;
+  background: transparent;
+}
+
+.chat-thread:focus-visible {
+  outline: none;
+}
+
+.chat-thread-inner {
+  position: relative;
+  width: calc(100% - 2 * var(--chat-thread-gutter) - 2 * var(--chat-thread-side-inset));
+  max-width: var(--chat-thread-max-width);
+  margin-inline: auto;
+  transition-property: none;
+}
+
+.chat-text {
+  font-size: var(--body-size);
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* =============================================
+   HISTORY BOUNDARY
+   ============================================= */
+.chat-history-sentinel {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  min-height: 1px;
+  pointer-events: none;
+}
+
+.chat-history-boundary {
+  display: flex;
+  overflow: hidden;
+  height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.chat-history-boundary__line {
+  position: relative;
+  flex: 1 1 0;
+  height: 1px;
+  overflow: hidden;
+  background: var(--border);
+  opacity: 0.9;
+}
+
+/* Loading "comet": a soft accent sweep converging on the label from both rules. */
+.chat-history-boundary__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.chat-history-boundary--loading .chat-history-boundary__line::after {
+  opacity: 1;
+  animation: chat-history-comet 1.2s ease-in-out infinite;
+}
+
+.chat-history-boundary--loading .chat-history-boundary__line:last-child::after {
+  animation-direction: reverse;
+}
+
+@keyframes chat-history-comet {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-history-boundary--loading .chat-history-boundary__line::after {
+    animation: none;
+  }
+}
+
+.chat-history-boundary__action {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.chat-history-boundary__action:not(:disabled):hover {
+  color: var(--text);
+}
+
+/* =============================================
+   GROUPED CHAT LAYOUT
+   ============================================= */
+.chat-group {
+  --chat-avatar-column: 40px;
+  --chat-avatar-gap: 10px;
+  --chat-avatar-gutter: calc(var(--chat-avatar-column) + var(--chat-avatar-gap));
+  --chat-message-column-max: 300px;
+  --chat-run-block-gap: 8px;
+  --chat-turn-gap: 22px;
+  display: flex;
+  gap: var(--chat-avatar-gap);
+  align-items: flex-start;
+  padding-bottom: var(--chat-turn-gap);
+  margin-inline: 0;
+}
+
+/* User messages on right */
+.chat-group.user {
+  --chat-user-content-align: end;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+
+.chat-group-messages {
+  --chat-message-type-boundary-gap: var(--space-1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  width: 100%;
+  max-width: var(--chat-message-column-max);
+  min-width: 0;
+}
+
+/* Content follows the same side as the participant's bubble. */
+.chat-group.user .chat-group-messages {
+  align-items: var(--chat-user-content-align);
+}
+
+/* Minimal Bubble Design - dynamic width based on content */
+.chat-bubble {
+  position: relative;
+  display: block;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  background: var(--surface-raised);
+  border-radius: var(--radius-md);
+  padding: 8px 13px;
+  box-shadow: none;
+  transition: border-color var(--duration-fast) ease-out;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* A reply takes all the room beside its tile. */
+.chat-group.assistant {
+  --chat-message-column-max: calc(100% - var(--chat-avatar-gutter));
+}
+
+/* What was done between the messages lines up with the replies. */
+.chat-group.tool {
+  --chat-message-column-max: 100%;
+  padding-inline-start: var(--chat-avatar-gutter);
+  padding-bottom: 12px;
+}
+
+.chat-group__tile {
+  grid-column: var(--chat-group-avatar-column);
+  grid-row: 1;
+  align-self: start;
+}
+
+.chat-group.chat-group--with-footer {
+  --chat-group-avatar-column: 1;
+  --chat-group-content-column: 2;
+  display: grid;
+  grid-template-columns: var(--chat-avatar-column) minmax(0, var(--chat-message-column-max));
+  grid-template-rows: auto minmax(var(--chat-turn-gap), auto);
+  gap: 0 var(--chat-avatar-gap);
+  justify-content: start;
+  padding-bottom: 0;
+}
+
+.chat-group.user.chat-group--with-footer {
+  --chat-group-avatar-column: 2;
+  --chat-group-content-column: 1;
+  grid-template-columns: minmax(0, var(--chat-message-column-max)) var(--chat-avatar-column);
+  justify-content: end;
+}
+
+.chat-group.chat-group--with-footer > .chat-group-messages {
+  grid-column: var(--chat-group-content-column);
+  grid-row: 1;
+  /* A one-line message sits level with its tile. */
+  justify-content: center;
+  min-height: 40px;
+  max-width: none;
+}
+
+/* A reply with code or a table takes the panel's full width, under its tile. */
+.chat-group.assistant.chat-group--with-footer:has(.code-block-wrapper, .markdown-table, .chat-text table) {
+  --chat-group-content-column: 1 / -1;
+  grid-template-columns: var(--chat-avatar-column) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(var(--chat-turn-gap), auto);
+
+  > .chat-group-messages {
+    grid-row: 2;
+    margin-top: 8px;
+  }
+
+  > .chat-group-footer {
+    grid-row: 3;
+  }
+}
+
+.chat-group.chat-group--with-footer > .chat-group-footer {
+  grid-column: var(--chat-group-content-column);
+  grid-row: 2;
+  max-width: none;
+}
+
+.chat-group.user .chat-group-footer {
+  justify-content: flex-end;
+}
+
+/* Footer at bottom of a message group (time and actions). It stays in flow while
+   visually hidden so wrapped controls keep their room. */
+.chat-group-footer {
+  display: flex;
+  align-self: stretch;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 22px;
+  opacity: var(--chat-footer-disclosure-opacity, 0);
+  pointer-events: var(--chat-footer-disclosure-pointer-events, none);
+  transition: opacity 120ms ease-out;
+}
+
+.chat-group:hover .chat-group-footer,
+.chat-group:focus-within .chat-group-footer {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chat-group-footer__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chat-group-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.chat-group-footer-actions {
+  flex: 0 0 auto;
+}
+
+.chat-group.user .chat-group-footer-actions,
+.chat-group.assistant .chat-group-footer-actions {
+  justify-content: flex-start;
+  margin-left: 0;
+}
+
+/* Icons sit at the outer edge on both sides: after the time on the right, before it on the left. */
+.chat-group.assistant .chat-group-footer-actions {
+  order: -1;
+}
+
+
+.chat-group-timestamp {
+  font-size: 11px;
+  color: var(--dim);
+  line-height: 1.2;
+}
+
+/* ── Group footer action buttons ── */
+.chat-group-footer-actions button,
+.chat-group-footer .chat-send-status__action,
+.chat-message-actions-row button,
+.chat-comment-preview__actions button {
+  background: none;
+  border: none;
+  padding: 3px;
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  transition:
+    opacity 120ms ease-out,
+    color 120ms ease-out,
+    background 120ms ease-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-group-footer-actions button,
+.chat-group-footer .chat-send-status__action {
+  opacity: var(--chat-footer-disclosure-opacity, 0);
+  pointer-events: var(--chat-footer-disclosure-pointer-events, none);
+}
+
+.chat-group:hover .chat-group-footer-actions button {
+  opacity: 0.6;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .chat-group:focus-within .chat-group-footer-actions button {
+    opacity: 0.6;
+    pointer-events: auto;
+  }
+}
+
+.chat-group:hover .chat-group-footer-actions button:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.chat-group-footer-actions button:hover {
+  opacity: 1 !important;
+  background: transparent;
+  color: var(--accent);
+}
+
+.chat-group-footer-actions button svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chat-copy-btn {
+  color: var(--muted);
+}
+
+.chat-group:has([data-copy-feedback]:not([hidden])) {
+  --chat-footer-disclosure-opacity: 1;
+  --chat-footer-disclosure-pointer-events: auto;
+}
+
+.chat-copy-btn__icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  position: relative;
+}
+
+.chat-copy-btn__icon-copy,
+.chat-copy-btn__icon-check {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 150ms ease;
+}
+
+.chat-copy-btn__icon-check,
+.chat-copy-btn[data-copy-state="copied"] .chat-copy-btn__icon-copy {
+  opacity: 0;
+}
+
+.chat-copy-btn[data-copy-state="copied"] .chat-copy-btn__icon-check {
+  opacity: 1;
+}
+
+.chat-copy-btn[data-copy-state="copying"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chat-copy-btn[data-copy-state="error"] {
+  color: var(--danger);
+}
+
+.chat-copy-btn[data-copy-state="copied"],
+.chat-group .chat-group-footer-actions button[data-copy-state="copied"] {
+  opacity: 1;
+  color: var(--text);
+}
+
+/* The check is the visible confirmation; retain the live status for assistive
+   technology and the footer's transient-feedback disclosure. */
+.chat-group .chat-copy-btn[data-copy-state="copied"] + [data-copy-feedback] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.chat-bubble:hover {
+  border-color: var(--border);
+}
+
+/* What the user said is quieter than JT's answer. */
+.chat-group.user .chat-bubble {
+  --chat-bubble-background: var(--surface-raised);
+  background: var(--chat-bubble-background);
+}
+
+.chat-group.user .chat-text {
+  color: var(--muted);
+}
+
+/* =============================================
+   SCROLL TO BOTTOM
+   ============================================= */
+/* The zero-height anchor keeps the affordance out of the flex flow so showing
+   it never shrinks the transcript or moves the composer. */
+.chat-scroll-to-bottom-wrap {
+  position: relative;
+  align-self: stretch;
+  height: 0;
+  flex: 0 0 0;
+  z-index: 10;
+}
+
+/* A tab on the panel's edge, as the collapse tab is on the other: in the margin beside the messages,
+   never over them. */
+.chat-scroll-to-bottom {
+  position: absolute;
+  right: calc(-1 * var(--panel-inset));
+  bottom: 4px;
+  display: grid;
+  width: 16px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+  background: var(--surface);
+  color: var(--gold-hot);
+  cursor: pointer;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    visibility 0s linear var(--duration-normal);
+}
+
+.chat-scroll-to-bottom[data-visible="true"] {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.chat-scroll-to-bottom:hover {
+  border-color: var(--muted);
+  background: var(--bg-hover);
+}
+
+.chat-scroll-to-bottom svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* =============================================
+   COMPOSER
+   ============================================= */
+.agent-chat__input {
+  --chat-composer-surface: var(--surface-raised);
+  --chat-composer-editor-inset-inline: 13px;
+  --chat-composer-editor-inset-block: 9px;
+  --chat-composer-editor-size: 14px;
+  --chat-composer-editor-line: 20px;
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Attach, the field and Send; the tiles stay on the field's last line as it grows. */
+.agent-chat__composer-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 12px;
+}
+
+.agent-chat__composer-combobox {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--chat-composer-surface);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.agent-chat__composer-combobox:focus-within {
+  border-color: var(--gold);
+}
+
+.agent-chat__composer-combobox > :is(textarea, input) {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  /* The editor grows upward against the viewport, not against a line count:
+     past this the surface stops moving and the draft scrolls inside it. */
+  max-height: min(
+    25dvh,
+    calc(var(--chat-composer-editor-line) * 6 + var(--chat-composer-editor-inset-block) * 2)
+  );
+  resize: none;
+  padding: var(--chat-composer-editor-inset-block) var(--chat-composer-editor-inset-inline);
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--chat-composer-editor-size);
+  line-height: var(--chat-composer-editor-line);
+  outline: none;
+}
+
+.agent-chat__composer-combobox > textarea:is([data-scroll-fade-top], [data-scroll-fade-bottom]) {
+  --chat-composer-scroll-mask-top: currentColor;
+  --chat-composer-scroll-mask-bottom: currentColor;
+
+  mask-image: linear-gradient(
+    to bottom,
+    var(--chat-composer-scroll-mask-top) 0,
+    currentColor 16px,
+    currentColor calc(100% - 16px),
+    var(--chat-composer-scroll-mask-bottom) 100%
+  );
+}
+
+.agent-chat__composer-combobox > textarea[data-scroll-fade-top] {
+  --chat-composer-scroll-mask-top: transparent;
+}
+
+.agent-chat__composer-combobox > textarea[data-scroll-fade-bottom] {
+  --chat-composer-scroll-mask-bottom: transparent;
+}
+
+.agent-chat__composer-combobox > textarea::placeholder {
+  color: var(--dim);
+}
+
+.agent-chat__composer-combobox > :is(textarea, input):focus-visible {
+  box-shadow: none;
+}
+
+/* The conversation's permissions, on a line of their own under the field. */
+.agent-chat__composer-footer {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-height: 22px;
+  margin: 6px 0 -8px;
+}
+
+.chat-send-btn {
+  color: var(--gold-hot);
+}
+
+/* JT: a failed send stays visible with a retry above the field. */
+.composer-failure {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--danger-line) 72%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--danger-fill);
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+
+.composer-failure > span:first-child {
+  flex: 1 1 100%;
+  overflow-wrap: anywhere;
+}
+
+.composer-failure__text {
+  flex: 1 1 100%;
+  min-width: 0;
+  max-height: 4.5em;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+
+/* =============================================
+   MARKDOWN CONTENT
+   ============================================= */
+.chat-text :where(p, ul, ol, pre, blockquote, table, details, .markdown-table) {
+  margin: 0;
+}
+
+.chat-text :where(p + p, p + ul, ul + p, p + ol, ol + p, p + .code-block-wrapper) {
+  margin-top: 0.5em;
+}
+
+.chat-text :where(ul, ol) {
+  padding-left: 1.4em;
+}
+
+.chat-text :where(h1, h2, h3, h4) {
+  margin: 0.7em 0 0.35em;
+  color: var(--gold-hot);
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.chat-text :where(a) {
+  color: var(--gold-hot);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 2px;
+}
+
+.chat-text :where(code) {
+  font-family: var(--mono);
+  font-size: var(--code-size);
+}
+
+.chat-text :where(:not(pre) > code) {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--surface-strong);
+  color: var(--text-strong);
+}
+
+.chat-text :where(blockquote) {
+  padding-left: 10px;
+  border-left: 2px solid var(--border);
+  color: var(--muted);
+}
+
+.chat-text :where(table) {
+  margin-top: 0.75em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  border-collapse: separate;
+  overflow-y: hidden;
+  border-spacing: 0;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--surface);
+  font-size: var(--body-size);
+  display: block;
+  overflow-x: auto;
+}
+
+.chat-text :where(th, td) {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: left;
+}
+
+.chat-text :where(th) {
+  background: var(--surface-strong);
+  color: var(--gold-hot);
+  font-weight: 600;
+}
+
+.chat-text :where(tbody tr:last-child td) {
+  border-bottom: 0;
+}
+
+.markdown-bare-url {
+  word-break: break-all;
+}
+
+.markdown-plain-text {
+  white-space: pre-wrap;
+}
+
+.markdown-table {
+  position: relative;
+}
+
+/* Over the header row's end, while the pointer or the keyboard is on the table. */
+.markdown-table__copy {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.markdown-table:is(:hover, :focus-within) .markdown-table__copy {
+  opacity: 1;
+}
+
+.markdown-table__copy:hover {
+  border-color: var(--muted);
+  color: var(--gold-hot);
+}
+
+.markdown-table__copy svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Code blocks */
+.code-block-wrapper {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin-block: 0.5em;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--code-bg);
+}
+
+.code-block-wrapper pre {
+  margin: 0 6px 6px;
+  padding: 4px 8px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow-x: auto;
+}
+
+.code-block-wrapper :where(pre code.markdown-block-art) {
+  display: block;
+  min-width: 100%;
+  width: max-content;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  line-height: 0.86;
+  overflow-wrap: normal;
+  white-space: pre;
+  word-break: normal;
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  padding: 6px 6px 2px 12px;
+  background: transparent;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.code-block-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 28px;
+  min-height: 28px;
+}
+
+.code-block-lang {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: lowercase;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.code-block-copy {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background 150ms ease;
+}
+
+.code-block-copy__idle {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.code-block-copy__done {
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m20 6-11 11-5-5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m20 6-11 11-5-5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.code-block-copy:hover {
+  color: var(--text);
+  background: var(--surface-strong);
+}
+
+.code-block-copy__done,
+.code-block-copy__failed {
+  display: none;
+}
+
+.code-block-copy:is(.copied, .copy-failed) .code-block-copy__idle {
+  display: none;
+}
+
+.code-block-copy.copied .code-block-copy__done,
+.code-block-copy.copy-failed .code-block-copy__failed {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  font-size: 13px;
+}
+
+.code-block-copy.copied .code-block-copy__done {
+  color: inherit;
+}
+
+.code-block-copy.copy-failed .code-block-copy__failed {
+  color: var(--danger);
+}
+
+.chat-text :where(.code-block-wrapper pre) {
+  border: 0;
+  background: transparent;
+}
+
+.chat-group.assistant .chat-bubble:has(.code-block-wrapper),
+.chat-group.assistant .chat-text:has(.code-block-wrapper) {
+  width: 100%;
+}
+
+/* Interactive fences move horizontal scrolling to the viewport so a long line
+   never widens the transcript, and clip to a seven-line preview until revealed. */
+.code-block-viewport {
+  /* CODE_PREVIEW_LINE_COUNT in markdown/markdown-code-blocks.ts decides how many
+     lines the renderer reports as hidden; the clip below must show the same count. */
+  --code-block-preview-lines: 7;
+  --code-block-line-height: 18px;
+
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.code-block-viewport :where(pre) {
+  overflow: visible;
+}
+
+/* The overflow measurement reads code width against the viewport, so the code box
+   has to size to its content instead of collapsing to the inline box. */
+.code-block-viewport :where(pre code) {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  line-height: var(--code-block-line-height);
+}
+
+/* Clip the code itself so surrounding spacing cannot reveal another line.
+   The element-relative line height also preserves compact block-art previews. */
+.code-block-wrapper.is-collapsible:not(.is-expanded) .code-block-viewport :where(pre code) {
+  max-height: calc(1lh * var(--code-block-preview-lines));
+  overflow: hidden;
+}
+
+.code-block-wrapper.is-collapsible:not(.is-expanded) .code-block-wrap {
+  display: none;
+}
+
+.code-block-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  margin-inline-start: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: var(--cursor-action);
+}
+
+.code-block-wrapper.is-expanded .code-block-expand {
+  display: none;
+}
+
+.code-block-chevron,
+.code-block-wrap__enable,
+.code-block-wrap__disable {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: var(--code-block-icon) center / contain no-repeat;
+  -webkit-mask: var(--code-block-icon) center / contain no-repeat;
+}
+
+.code-block-chevron {
+  --code-block-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* The wrap control is offered only once a line measurably overflows, so it never
+   advertises an action that would change nothing. */
+.code-block-wrap {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: var(--cursor-action);
+}
+
+.code-block-wrapper.has-horizontal-overflow .code-block-wrap,
+.code-block-wrapper.is-wrapped .code-block-wrap {
+  display: inline-flex;
+}
+
+.code-block-wrap__enable {
+  --code-block-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M3 12h15a3 3 0 1 1 0 6h-4m2-2-2 2 2 2M3 18h7'/%3E%3C/svg%3E");
+}
+
+.code-block-wrap__disable {
+  --code-block-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-4-4 4 4-4 4'/%3E%3C/svg%3E");
+  display: none;
+}
+
+.code-block-wrapper.is-wrapped .code-block-wrap__enable {
+  display: none;
+}
+
+.code-block-wrapper.is-wrapped .code-block-wrap__disable {
+  display: block;
+}
+
+.code-block-wrapper.is-wrapped .code-block-viewport :where(pre code) {
+  width: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.code-block-wrapper.has-horizontal-overflow:not(.is-wrapped) .code-block-viewport {
+  mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+}
+
+.code-block-wrap:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: var(--text);
+}
+
+.code-block-expand:focus-visible,
+.code-block-wrap:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.code-block-expand:focus-visible {
+  /* Keep the bottom edge inside the clipped code wrapper. */
+  outline-offset: -2px;
+}
+
+.chat-text :where(pre code.markdown-block-art),
+.chat-group.user .chat-text :where(pre code.markdown-block-art) {
+  display: block;
+  min-width: 100%;
+  width: max-content;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  line-height: 0.86;
+  overflow-wrap: normal;
+  white-space: pre;
+  word-break: normal;
+}
+
+/* Highlighting in the HUD's golds */
+.hljs-keyword,
+.hljs-title,
+.hljs-built_in {
+  color: var(--gold-hot);
+  font-weight: 600;
+}
+
+.hljs-string,
+.hljs-number,
+.hljs-literal {
+  color: var(--muted);
+}
+
+.hljs-comment {
+  color: var(--dim);
+  font-style: italic;
+}
+
+/* JT: a request waiting for the user, above the composer. */
+jt-approval {
+  flex: none;
+  min-height: 0;
+  max-height: min(40dvh, 320px);
+  /* The scroller sits in the panel's margin, as the messages' does. */
+  margin-inline-end: -12px;
+  padding-inline-end: 6px;
+  overflow-y: scroll;
+}
+
+.approval {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 12px;
+  padding: 13px;
+  border: 1px solid color-mix(in srgb, var(--gold) 72%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.approval__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.approval__title {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.approval__queue {
+  flex: none;
+  color: var(--gold-hot);
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.approval__meta {
+  color: var(--muted);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.approval__command {
+  padding: 8px 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.approval__reason {
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.approval__question + .approval__question {
+  margin-top: 8px;
+}
+
+.approval__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* An answer: green allows, red refuses, gold is any other choice. */
+.approval__action {
+  flex: 1 1 auto;
+  min-height: 34px;
+  max-width: 100%;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+  cursor: var(--cursor-action);
+  transition: background var(--duration-fast) ease;
+}
+
+.approval__action:is(:hover, :focus-visible):not(:disabled) {
+  border-color: var(--muted);
+  background: var(--bg-hover);
+}
+
+.approval__action--chosen {
+  border-color: var(--gold);
+  background: var(--bg-hover);
+  color: var(--gold-hot);
+}
+
+.approval__action--allow {
+  border-color: color-mix(in srgb, var(--ok) 72%, transparent);
+  background: var(--ok-fill);
+  color: var(--ok);
+}
+
+.approval__action--allow:is(:hover, :focus-visible):not(:disabled) {
+  border-color: var(--ok);
+  background: var(--ok-fill-hover);
+}
+
+.approval__action--deny {
+  border-color: color-mix(in srgb, var(--danger-line) 72%, transparent);
+  background: var(--danger-fill);
+  color: var(--danger);
+}
+
+.approval__action--deny:is(:hover, :focus-visible):not(:disabled) {
+  border-color: var(--danger-line);
+  background: var(--danger-fill-hover);
+}
+
+.approval__action:disabled {
+  opacity: 0.45;
+}
+
+.approval__input {
+  width: 100%;
+  height: 38px;
+  margin-top: 6px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+.approval__input:focus {
+  border-color: var(--gold);
+}
+
+/* The permission picker. */
+.chat-controls__inline-select-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 22px;
+  min-height: 22px;
+  margin-inline-start: -6px;
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10.5px;
+  line-height: 1.35;
+  letter-spacing: 1.1px;
+  overflow: hidden;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.chat-controls__inline-select-trigger:hover:not(:disabled) {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.chat-controls__inline-select-trigger--disabled {
+  opacity: 0.55;
+}
+
+.chat-controls__inline-select-label {
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-controls__permission-icon,
+.chat-controls__permission-lock {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: var(--muted);
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.chat-controls__permission-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.chat-controls__permission-trigger .chat-controls__permission-icon {
+  color: currentColor;
+}
+
+.chat-controls__permission-label--full,
+.chat-controls__permission-trigger--full .chat-controls__permission-icon {
+  color: var(--gold-hot);
+}
+
+.chat-controls__permission-option-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* Links JT's words and tool results name: title and site, a plain icon, no favicon. */
+.chat-link-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.chat-link-card {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  text-decoration: none;
+  cursor: var(--cursor-action);
+}
+
+.chat-link-card:hover {
+  background: var(--surface-strong);
+}
+
+.chat-link-card__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.chat-link-card__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.chat-link-card__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-link-card__title,
+.chat-link-card__site {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-link-card__site {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.chat-tool-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 10px 12px;
+}
+
+.chat-tool-waiting {
+  flex: none;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* Work JT handed off, where it was handed off. */
+.chat-task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  background: var(--surface);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.chat-task-card[role="button"]:hover {
+  border-color: var(--muted);
+  background: var(--bg-hover);
+}
+
+.chat-task-card.task--failed {
+  border-color: color-mix(in srgb, var(--danger-line) 72%, transparent);
+}
+
+.chat-task-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chat-task-card__head .chat-tool-msg-summary__icon {
+  color: var(--gold);
+}
+
+.chat-task-card .task__work {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-task-card .task__state,
+.chat-task-card .task__said {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.chat-task-card .task__said {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

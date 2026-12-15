@@ -1,0 +1,178 @@
+/* =============================================
+   MODELS DIALOG
+   ============================================= */
+.jt-modal.jt-modal--settings {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 2px calc(var(--panel-inset) - 8px) 2px var(--panel-inset);
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.settings-section__title {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 6px 0;
+}
+
+.settings-row__copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Label-wrapped toggle row: whole row toggles the switch. */
+.settings-row--toggle {
+  cursor: var(--cursor-action);
+}
+
+.settings-row--toggle:has(wa-switch[disabled]) {
+  cursor: not-allowed;
+}
+
+.settings-muted {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.settings .field select,
+.settings-filter {
+  width: 100%;
+  height: 38px;
+  padding: 0 34px 0 13px;
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+.settings-filter {
+  padding-right: 13px;
+}
+
+.settings .field:has(select) {
+  position: relative;
+}
+
+/* The select's own arrow, drawn in the HUD's gold. */
+.settings .field:has(select)::after {
+  position: absolute;
+  right: 15px;
+  bottom: 16px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--gold);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+  content: "";
+}
+
+:is(.settings .field select, .settings-filter):is(:hover, :focus-visible) {
+  border-color: var(--gold);
+}
+
+.settings .field select:disabled {
+  color: var(--dim);
+}
+
+/* The screen context switch. */
+.settings input[role="switch"] {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex: none;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  transition:
+    background var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.settings input[role="switch"]::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--dim);
+  transition:
+    transform var(--duration-fast) ease,
+    background var(--duration-fast) ease;
+  content: "";
+}
+
+.settings input[role="switch"]:checked {
+  border-color: var(--gold);
+  background: var(--bg-hover);
+}
+
+.settings input[role="switch"]:checked::after {
+  background: var(--gold-hot);
+  transform: translateX(18px);
+}
+
+.settings-more summary {
+  cursor: var(--cursor-action);
+  padding: 6px 0;
+}
+
+.settings-group__name {
+  margin-top: var(--space-2);
+  font-weight: 600;
+}
+
+.settings-connect {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+}
+
+.settings-connect__title {
+  font-weight: 600;
+}
+
+.settings-waiting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.settings-code {
+  font-family: var(--mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  user-select: text;
+}

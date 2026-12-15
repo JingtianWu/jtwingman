@@ -1,0 +1,12 @@
+exports_files([
+    "llvm_rusty_v8_custom_libcxx.patch",
+    "rules_rust_build_script_tools_transition.patch",
+    "rules_rust_group_build_script_arg_files.patch",
+    "rules_cc_rusty_v8_custom_libcxx.patch",
+    "rules_rs_build_script_deps_annotation.patch",
+    "rules_rs_zlib_snapshot_urls.patch",
+    "rusty_v8_prebuilt_out_dir.patch",
+    "v8_bazel_rules.patch",
+    "v8_module_deps.patch",
+    "v8_source_portability.patch",
+])

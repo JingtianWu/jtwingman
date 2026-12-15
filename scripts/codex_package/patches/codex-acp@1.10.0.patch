@@ -1,0 +1,69 @@
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -28454,11 +28454,12 @@
+     const response = await this.codexClient.threadGoalGet({ threadId: sessionId });
+     return response?.goal ?? null;
+   }
+-  async setGoal(sessionId, objective, onTurnStarted, onGoalSet) {
++  async setGoal(sessionId, objective, onTurnStarted, onGoalSet, tokenBudget) {
+     const params = {
+       threadId: sessionId,
+       objective,
+-      status: "active"
++      status: "active",
++      ...tokenBudget === void 0 ? {} : { tokenBudget }
+     };
+     if (onGoalSet === void 0) {
+       return await this.codexClient.runGoalSet(params, onTurnStarted);
+@@ -32262,7 +32263,8 @@
+         goal: {
+           version: GOAL_EXTENSION_VERSION,
+           controlMethod: GOAL_CONTROL_METHOD,
+-          actions: [...GOAL_CONTROL_ACTIONS]
++          actions: [...GOAL_CONTROL_ACTIONS],
++          tokenBudget: true
+         },
+         [JETBRAINS_META_KEY]: {
+           [AIR_META_KEY]: {
+@@ -32323,7 +32325,8 @@
+             void 0,
+             (goal) => {
+               updatedGoal = goal;
+-            }
++            },
++            methodRequest.params.tokenBudget
+           ));
+           if (turnCompleted === null && updatedGoal !== null) {
+             await this.startGoalContinuationIfCurrent(
+@@ -32332,6 +32335,10 @@
+               goalControlGeneration,
+               updatedGoal
+             );
++          } else if (turnCompleted !== null) {
++            // The goal's turn ran inside the set, with no session subscribed to its events:
++            // publish where the goal stands after it.
++            await this.publishCurrentGoalBestEffort(sessionState, sessionGeneration, true);
+           }
+         } else if (methodRequest.params.action === "pause") {
+           const goal = await this.runWithProcessCheck(() => this.codexAcpClient.setGoalStatus(sessionState.sessionId, "paused"));
+@@ -32357,6 +32364,10 @@
+               goalControlGeneration,
+               updatedGoal
+             );
++          } else if (turnCompleted !== null) {
++            // The goal's turn ran inside the resume, with no session subscribed to its events:
++            // publish where the goal stands after it.
++            await this.publishCurrentGoalBestEffort(sessionState, sessionGeneration, true);
+           }
+         } else if (methodRequest.params.action === "clear") {
+           await this.runWithProcessCheck(() => this.codexAcpClient.clearGoal(sessionState.sessionId));
+@@ -35006,7 +35017,8 @@
+   external_exports.object({
+     sessionId: external_exports.string(),
+     action: external_exports.literal("set"),
+-    objective: external_exports.string().trim().min(1)
++    objective: external_exports.string().trim().min(1),
++    tokenBudget: external_exports.number().int().optional()
+   }).passthrough(),
+   external_exports.object({
+     sessionId: external_exports.string(),

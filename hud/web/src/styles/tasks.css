@@ -1,0 +1,197 @@
+/* =============================================
+   ONGOING TASKS
+   ============================================= */
+/* As tall as Daily Context across from it, whatever it holds; more tasks scroll. */
+.tasks {
+  flex: none;
+  height: var(--upper-panel-height);
+  padding-bottom: 14px;
+}
+
+.tasks__empty {
+  display: grid;
+  flex: 1 1 0;
+  place-items: center;
+  /* Level with the middle of the space under the title, past the outline's own inset. */
+  padding-bottom: 8px;
+  color: var(--dim);
+  font-size: 10.5px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.tasks__paused {
+  margin-top: 6px;
+  color: var(--gold-hot);
+  font-size: var(--text-sm);
+}
+
+.task-list {
+  flex: 1 1 0;
+  min-height: 0;
+  /* The scroller sits in the panel's margin, so the rows keep the panel's full width. */
+  margin: 0 -12px 0 0;
+  padding: 0 6px 0 0;
+  overflow-y: scroll;
+  list-style: none;
+}
+
+/* A row takes its state's colour: gold at work, red for the user, green when done. */
+.task-list .task {
+  --task-color: var(--gold);
+
+  margin-top: 6px;
+  padding: 0 10px;
+  border-color: color-mix(in srgb, var(--task-color) 80%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--task-color) 5%, var(--surface));
+  outline-offset: -2px;
+}
+
+.task-list .task:hover {
+  border-color: var(--task-color);
+  background: color-mix(in srgb, var(--task-color) 12%, var(--surface));
+}
+
+.task-list :is(.task--waiting, .task--interrupted, .task--failed) {
+  --task-color: var(--danger-line);
+}
+
+.task-list .task--idle {
+  --task-color: var(--ok);
+}
+
+.task__line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+}
+
+.task-list .task__work {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task__rail {
+  position: relative;
+  width: 58px;
+  height: 2px;
+  flex: none;
+  overflow: hidden;
+  background: var(--border-soft);
+}
+
+.task__rail::after {
+  position: absolute;
+  inset: 0;
+  background: var(--task-color);
+  content: "";
+}
+
+:is(.task--starting, .task--running) .task__rail::after {
+  width: 34%;
+  animation: task-run 1.35s linear infinite;
+}
+
+.task--waiting .task__rail::after {
+  animation: task-ask 1.6s ease-in-out infinite;
+}
+
+.task--paused .task__rail::after {
+  width: 34%;
+  opacity: 0.5;
+}
+
+@keyframes task-run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes task-ask {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.task-list .task__state {
+  min-width: 84px;
+  flex: none;
+  color: var(--task-color);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.task-list :is(.task--waiting, .task--interrupted, .task--failed) .task__state {
+  color: var(--danger);
+}
+
+.task__mark {
+  display: grid;
+  width: 14px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  color: var(--task-color);
+}
+
+.task__mark > * {
+  grid-area: 1 / 1;
+}
+
+.task__mark svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.task__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--task-color);
+  box-shadow: 0 0 6px var(--task-color);
+}
+
+.task__stop {
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  opacity: 0;
+}
+
+.task__stop:hover {
+  color: var(--danger);
+}
+
+.task:is(:hover, :focus-within) .task__stop {
+  opacity: 1;
+}
+
+.task:is(:hover, :focus-within) .task__dot:has(+ .task__stop) {
+  visibility: hidden;
+}
+
+/* The agent's latest words, on a line of their own under the work. */
+.task-list .task__said {
+  margin-top: -6px;
+  padding-bottom: 7px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

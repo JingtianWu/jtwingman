@@ -1,0 +1,320 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "ModelProviderConnectField": {
+      "description": "A value the user enters with a provider's API key.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "optional": {
+          "description": "The value may be left out.",
+          "type": "boolean"
+        },
+        "secret": {
+          "description": "The value is a secret, such as a session token: entered masked and never shown again.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "optional",
+        "secret"
+      ],
+      "type": "object"
+    },
+    "ModelProviderConnectKind": {
+      "oneOf": [
+        {
+          "description": "Enter an API key (`account/login/start` with `apiKey`).",
+          "enum": [
+            "apiKey"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Sign in to the provider's account in the browser (`account/login/start` with `signIn`).",
+          "enum": [
+            "signIn"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Sign in with a code entered on another device (`account/login/start` with `deviceCode`).",
+          "enum": [
+            "deviceCode"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Paste a token (`account/login/start` with `token`).",
+          "enum": [
+            "token"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Set up a model that runs on this machine (`account/login/start` with `local`).",
+          "enum": [
+            "local"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Use this machine's cloud sign-in, such as the Azure CLI's (`account/login/start` with `cloud`).",
+          "enum": [
+            "cloud"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "ModelProviderConnectMethod": {
+      "description": "One way to connect to a provider.",
+      "properties": {
+        "featured": {
+          "description": "One of the common ways, shown first; the rest go under other ways to connect.",
+          "type": "boolean"
+        },
+        "fields": {
+          "description": "What else the user enters, sent as the `apiKey` or `cloud` login's `fields` (Cloudflare AI Gateway's account and gateway IDs, a Foundry endpoint).",
+          "items": {
+            "$ref": "#/definitions/ModelProviderConnectField"
+          },
+          "type": "array"
+        },
+        "hint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/ModelProviderConnectKind"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "featured",
+        "fields",
+        "id",
+        "kind",
+        "label"
+      ],
+      "type": "object"
+    },
+    "ModelProviderCredential": {
+      "description": "A credential JT keeps for a provider.",
+      "properties": {
+        "endpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ModelProviderCredentialEndpoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For a provider whose endpoint depends on the plan or region (Qwen's Coding Plan or pay-as-you-go, for China or Global), the one this credential uses."
+        },
+        "kind": {
+          "$ref": "#/definitions/ModelProviderCredentialKind"
+        },
+        "label": {
+          "description": "The account's email or name, when the credential names one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profileId": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/definitions/ModelProviderCredentialState"
+        },
+        "unusableUntil": {
+          "description": "Until when a cooling-down or disabled credential is skipped, in Unix seconds.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "profileId",
+        "state"
+      ],
+      "type": "object"
+    },
+    "ModelProviderCredentialEndpoint": {
+      "description": "The plan and region a credential is for, by the way to connect that names its endpoint.",
+      "properties": {
+        "chosen": {
+          "description": "The credential was saved through that way. Otherwise it names no endpoint, and the provider's own, this one, is used.",
+          "type": "boolean"
+        },
+        "label": {
+          "description": "That way's label, such as \"Coding Plan API Key for China (subscription)\".",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chosen",
+        "label"
+      ],
+      "type": "object"
+    },
+    "ModelProviderCredentialKind": {
+      "enum": [
+        "apiKey",
+        "token",
+        "oauth"
+      ],
+      "type": "string"
+    },
+    "ModelProviderCredentialState": {
+      "oneOf": [
+        {
+          "enum": [
+            "ready"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Skipped for a while after a failure, then tried again.",
+          "enum": [
+            "coolingDown"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Skipped for a longer while after a billing or permanent sign-in failure.",
+          "enum": [
+            "disabled"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A token past its expiry.",
+          "enum": [
+            "expired"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A sign-in JT no longer uses; an API key takes its place.",
+          "enum": [
+            "unsupported"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "ModelProviderSummary": {
+      "properties": {
+        "connectMethods": {
+          "description": "The ways JT can connect to it, the common ones first; empty when its token comes from a command in the settings.",
+          "items": {
+            "$ref": "#/definitions/ModelProviderConnectMethod"
+          },
+          "type": "array"
+        },
+        "credentials": {
+          "description": "The credentials JT keeps for it, in the order requests try them (another provider's for a provider that takes that provider's credentials).",
+          "items": {
+            "$ref": "#/definitions/ModelProviderCredential"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "The provider's id, as `model_provider` names it in the settings.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its display name.",
+          "type": "string"
+        },
+        "usesCommand": {
+          "description": "Whether its token comes from a command in the settings rather than stored credentials.",
+          "type": "boolean"
+        },
+        "voice": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ModelProviderVoice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What its realtime voice offers, for a provider that serves realtime models."
+        }
+      },
+      "required": [
+        "connectMethods",
+        "credentials",
+        "id",
+        "name",
+        "usesCommand"
+      ],
+      "type": "object"
+    },
+    "ModelProviderVoice": {
+      "description": "A provider's realtime voice: its models and each model's voices.",
+      "properties": {
+        "defaultModel": {
+          "description": "The model voice uses when the settings name none.",
+          "type": "string"
+        },
+        "models": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "voicesByModel": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Each model's voices, its default first.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "defaultModel",
+        "models",
+        "voicesByModel"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "data": {
+      "description": "Every configured provider, built-in ones first, then the user's by id.",
+      "items": {
+        "$ref": "#/definitions/ModelProviderSummary"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "data"
+  ],
+  "title": "ModelProviderListResponse",
+  "type": "object"
+}

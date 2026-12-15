@@ -1,0 +1,86 @@
+mod account;
+mod bedrock_connect;
+mod client_metadata;
+mod code_mode_host;
+mod compaction;
+mod config_requirements_application;
+mod config_rpc;
+#[cfg(unix)]
+#[path = "connection_handling_stdio_tests.rs"]
+mod connection_handling_stdio;
+mod connection_handling_websocket;
+#[cfg(unix)]
+mod connection_handling_websocket_unix;
+mod current_time;
+mod delegation_list;
+mod delegation_read;
+mod desktop_driver;
+mod dynamic_tools;
+mod environment_info;
+mod environment_status;
+mod executor_skills;
+mod experimental_api;
+mod experimental_feature_list;
+#[cfg(unix)]
+mod foundry_connect;
+mod host_skills;
+mod initialize;
+#[cfg(unix)]
+mod legacy_keys;
+#[cfg(unix)]
+mod local_setup;
+mod mcp_resource;
+mod mcp_server_elicitation;
+mod mcp_server_status;
+mod mcp_tool;
+mod memory_reset;
+mod misalignment_policy;
+mod model_list;
+mod model_provider_capabilities_read;
+mod notice_feed;
+mod notice_snooze;
+mod notices_and_schedules;
+mod output_schema;
+mod pause_everything;
+mod permission_profile_list;
+mod provider_switch;
+mod realtime_conversation;
+mod regional_keys;
+#[cfg(debug_assertions)]
+mod remote_thread_store;
+mod request_permissions;
+mod request_user_input;
+mod request_validation;
+mod residency;
+mod rollout_migration;
+mod safety_check_downgrade;
+mod scheduled_tasks;
+mod selected_environment;
+mod server_diagnostics;
+mod skills_list;
+mod sqlite_recovery;
+mod thread_archive;
+mod thread_delete;
+mod thread_environments;
+mod thread_list;
+mod thread_loaded_list;
+mod thread_memory_mode_set;
+mod thread_metadata_update;
+mod thread_name_persistence;
+mod thread_name_websocket;
+mod thread_read;
+mod thread_resume;
+mod thread_settings_update;
+mod thread_start;
+mod thread_status;
+mod thread_timeline;
+mod thread_unarchive;
+mod thread_unsubscribe;
+mod token_login;
+mod turn_interrupt;
+mod turn_settings_update;
+mod turn_start;
+mod turn_steer;
+mod usage_report;
+mod view_image;
+mod web_search;

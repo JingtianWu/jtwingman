@@ -1,0 +1,31 @@
+pub mod cache;
+pub(crate) mod config;
+pub mod manager;
+pub mod model_info;
+pub mod test_support;
+
+pub use codex_protocol::auth::AuthMode;
+pub use config::ModelsManagerConfig;
+
+/// Load the bundled model catalog shipped with `codex-models-manager`.
+pub fn bundled_models_response()
+-> std::result::Result<codex_protocol::openai_models::ModelsResponse, serde_json::Error> {
+    serde_json::from_str(include_str!("../models.json"))
+}
+
+/// Load the bundled Claude catalog the Anthropic provider serves, with JT's instructions
+/// and tools.
+pub fn bundled_anthropic_models_response()
+-> std::result::Result<codex_protocol::openai_models::ModelsResponse, serde_json::Error> {
+    serde_json::from_str(include_str!("../anthropic_models.json"))
+}
+
+/// Convert the client version string to a whole version string (e.g. "1.2.3-alpha.4" -> "1.2.3").
+pub fn client_version_to_whole() -> String {
+    format!(
+        "{}.{}.{}",
+        env!("CARGO_PKG_VERSION_MAJOR"),
+        env!("CARGO_PKG_VERSION_MINOR"),
+        env!("CARGO_PKG_VERSION_PATCH")
+    )
+}

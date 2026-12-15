@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "oneOf": [
+    {
+      "properties": {
+        "type": {
+          "enum": [
+            "apiKey"
+          ],
+          "title": "ApiKeyv2::LoginAccountResponseType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "ApiKeyv2::LoginAccountResponse",
+      "type": "object"
+    },
+    {
+      "properties": {
+        "authUrl": {
+          "description": "The page the client opens in a browser to sign in.",
+          "type": "string"
+        },
+        "loginId": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "signIn"
+          ],
+          "title": "SignInv2::LoginAccountResponseType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "authUrl",
+        "loginId",
+        "type"
+      ],
+      "title": "SignInv2::LoginAccountResponse",
+      "type": "object"
+    },
+    {
+      "properties": {
+        "loginId": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "deviceCode"
+          ],
+          "title": "DeviceCodev2::LoginAccountResponseType",
+          "type": "string"
+        },
+        "userCode": {
+          "description": "The one-time code the user enters there.",
+          "type": "string"
+        },
+        "verificationUrl": {
+          "description": "The page where the user enters the code, on any device.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "loginId",
+        "type",
+        "userCode",
+        "verificationUrl"
+      ],
+      "title": "DeviceCodev2::LoginAccountResponse",
+      "type": "object"
+    },
+    {
+      "properties": {
+        "type": {
+          "enum": [
+            "token"
+          ],
+          "title": "Tokenv2::LoginAccountResponseType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Tokenv2::LoginAccountResponse",
+      "type": "object"
+    },
+    {
+      "properties": {
+        "loginId": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "local"
+          ],
+          "title": "Localv2::LoginAccountResponseType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "loginId",
+        "type"
+      ],
+      "title": "Localv2::LoginAccountResponse",
+      "type": "object"
+    },
+    {
+      "properties": {
+        "loginId": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "cloud"
+          ],
+          "title": "Cloudv2::LoginAccountResponseType",
+          "type": "string"
+        },
+        "userCode": {
+          "description": "The one-time code to enter there.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verificationUrl": {
+          "description": "Where to enter the code, when the cloud CLI has to sign in.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "loginId",
+        "type"
+      ],
+      "title": "Cloudv2::LoginAccountResponse",
+      "type": "object"
+    }
+  ],
+  "title": "LoginAccountResponse"
+}

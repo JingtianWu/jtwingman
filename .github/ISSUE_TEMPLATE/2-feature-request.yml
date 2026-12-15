@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest something JTWingman should do
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the existing issues for similar requests first.
+  - type: textarea
+    id: feature
+    attributes:
+      label: What would you like JT to do?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?

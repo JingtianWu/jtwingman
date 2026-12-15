@@ -1,0 +1,19 @@
+{
+  "origin": {
+    "runtime": "reasoning",
+    "provider": "openai",
+    "api": "openai-responses",
+    "model": "gpt-6-astra"
+  },
+  "harness": {
+    "client_authored": true,
+    "fallback_token_limit_override": 4000,
+    "harness_authored_configuration": true,
+    "compaction_model_hash": "hash",
+    "user_input_order": 7,
+    "inherited_user_message": true
+  },
+  "body": {
+    "type": "compaction_trigger"
+  }
+}

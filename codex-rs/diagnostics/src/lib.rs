@@ -1,0 +1,141 @@
+use std::sync::Mutex;
+use std::sync::Once;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
+
+static GAUGES: Mutex<Vec<&'static Gauge>> = Mutex::new(Vec::new());
+
+/// A process-wide gauge that registers itself the first time it is used.
+pub struct Gauge {
+    name: &'static str,
+    value: AtomicU64,
+    registered: Once,
+}
+
+impl Gauge {
+    /// Creates a gauge suitable for use in a `static` declaration.
+    pub const fn new(name: &'static str) -> Self {
+        Self {
+            name,
+            value: AtomicU64::new(0),
+            registered: Once::new(),
+        }
+    }
+
+    /// Increments the gauge and registers it if needed.
+    pub fn increment(&'static self) {
+        self.register();
+        self.value.fetch_add(1, Ordering::Relaxed);
+    }
+
+    /// Decrements the gauge without allowing an underflow.
+    pub fn decrement(&self) {
+        let _ = self
+            .value
+            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
+                Some(value.saturating_sub(1))
+            });
+    }
+
+    /// Increments the gauge for the lifetime of the returned guard.
+    pub fn track(&'static self) -> GaugeGuard {
+        self.increment();
+        GaugeGuard { gauge: self }
+    }
+
+    fn register(&'static self) {
+        self.registered.call_once(|| {
+            GAUGES
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .push(self);
+        });
+    }
+}
+
+/// Decrements its gauge when the measured object is dropped.
+pub struct GaugeGuard {
+    gauge: &'static Gauge,
+}
+
+impl Drop for GaugeGuard {
+    fn drop(&mut self) {
+        self.gauge.decrement();
+    }
+}
+
+/// The current value of one registered diagnostic gauge.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct GaugeSnapshot {
+    pub name: &'static str,
+    pub value: u64,
+}
+
+/// Best-effort operating-system measurements for the current process.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct ProcessSnapshot {
+    pub id: u32,
+    pub resident_memory_bytes: Option<u64>,
+    pub physical_footprint_bytes: Option<u64>,
+}
+
+/// Content-free diagnostic values contributed by this process.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct DiagnosticsSnapshot {
+    pub process: ProcessSnapshot,
+    pub gauges: Vec<GaugeSnapshot>,
+}
+
+/// Collects built-in process measurements and every registered gauge.
+pub fn snapshot() -> DiagnosticsSnapshot {
+    let mut gauges = GAUGES
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .iter()
+        .map(|gauge| GaugeSnapshot {
+            name: gauge.name,
+            value: gauge.value.load(Ordering::Relaxed),
+        })
+        .collect::<Vec<_>>();
+    gauges.sort_unstable_by_key(|gauge| gauge.name);
+
+    DiagnosticsSnapshot {
+        process: process_snapshot(),
+        gauges,
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn process_snapshot() -> ProcessSnapshot {
+    let usage = unsafe {
+        let mut usage = std::mem::MaybeUninit::<libc::rusage_info_v0>::zeroed();
+        // SAFETY: the kernel initializes this correctly sized buffer on success.
+        if libc::proc_pid_rusage(
+            libc::getpid(),
+            libc::RUSAGE_INFO_V0,
+            usage.as_mut_ptr().cast(),
+        ) != 0
+        {
+            return empty_process_snapshot();
+        }
+        usage.assume_init()
+    };
+
+    ProcessSnapshot {
+        id: std::process::id(),
+        resident_memory_bytes: Some(usage.ri_resident_size),
+        physical_footprint_bytes: Some(usage.ri_phys_footprint),
+    }
+}
+
+fn empty_process_snapshot() -> ProcessSnapshot {
+    ProcessSnapshot {
+        id: std::process::id(),
+        resident_memory_bytes: None,
+        physical_footprint_bytes: None,
+    }
+}
+
+#[cfg(test)]
+#[path = "tests.rs"]
+mod tests;

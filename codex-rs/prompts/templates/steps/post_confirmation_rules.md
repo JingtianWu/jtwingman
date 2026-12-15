@@ -1,0 +1,1 @@
+- The confirmation in the user's latest message has already been resolved. Ignore the confirmation language and handle only the rest of the user's request.

@@ -1,0 +1,672 @@
+{
+ "_comment": "What the manifests do not say for these providers: wire API, base URL, the static models and where the live model list is. Kept by hand; write_registry.py merges it into registry.json.",
+ "providers": {
+  "openrouter": {
+   "api": "openai-completions",
+   "baseUrl": "https://openrouter.ai/api/v1",
+   "defaultModel": "openrouter/auto",
+   "liveCatalog": {
+    "kind": "openrouter",
+    "path": "/models"
+   },
+   "models": [
+    {
+     "id": "openrouter/auto",
+     "name": "OpenRouter Auto",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 8192
+    },
+    {
+     "id": "moonshotai/kimi-k2.6",
+     "name": "MoonshotAI: Kimi K2.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144
+    },
+    {
+     "id": "moonshotai/kimi-k2.5",
+     "name": "MoonshotAI: Kimi K2.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144
+    }
+   ]
+  },
+  "vercel-ai-gateway": {
+   "api": "anthropic-messages",
+   "baseUrl": "https://ai-gateway.vercel.sh",
+   "defaultModel": "anthropic/claude-opus-4.6",
+   "liveCatalog": {
+    "kind": "vercel-ai-gateway",
+    "url": "https://ai-gateway.vercel.sh/v1/models"
+   },
+   "models": [
+    {
+     "id": "anthropic/claude-opus-4.6",
+     "name": "Claude Opus 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "openai/gpt-5.4",
+     "name": "GPT 5.4",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "openai/gpt-5.4-pro",
+     "name": "GPT 5.4 Pro",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "moonshotai/kimi-k2.6",
+     "name": "Kimi K2.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144
+    }
+   ]
+  },
+  "synthetic": {
+   "api": "anthropic-messages",
+   "baseUrl": "https://api.synthetic.new/anthropic",
+   "defaultModel": "hf:MiniMaxAI/MiniMax-M3",
+   "liveCatalog": {
+    "kind": "synthetic",
+    "url": "https://api.synthetic.new/openai/v1/models"
+   },
+   "models": [
+    {
+     "id": "hf:MiniMaxAI/MiniMax-M3",
+     "name": "MiniMax M3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536
+    },
+    {
+     "id": "hf:moonshotai/Kimi-K2.7-Code",
+     "name": "Kimi K2.7 Code",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192
+    },
+    {
+     "id": "hf:nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+     "name": "NVIDIA Nemotron 3 Super 120B A12B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192
+    },
+    {
+     "id": "hf:openai/gpt-oss-120b",
+     "name": "GPT OSS 120B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 8192
+    },
+    {
+     "id": "hf:Qwen/Qwen3.6-27B",
+     "name": "Qwen3.6 27B",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 81920
+    },
+    {
+     "id": "hf:zai-org/GLM-4.7-Flash",
+     "name": "GLM-4.7 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 196608,
+     "maxTokens": 131072
+    },
+    {
+     "id": "hf:zai-org/GLM-5.2",
+     "name": "GLM-5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 524288,
+     "maxTokens": 131072
+    }
+   ]
+  },
+  "arcee": {
+   "api": "openai-completions",
+   "baseUrl": "https://api.arcee.ai/api/v1",
+   "defaultModel": "trinity-large-thinking",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/models"
+   },
+   "models": [
+    {
+     "id": "trinity-mini",
+     "name": "Trinity Mini 26B",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 80000
+    },
+    {
+     "id": "trinity-large-preview",
+     "name": "Trinity Large Preview",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 16384
+    },
+    {
+     "id": "trinity-large-thinking",
+     "name": "Trinity Large Thinking",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 80000,
+     "compat": {
+      "supportsTools": false,
+      "supportsReasoningEffort": false
+     }
+    }
+   ],
+   "methodBaseUrls": {
+    "arcee-platform": "https://api.arcee.ai/api/v1"
+   }
+  },
+  "minimax": {
+   "api": "anthropic-messages",
+   "baseUrl": "https://api.minimax.io/anthropic",
+   "defaultModel": "MiniMax-M3",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/v1/models",
+    "apiKeyHeader": "X-Api-Key"
+   },
+   "methodBaseUrls": {
+    "api-global": "https://api.minimax.io/anthropic",
+    "api-cn": "https://api.minimaxi.com/anthropic"
+   },
+   "models": [
+    {
+     "id": "MiniMax-M3",
+     "name": "MiniMax M3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 131072
+    },
+    {
+     "id": "MiniMax-M2.7",
+     "name": "MiniMax M2.7",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 204800,
+     "maxTokens": 131072
+    },
+    {
+     "id": "MiniMax-M2.7-highspeed",
+     "name": "MiniMax M2.7 Highspeed",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 204800,
+     "maxTokens": 131072
+    }
+   ]
+  },
+  "qwen": {
+   "baseUrl": "https://coding-intl.dashscope.aliyuncs.com/v1",
+   "defaultModel": "qwen3.5-plus",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/models"
+   },
+   "methodBaseUrls": {
+    "api-key": "https://coding-intl.dashscope.aliyuncs.com/v1",
+    "api-key-cn": "https://coding.dashscope.aliyuncs.com/v1",
+    "standard-api-key": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "standard-api-key-cn": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+   }
+  },
+  "qwen-token-plan": {
+   "name": "Qwen Token Plan",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/models"
+   },
+   "methodBaseUrls": {
+    "api-key": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+    "api-key-cn": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+   },
+   "defaultModel": "qwen3.7-plus"
+  },
+  "gmi": {
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/models"
+   }
+  },
+  "novita": {
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/models"
+   }
+  },
+  "litellm": {
+   "api": "openai-completions",
+   "baseUrl": "http://localhost:4000",
+   "defaultModel": "claude-opus-4-6",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/v1/models",
+    "versionedPath": "/models"
+   },
+   "models": [
+    {
+     "id": "claude-opus-4-6",
+     "name": "Claude Opus 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    }
+   ]
+  },
+  "cloudflare-ai-gateway": {
+   "api": "anthropic-messages",
+   "baseUrl": "https://gateway.ai.cloudflare.com/v1",
+   "defaultModel": "claude-sonnet-4-6",
+   "keyFields": [
+    {
+     "id": "accountId",
+     "label": "Cloudflare Account ID"
+    },
+    {
+     "id": "gatewayId",
+     "label": "Cloudflare AI Gateway ID"
+    }
+   ],
+   "keyBaseUrl": "https://gateway.ai.cloudflare.com/v1/{accountId}/{gatewayId}/anthropic",
+   "models": [
+    {
+     "id": "claude-sonnet-4-6",
+     "name": "Claude Sonnet 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 64000
+    }
+   ]
+  },
+  "radius": {
+   "api": "pi-messages",
+   "baseUrl": "https://radius.pi.dev/v1",
+   "defaultModel": "balanced",
+   "liveCatalog": {
+    "kind": "radius",
+    "path": "/config"
+   }
+  },
+  "apple-fm": {
+   "api": "apple-fm",
+   "baseUrl": "http://127.0.0.1",
+   "defaultModel": "system",
+   "models": [
+    {
+     "id": "system",
+     "name": "Apple Foundation Models",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 8192,
+     "maxTokens": 1024,
+     "compat": {
+      "supportsTools": true,
+      "supportsJsonSchemaResponseFormat": true,
+      "supportsDeveloperRole": false,
+      "supportsUsageInStreaming": true
+     }
+    }
+   ]
+  },
+  "zai": {
+   "methodBaseUrls": {
+    "global": "https://api.z.ai/api/paas/v4",
+    "cn": "https://open.bigmodel.cn/api/paas/v4",
+    "coding-global": "https://api.z.ai/api/coding/paas/v4",
+    "coding-cn": "https://open.bigmodel.cn/api/coding/paas/v4"
+   }
+  },
+  "moonshot": {
+   "methodBaseUrls": {
+    "api-key-cn": "https://api.moonshot.cn/v1"
+   }
+  },
+  "stepfun": {
+   "methodBaseUrls": {
+    "standard-api-key-cn": "https://api.stepfun.com/v1",
+    "standard-api-key-intl": "https://api.stepfun.ai/v1"
+   }
+  },
+  "stepfun-plan": {
+   "methodBaseUrls": {
+    "plan-api-key-cn": "https://api.stepfun.com/step_plan/v1",
+    "plan-api-key-intl": "https://api.stepfun.ai/step_plan/v1"
+   }
+  },
+  "xiaomi-token-plan": {
+   "methodBaseUrls": {
+    "token-plan-ams": "https://token-plan-ams.xiaomimimo.com/v1",
+    "token-plan-cn": "https://token-plan-cn.xiaomimimo.com/v1",
+    "token-plan-sgp": "https://token-plan-sgp.xiaomimimo.com/v1"
+   }
+  },
+  "google": {
+   "liveCatalog": {
+    "kind": "google",
+    "path": "/models?pageSize=1000",
+    "apiKeyHeader": "x-goog-api-key"
+   }
+  },
+  "anthropic-vertex": {
+   "api": "anthropic-messages",
+   "baseUrl": "https://aiplatform.googleapis.com",
+   "defaultModel": "claude-sonnet-4-6",
+   "models": [
+    {
+     "id": "claude-fable-5",
+     "name": "Claude Fable 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-opus-5",
+     "name": "Claude Opus 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-mythos-5",
+     "name": "Claude Mythos 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-sonnet-5",
+     "name": "Claude Sonnet 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-opus-4-8",
+     "name": "Claude Opus 4.8",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-opus-4-6",
+     "name": "Claude Opus 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": null,
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-sonnet-4-6",
+     "name": "Claude Sonnet 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": null,
+      "max": "max"
+     }
+    }
+   ],
+   "name": "Anthropic Vertex"
+  },
+  "google-vertex": {
+   "name": "Google Vertex AI",
+   "api": "google-vertex",
+   "baseUrl": "https://{location}-aiplatform.googleapis.com",
+   "modelsFrom": "google"
+  },
+  "microsoft-foundry": {
+   "name": "Microsoft Foundry",
+   "api": "openai-completions",
+   "modelsFromCredential": true
+  },
+  "amazon-bedrock-mantle": {
+   "name": "Amazon Bedrock Mantle",
+   "api": "openai-completions",
+   "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/v1",
+   "envVars": [
+    "AWS_BEARER_TOKEN_BEDROCK"
+   ],
+   "models": [
+    {
+     "id": "anthropic.claude-opus-5",
+     "name": "Claude Opus 5",
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "anthropic.claude-sonnet-5",
+     "name": "Claude Sonnet 5",
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "anthropic.claude-opus-4-7",
+     "name": "Claude Opus 4.7",
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "anthropic.claude-mythos-5",
+     "name": "Claude Mythos 5",
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "anthropic.claude-mythos-preview",
+     "name": "Claude Mythos Preview",
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    }
+   ]
+  },
+  "amazon-bedrock": {
+   "name": "Amazon Bedrock",
+   "api": "bedrock-converse-stream",
+   "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+   "envVars": [
+    "AWS_BEARER_TOKEN_BEDROCK"
+   ],
+   "modelsFromService": true
+  }
+ }
+}

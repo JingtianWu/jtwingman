@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "paused": {
+      "description": "True pauses everything: no schedule fires and no new background work starts, and the work in flight is paused. False resumes what the pause paused.",
+      "type": "boolean"
+    },
+    "reason": {
+      "description": "Why, when pausing.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "paused"
+  ],
+  "title": "PauseSetParams",
+  "type": "object"
+}

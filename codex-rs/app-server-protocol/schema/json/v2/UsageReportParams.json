@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "UsageSource": {
+      "description": "The kind of work usage came from.",
+      "oneOf": [
+        {
+          "description": "Slow thinking in a conversation, with its compaction and summaries.",
+          "enum": [
+            "conversation"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Voice replies and transcription.",
+          "enum": [
+            "voice"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A background task the user or JT started.",
+          "enum": [
+            "task"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A background task a schedule started.",
+          "enum": [
+            "scheduledRun"
+          ],
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "properties": {
+    "days": {
+      "description": "The last this many days, from 1 to 365; 30 when not given.",
+      "format": "uint32",
+      "minimum": 0.0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "source": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/UsageSource"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Only this source's usage; all of it when not given."
+    }
+  },
+  "title": "UsageReportParams",
+  "type": "object"
+}

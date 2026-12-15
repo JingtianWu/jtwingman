@@ -1,0 +1,16 @@
+name: Documentation issue
+description: Something in the README or docs is missing, wrong or unclear
+labels:
+  - documentation
+body:
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is missing, wrong or unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where did you find it?
+      description: A link or the file's name.

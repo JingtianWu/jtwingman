@@ -1,0 +1,16 @@
+{
+  "playabilityStatus": {
+    "status": "OK"
+  },
+  "captions": {
+    "playerCaptionsTracklistRenderer": {
+      "audioTracks": [],
+      "translationLanguages": []
+    }
+  },
+  "videoDetails": {
+    "videoId": "madeupvideo",
+    "title": "A made-up video without captions",
+    "lengthSeconds": "288"
+  }
+}

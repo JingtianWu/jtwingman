@@ -1,0 +1,24 @@
+{"title":"Why water is sticky","beats":[
+{"say":"A water molecule is one oxygen atom holding two small hydrogen atoms.","marks":[
+ {"kind":"model","id":"water","parts":[
+  {"id":"m1","solid":"group","at":[0,0,0]},
+  {"id":"o1","in":"m1","solid":"ball","size":2.6,"material":"shiny","tint":"red","label":"oxygen"},
+  {"id":"h1","in":"m1","solid":"ball","size":1.5,"at":[1.5,-1.15,0],"material":"shiny","tint":"white","label":"hydrogen"},
+  {"id":"h2","in":"m1","solid":"ball","size":1.5,"at":[-1.5,-1.15,0],"material":"shiny","tint":"white"},
+  {"in":"m1","solid":"pipe","from":"o1","to":"h1","thick":0.4,"material":"gold"},
+  {"in":"m1","solid":"pipe","from":"o1","to":"h2","thick":0.4,"material":"gold"}
+ ],"view":{"turn":20,"tilt":12}}]},
+{"say":"Oxygen pulls the shared electrons closer, so its side is slightly negative.","marks":[
+ {"kind":"change","target":"water","parts":[
+  {"id":"cloud","in":"m1","solid":"ball","size":[4.6,4.2,3.8],"at":[0,0.35,0],"material":"glass","tint":"gold","label":"electron cloud"},
+  {"id":"e","in":"m1","solid":"ball","size":0.2,"at":[1.9,0.3,0],"material":"glow","tint":"yellow","repeat":{"count":5,"around":"y"},"motion":[{"kind":"spin","axis":"y","every":5}]}]}]},
+{"say":"So the hydrogen of one molecule is drawn to the oxygen of the next.","marks":[
+ {"kind":"change","target":"water","remove":["e","cloud"],"parts":[
+  {"id":"m2","solid":"group","at":[5,-3.6,0.4],"turn":[0,30,20]},
+  {"id":"o2","in":"m2","solid":"ball","size":2.6,"material":"shiny","tint":"red"},
+  {"id":"h3","in":"m2","solid":"ball","size":1.5,"at":[1.5,-1.15,0],"material":"shiny","tint":"white"},
+  {"id":"h4","in":"m2","solid":"ball","size":1.5,"at":[-1.5,-1.15,0],"material":"shiny","tint":"white"},
+  {"in":"m2","solid":"pipe","from":"o2","to":"h3","thick":0.4,"material":"gold"},
+  {"in":"m2","solid":"pipe","from":"o2","to":"h4","thick":0.4,"material":"gold"},
+  {"id":"bond","solid":"ball","size":0.2,"at":[2.35,-1.75,0.1],"material":"glow","tint":"gold","repeat":{"count":4,"step":[0.42,-0.3,0.05]},"label":"hydrogen bond"}]}]}
+]}

@@ -1,0 +1,36 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "codex-watches"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "codex_watches"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+chardetng = { workspace = true }
+codex-file-watcher = { workspace = true }
+codex-scheduler = { workspace = true }
+ego-tree = { workspace = true }
+encoding_rs = { workspace = true }
+futures = { workspace = true, features = ["alloc"] }
+regex = { workspace = true }
+reqwest = { workspace = true }
+scraper = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true, features = ["macros", "net", "rt", "sync", "time"] }
+url = { workspace = true }
+
+[dev-dependencies]
+codex-inbox = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt"] }
+wiremock = { workspace = true }

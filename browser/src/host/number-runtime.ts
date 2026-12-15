@@ -1,0 +1,16 @@
+export {
+  MAX_TIMER_TIMEOUT_MS,
+  addTimerTimeoutGraceMs,
+  clampPositiveTimerTimeoutMs,
+  clampTimerTimeoutMs,
+  isFutureDateTimestampMs,
+  parseFiniteNumber,
+  parseStrictFiniteNumber,
+  parseStrictInteger,
+  parseStrictNonNegativeInteger,
+  parseStrictPositiveInteger,
+  resolveExpiresAtMsFromDurationMs,
+  resolveIntegerOption,
+  resolveNonNegativeIntegerOption,
+  resolveTimerTimeoutMs,
+} from "./packages/normalization-core/src/number-coercion.js";

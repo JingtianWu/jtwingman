@@ -1,0 +1,301 @@
+/* =============================================
+   SURFACES: panels, and the controls every part of the HUD shares
+   ============================================= */
+
+/* A panel's outline and what is inside it. The panel itself takes no pointer, only its drawn shape
+   and its content do, so clicks beside the shape reach what is beneath. */
+.hud-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 20px var(--panel-inset) 18px;
+  pointer-events: none;
+}
+
+.hud-panel > :not(hud-frame) {
+  position: relative;
+  pointer-events: auto;
+}
+
+hud-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+hud-frame > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hud-frame__fill {
+  fill: var(--panel-fill);
+  pointer-events: fill;
+}
+
+.hud-frame__sheen-start {
+  stop-color: var(--gold);
+  stop-opacity: 0.15;
+}
+
+.hud-frame__sheen-middle {
+  stop-color: var(--surface);
+  stop-opacity: 0.34;
+}
+
+.hud-frame__sheen-end {
+  stop-color: var(--surface);
+  stop-opacity: 0.12;
+}
+
+.hud-frame__outline {
+  filter: drop-shadow(0 0 5px var(--glow));
+}
+
+.hud-frame__outline > path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-opacity: 0.78;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 28px;
+  margin-top: -4px;
+}
+
+.panel-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--gold);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 2.65px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Small capitals: a section's name, a field's label. */
+.hud-label {
+  color: var(--dim);
+  font-size: 10.5px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* The square gold tile: a panel's main controls and who is speaking. */
+.hud-tile {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--gold);
+  font: inherit;
+  transition:
+    background var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.hud-tile > svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6px;
+}
+
+button.hud-tile:hover:not(:disabled),
+button.hud-tile[aria-expanded="true"] {
+  border-color: var(--muted);
+  background: var(--bg-hover);
+  color: var(--gold-hot);
+}
+
+button.hud-tile:disabled {
+  color: var(--dim);
+}
+
+/* A quiet icon button in a panel's head or on a row. */
+.hud-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  padding: 0;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+}
+
+.hud-icon > svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.6px;
+}
+
+.hud-icon:hover:not(:disabled),
+.hud-icon[aria-pressed="true"],
+.hud-icon[aria-expanded="true"] {
+  border-color: var(--border-faint);
+  background: var(--surface-raised);
+  color: var(--gold-hot);
+}
+
+.hud-icon:disabled {
+  opacity: 0.5;
+}
+
+/* A button in small capitals: New, Mark all read, a filter. */
+.hud-cap,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--muted);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.hud-cap {
+  font-weight: 500;
+}
+
+.btn {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.hud-cap svg,
+.btn svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8px;
+}
+
+.hud-cap:hover:not(:disabled),
+.btn:hover:not(:disabled) {
+  border-color: var(--muted);
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.hud-cap[aria-selected="true"] {
+  border-color: var(--gold);
+  background: var(--bg-hover);
+  color: var(--gold-hot);
+}
+
+.hud-cap:disabled,
+.btn:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.45;
+}
+
+.btn.primary {
+  border-color: var(--gold);
+  background: var(--bg-hover);
+  color: var(--gold-hot);
+}
+
+.btn.primary:hover:not(:disabled) {
+  border-color: var(--gold-hot);
+  box-shadow: 0 0 10px var(--glow-soft);
+}
+
+.btn.danger {
+  border-color: color-mix(in srgb, var(--danger-line) 72%, transparent);
+  background: var(--danger-fill);
+  color: var(--danger);
+}
+
+.btn.danger:hover:not(:disabled) {
+  border-color: var(--danger-line);
+  background: var(--danger-fill-hover);
+  color: var(--danger);
+}
+
+.btn--xs {
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+}
+
+/* A row with the gold outline: a conversation, a task, a mailbox item. */
+.hud-row {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  background: var(--surface);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.hud-row:hover {
+  border-color: var(--muted);
+  background: var(--bg-hover);
+}
+
+/* Present for assistive technology only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

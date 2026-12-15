@@ -1,0 +1,20 @@
+load("//:defs.bzl", "codex_rust_crate")
+
+exports_files(
+    [
+        "tests/fixtures/invoice.pdf",
+        "tests/fixtures/long.pdf",
+        "tests/fixtures/mixed.pdf",
+        "tests/fixtures/scanned.pdf",
+    ],
+    visibility = [
+        "//codex-rs/attachments:__pkg__",
+        "//codex-rs/core:__pkg__",
+    ],
+)
+
+codex_rust_crate(
+    name = "pdf",
+    compile_data = glob(["tests/fixtures/**"]),
+    crate_name = "codex_utils_pdf",
+)

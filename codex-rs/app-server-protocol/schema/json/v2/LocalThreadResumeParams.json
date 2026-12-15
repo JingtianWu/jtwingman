@@ -1,0 +1,1166 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "AbsolutePathBuf": {
+      "description": "A path that is guaranteed to be absolute and normalized (though it is not guaranteed to be canonicalized or exist on the filesystem).\n\nIMPORTANT: When deserializing an `AbsolutePathBuf`, a base path must be set using [AbsolutePathBufGuard::new]. If no base path is set, the deserialization will fail unless the path being deserialized is already absolute.",
+      "type": "string"
+    },
+    "AgentContent": {
+      "oneOf": [
+        {
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "text"
+              ],
+              "title": "TextAgentContentType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "type"
+          ],
+          "title": "TextAgentContent",
+          "type": "object"
+        },
+        {
+          "description": "Opaque state only the origin's provider can read, such as encrypted reasoning.",
+          "properties": {
+            "data": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "provider_state"
+              ],
+              "title": "ProviderStateAgentContentType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data",
+            "kind",
+            "type"
+          ],
+          "title": "ProviderStateAgentContent",
+          "type": "object"
+        }
+      ]
+    },
+    "ApprovalsReviewer": {
+      "description": "Who reviews approval requests, such as sandbox escapes, blocked network access and MCP approval prompts: the user, or the approvals reviewer, which asks the user only when it cannot decide. Defaults to `user`.",
+      "enum": [
+        "user",
+        "auto_review"
+      ],
+      "type": "string"
+    },
+    "AskForApproval": {
+      "oneOf": [
+        {
+          "enum": [
+            "untrusted",
+            "on-request",
+            "never"
+          ],
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "granular": {
+              "properties": {
+                "mcp_elicitations": {
+                  "type": "boolean"
+                },
+                "request_permissions": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "rules": {
+                  "type": "boolean"
+                },
+                "sandbox_approval": {
+                  "type": "boolean"
+                },
+                "skill_approval": {
+                  "default": false,
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "mcp_elicitations",
+                "rules",
+                "sandbox_approval"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "granular"
+          ],
+          "title": "GranularAskForApproval",
+          "type": "object"
+        }
+      ]
+    },
+    "CarriedAgentMessage": {
+      "properties": {
+        "phase": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/MessagePhase"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "CodexHarnessMetadata": {
+      "description": "Metadata owned by the Codex harness and persisted with a response item.",
+      "properties": {
+        "client_authored": {
+          "default": false,
+          "description": "Whether a developer message was supplied by an app-server client.",
+          "type": "boolean"
+        },
+        "compaction_model_hash": {
+          "description": "Producer compatibility for an opaque compaction item, never the currently selected model.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fallback_token_limit_override": {
+          "description": "The originating history budget, including any tool-specific allowance. Measured in tokens and reused when replaying persisted history.",
+          "format": "uint",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "harness_authored_configuration": {
+          "description": "Whether a response configuration update was created by the Codex harness itself.",
+          "type": "boolean"
+        },
+        "inherited_user_message": {
+          "description": "Copied parent context stays model-visible but must not become child-local authorization.",
+          "type": "boolean"
+        },
+        "user_input_order": {
+          "description": "Thread acceptance order, independent of when queued user input reaches model history.",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ConversationEntry": {
+      "description": "One model-history item.",
+      "properties": {
+        "body": {
+          "$ref": "#/definitions/EntryBody"
+        },
+        "harness": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CodexHarnessMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "description": "The provider's id for the item, unchanged, so ids derived from it stay stable.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metadata": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ItemMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "$ref": "#/definitions/EntryOrigin"
+        }
+      },
+      "required": [
+        "body",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "EntryBody": {
+      "description": "What an entry holds.",
+      "oneOf": [
+        {
+          "properties": {
+            "content": {
+              "items": {
+                "$ref": "#/definitions/EntryContent"
+              },
+              "type": "array"
+            },
+            "phase": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/MessagePhase"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "role": {
+              "$ref": "#/definitions/MessageRole"
+            },
+            "signature": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/ProviderState"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Opaque provider state for the single text block recorded in this message."
+            },
+            "type": {
+              "enum": [
+                "message"
+              ],
+              "title": "MessageEntryBodyType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "content",
+            "role",
+            "type"
+          ],
+          "title": "MessageEntryBody",
+          "type": "object"
+        },
+        {
+          "description": "Instructions and context JT gives the model.",
+          "properties": {
+            "content": {
+              "items": {
+                "$ref": "#/definitions/EntryContent"
+              },
+              "type": "array"
+            },
+            "type": {
+              "enum": [
+                "context"
+              ],
+              "title": "ContextEntryBodyType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "content",
+            "type"
+          ],
+          "title": "ContextEntryBody",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "redacted": {
+              "description": "The provider withheld the reasoning; only the signature can be replayed.",
+              "type": "boolean"
+            },
+            "signature": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/ProviderState"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The provider's whole reasoning item, to replay it to the model that made it."
+            },
+            "text": {
+              "description": "The model's reasoning in words: its summary, else its reasoning text.",
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "thinking"
+              ],
+              "title": "ThinkingEntryBodyType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "type"
+          ],
+          "title": "ThinkingEntryBody",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "arguments": {
+              "description": "The input exactly as the model wrote it: JSON text, or free text for freeform tools.",
+              "type": "string"
+            },
+            "call_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "encrypted_arguments": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/ProviderState"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Encrypted arguments some models send beside the plain ones."
+            },
+            "kind": {
+              "$ref": "#/definitions/ToolKind"
+            },
+            "name": {
+              "type": "string"
+            },
+            "namespace": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/ProviderState"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Opaque reasoning attached to the call, replayed only within its origin's context."
+            },
+            "type": {
+              "enum": [
+                "tool_call"
+              ],
+              "title": "ToolCallEntryBodyType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "arguments",
+            "kind",
+            "name",
+            "type"
+          ],
+          "title": "ToolCallEntryBody",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "call_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kind": {
+              "$ref": "#/definitions/ToolKind"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "namespace": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "output": {
+              "$ref": "#/definitions/ToolOutput"
+            },
+            "type": {
+              "enum": [
+                "tool_result"
+              ],
+              "title": "ToolResultEntryBodyType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "output",
+            "type"
+          ],
+          "title": "ToolResultEntryBody",
+          "type": "object"
+        },
+        {
+          "description": "A message between agents.",
+          "properties": {
+            "author": {
+              "type": "string"
+            },
+            "carried_as_message": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/CarriedAgentMessage"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Set when the communication travelled as an assistant message: its exact text and phase."
+            },
+            "content": {
+              "items": {
+                "$ref": "#/definitions/AgentContent"
+              },
+              "type": "array"
+            },
+            "recipient": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "agent_message"
+              ],
+              "title": "AgentMessageEntryBodyType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "author",
+            "content",
+            "recipient",
+            "type"
+          ],
+          "title": "AgentMessageEntryBody",
+          "type": "object"
+        },
+        {
+          "description": "A tool the provider ran itself.",
+          "properties": {
+            "kind": {
+              "$ref": "#/definitions/HostedToolKind"
+            },
+            "record": {
+              "$ref": "#/definitions/ProviderState"
+            },
+            "summary": {
+              "description": "What the tool did, in words, for models that cannot read the record.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "enum": [
+                "hosted_tool"
+              ],
+              "title": "HostedToolEntryBodyType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "record",
+            "type"
+          ],
+          "title": "HostedToolEntryBody",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "state": {
+              "$ref": "#/definitions/ProviderState"
+            },
+            "summary": {
+              "description": "What the compaction kept, in plain text, for models that cannot read `state`.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "enum": [
+                "compaction"
+              ],
+              "title": "CompactionEntryBodyType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "type"
+          ],
+          "title": "CompactionEntryBody",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "reasoning_effort": {
+              "$ref": "#/definitions/ReasoningEffort"
+            },
+            "type": {
+              "enum": [
+                "configuration"
+              ],
+              "title": "ConfigurationEntryBodyType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "reasoning_effort",
+            "type"
+          ],
+          "title": "ConfigurationEntryBody",
+          "type": "object"
+        },
+        {
+          "description": "A provider item no neutral body can hold without loss.",
+          "properties": {
+            "data": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "provider"
+              ],
+              "title": "ProviderEntryBodyType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data",
+            "kind",
+            "type"
+          ],
+          "title": "ProviderEntryBody",
+          "type": "object"
+        }
+      ]
+    },
+    "EntryContent": {
+      "description": "A block of message content.",
+      "oneOf": [
+        {
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "text"
+              ],
+              "title": "TextEntryContentType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "type"
+          ],
+          "title": "TextEntryContent",
+          "type": "object"
+        },
+        {
+          "description": "An image by URL: a data URL or an attachment reference.",
+          "properties": {
+            "detail": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/ImageDetail"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The resolution the user asked for, as a hint for adapters that support one."
+            },
+            "type": {
+              "enum": [
+                "image"
+              ],
+              "title": "ImageEntryContentType",
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "url"
+          ],
+          "title": "ImageEntryContent",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "audio"
+              ],
+              "title": "AudioEntryContentType",
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "url"
+          ],
+          "title": "AudioEntryContent",
+          "type": "object"
+        }
+      ]
+    },
+    "EntryOrigin": {
+      "description": "The runtime, adapter and model in effect when an entry was recorded, with the endpoint and session it was made in: the replay context its provider state belongs to.",
+      "properties": {
+        "api": {
+          "description": "The adapter's API family, such as `openai-responses`.",
+          "type": "string"
+        },
+        "base_url_hash": {
+          "description": "The provider endpoint's hash (`replay_context_hash`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "runtime": {
+          "$ref": "#/definitions/EntryRuntime"
+        },
+        "session_hash": {
+          "description": "The session's hash.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "api",
+        "model",
+        "provider",
+        "runtime"
+      ],
+      "type": "object"
+    },
+    "EntryRuntime": {
+      "description": "Which of JT's runtimes recorded an entry.",
+      "enum": [
+        "reasoning",
+        "voice"
+      ],
+      "type": "string"
+    },
+    "ExecutedToolCall": {
+      "description": "A model-attempted Codex tool invocation captured at the shared runtime boundary.",
+      "properties": {
+        "arguments": {
+          "$ref": "#/definitions/ExecutedToolCallArguments"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "arguments",
+        "name"
+      ],
+      "type": "object"
+    },
+    "ExecutedToolCallArguments": {
+      "anyOf": [
+        true
+      ],
+      "description": "Raw model arguments or trusted truncation metadata for an attempted tool call."
+    },
+    "HostedToolKind": {
+      "enum": [
+        "web_search",
+        "image_generation",
+        "tool_search"
+      ],
+      "type": "string"
+    },
+    "ImageDetail": {
+      "enum": [
+        "auto",
+        "low",
+        "high",
+        "original"
+      ],
+      "type": "string"
+    },
+    "ItemMetadata": {
+      "description": "Facts the harness keeps for one item beside its content.",
+      "properties": {
+        "cell_id": {
+          "description": "Code-mode cell shared by its `exec` and later `wait` outputs.",
+          "readOnly": true,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "create_time": {
+          "description": "Creation time in fractional Unix seconds.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "executed_tool_calls": {
+          "items": {
+            "$ref": "#/definitions/ExecutedToolCall"
+          },
+          "readOnly": true,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "tool_calls_complete": {
+          "description": "Whether the cell's call inventory was recorded without losing calls or arguments.",
+          "readOnly": true,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "turn_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "MessagePhase": {
+      "description": "Classifies an assistant message as interim commentary or final answer text.\n\nProviders do not emit this consistently, so callers must treat `None` as \"phase unknown\" and keep compatibility behavior for legacy models.",
+      "oneOf": [
+        {
+          "description": "Mid-turn assistant text (for example preamble/progress narration).\n\nAdditional tool calls or assistant output may follow before turn completion.",
+          "enum": [
+            "commentary"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The assistant's terminal answer text for the current turn.",
+          "enum": [
+            "final_answer"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "MessageRole": {
+      "enum": [
+        "user",
+        "assistant"
+      ],
+      "type": "string"
+    },
+    "Personality": {
+      "enum": [
+        "default",
+        "friendly",
+        "pragmatic"
+      ],
+      "type": "string"
+    },
+    "ProviderState": {
+      "description": "Opaque state only the origin's provider can read, such as encrypted reasoning.",
+      "properties": {
+        "data": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "data",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "ReasoningEffort": {
+      "description": "A non-empty reasoning effort value advertised by the model.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "SandboxMode": {
+      "enum": [
+        "read-only",
+        "workspace-write",
+        "danger-full-access"
+      ],
+      "type": "string"
+    },
+    "SortDirection": {
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "type": "string"
+    },
+    "ThreadResumeInitialTurnsPageParams": {
+      "properties": {
+        "itemsView": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TurnItemsView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How much item detail to include for each returned turn; defaults to summary."
+        },
+        "limit": {
+          "description": "Optional turn page size.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sortDirection": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SortDirection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional turn pagination direction; defaults to descending."
+        }
+      },
+      "type": "object"
+    },
+    "ToolKind": {
+      "description": "How a tool takes its input.",
+      "oneOf": [
+        {
+          "description": "JSON arguments.",
+          "enum": [
+            "function"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Free text, such as a patch.",
+          "enum": [
+            "freeform"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "JT's tool search.",
+          "enum": [
+            "search"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "ToolOutput": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/definitions/ToolOutputBlock"
+          },
+          "type": "array"
+        }
+      ],
+      "description": "A tool's output: plain text, or blocks."
+    },
+    "ToolOutputBlock": {
+      "oneOf": [
+        {
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "text"
+              ],
+              "title": "TextToolOutputBlockType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "type"
+          ],
+          "title": "TextToolOutputBlock",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "detail": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/ImageDetail"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "enum": [
+                "image"
+              ],
+              "title": "ImageToolOutputBlockType",
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "url"
+          ],
+          "title": "ImageToolOutputBlock",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "audio"
+              ],
+              "title": "AudioToolOutputBlockType",
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "url"
+          ],
+          "title": "AudioToolOutputBlock",
+          "type": "object"
+        },
+        {
+          "description": "Opaque state only the origin's provider can read, such as encrypted reasoning.",
+          "properties": {
+            "data": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "provider_state"
+              ],
+              "title": "ProviderStateToolOutputBlockType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data",
+            "kind",
+            "type"
+          ],
+          "title": "ProviderStateToolOutputBlock",
+          "type": "object"
+        }
+      ]
+    },
+    "TurnItemsView": {
+      "oneOf": [
+        {
+          "description": "`items` was not loaded for this turn. The field is intentionally empty.",
+          "enum": [
+            "notLoaded"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "`items` contains only a display summary for this turn.",
+          "enum": [
+            "summary"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "`items` contains every ThreadItem available from persisted app-server history for this turn.",
+          "enum": [
+            "full"
+          ],
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "description": "There are three ways to resume a thread: 1. By thread_id: load the thread from disk by thread_id and resume it. 2. By history: instantiate the thread from memory and resume it. 3. By path: load the thread from disk by path and resume it.\n\nFor non-running threads, the precedence is: history > non-empty path > thread_id. If using history or a non-empty path for a non-running thread, the thread_id param will be ignored.\n\nIf thread_id identifies a running thread, app-server rejoins that thread and treats a non-empty path as a consistency check against the active rollout path. Empty string path values are treated as absent.\n\nPrefer using thread_id whenever possible.",
+  "properties": {
+    "approvalPolicy": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/AskForApproval"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "approvalsReviewer": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/ApprovalsReviewer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Override where approval requests are routed for review on this thread and subsequent turns."
+    },
+    "baseInstructions": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "config": {
+      "additionalProperties": true,
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "cwd": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "developerInstructions": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "excludeTurns": {
+      "description": "When true, return only thread metadata and live-resume state without populating `thread.turns`. This is useful when the client plans to call `thread/turns/list` immediately after resuming. Full-history hydration is deprecated for paginated threads; use this with `thread/turns/list` and `thread/items/list` instead.",
+      "type": "boolean"
+    },
+    "model": {
+      "description": "Configuration overrides for the resumed thread, if any.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "modelProvider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "personality": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Personality"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sandbox": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/SandboxMode"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "serviceTier": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "threadId": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "threadId"
+  ],
+  "title": "LocalThreadResumeParams",
+  "type": "object"
+}

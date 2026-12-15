@@ -1,0 +1,2 @@
+- If the user's request is fulfilled, report the result concisely and do not call another tool.
+- Never repeat, undo, or recreate the completed action.

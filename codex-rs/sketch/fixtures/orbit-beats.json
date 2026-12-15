@@ -1,0 +1,489 @@
+[
+  {
+    "sketchId": "sketch",
+    "title": "How rockets reach orbit",
+    "continues": false,
+    "index": 0,
+    "count": 7,
+    "replyId": "reply_0",
+    "text": "An orbit is a fall that never reaches the ground.",
+    "marks": [
+      {
+        "tone": "main",
+        "bold": true,
+        "dashed": false,
+        "shape": "orb",
+        "x": 250,
+        "y": 450,
+        "w": 360,
+        "h": 360,
+        "text": "Earth",
+        "filled": true
+      },
+      {
+        "tone": "quiet",
+        "bold": false,
+        "dashed": true,
+        "shape": "orb",
+        "x": 90,
+        "y": 290,
+        "w": 680,
+        "h": 680,
+        "text": null,
+        "filled": false
+      },
+      {
+        "tone": "quiet",
+        "bold": false,
+        "dashed": false,
+        "shape": "note",
+        "x": 64,
+        "y": 250,
+        "text": "orbit",
+        "size": "medium",
+        "align": "start"
+      }
+    ]
+  },
+  {
+    "sketchId": "sketch",
+    "title": "How rockets reach orbit",
+    "continues": false,
+    "index": 1,
+    "count": 7,
+    "replyId": "reply_1",
+    "text": "A rocket is mostly fuel, stacked in stages, with a small load on top.",
+    "marks": [
+      {
+        "tone": "main",
+        "bold": false,
+        "dashed": false,
+        "shape": "block",
+        "x": 1040,
+        "y": 480,
+        "w": 150,
+        "h": 300,
+        "text": "fuel",
+        "filled": true
+      },
+      {
+        "tone": "main",
+        "bold": false,
+        "dashed": false,
+        "shape": "block",
+        "x": 1040,
+        "y": 260,
+        "w": 150,
+        "h": 200,
+        "text": "fuel",
+        "filled": false
+      },
+      {
+        "tone": "main",
+        "bold": false,
+        "dashed": false,
+        "shape": "trace",
+        "points": [
+          {
+            "x": 1040,
+            "y": 248
+          },
+          {
+            "x": 1056,
+            "y": 160
+          },
+          {
+            "x": 1115,
+            "y": 76
+          },
+          {
+            "x": 1174,
+            "y": 160
+          },
+          {
+            "x": 1190,
+            "y": 248
+          }
+        ],
+        "curved": true,
+        "closed": false,
+        "filled": false,
+        "arrow": false
+      },
+      {
+        "tone": "main",
+        "bold": false,
+        "dashed": false,
+        "shape": "note",
+        "x": 1230,
+        "y": 170,
+        "text": "load",
+        "size": "medium",
+        "align": "start"
+      },
+      {
+        "tone": "main",
+        "bold": false,
+        "dashed": false,
+        "shape": "note",
+        "x": 1230,
+        "y": 360,
+        "text": "second stage",
+        "size": "medium",
+        "align": "start"
+      },
+      {
+        "tone": "main",
+        "bold": false,
+        "dashed": false,
+        "shape": "note",
+        "x": 1230,
+        "y": 630,
+        "text": "first stage",
+        "size": "medium",
+        "align": "start"
+      }
+    ]
+  },
+  {
+    "sketchId": "sketch",
+    "title": "How rockets reach orbit",
+    "continues": false,
+    "index": 2,
+    "count": 7,
+    "replyId": "reply_2",
+    "text": "The engine throws hot gas down, and that pushes the rocket up.",
+    "marks": [
+      {
+        "tone": "main",
+        "bold": false,
+        "dashed": false,
+        "shape": "trace",
+        "points": [
+          {
+            "x": 1080,
+            "y": 790
+          },
+          {
+            "x": 1150,
+            "y": 790
+          },
+          {
+            "x": 1170,
+            "y": 830
+          },
+          {
+            "x": 1060,
+            "y": 830
+          }
+        ],
+        "curved": false,
+        "closed": true,
+        "filled": false,
+        "arrow": false
+      },
+      {
+        "tone": "strong",
+        "bold": true,
+        "dashed": false,
+        "shape": "trace",
+        "points": [
+          {
+            "x": 1075,
+            "y": 840
+          },
+          {
+            "x": 1085,
+            "y": 910
+          },
+          {
+            "x": 1115,
+            "y": 975
+          },
+          {
+            "x": 1145,
+            "y": 910
+          },
+          {
+            "x": 1155,
+            "y": 840
+          }
+        ],
+        "curved": true,
+        "closed": false,
+        "filled": false,
+        "arrow": false
+      },
+      {
+        "tone": "strong",
+        "bold": false,
+        "dashed": false,
+        "shape": "link",
+        "from": {
+          "x": 1330,
+          "y": 820
+        },
+        "to": {
+          "x": 1330,
+          "y": 960
+        },
+        "bend": 0,
+        "text": "hot gas"
+      },
+      {
+        "tone": "good",
+        "bold": true,
+        "dashed": false,
+        "shape": "link",
+        "from": {
+          "x": 940,
+          "y": 700
+        },
+        "to": {
+          "x": 940,
+          "y": 400
+        },
+        "bend": 0,
+        "text": "push"
+      }
+    ]
+  },
+  {
+    "sketchId": "sketch",
+    "title": "How rockets reach orbit",
+    "continues": false,
+    "index": 3,
+    "count": 7,
+    "replyId": "reply_3",
+    "text": "When the first stage runs dry it drops away, so there is less weight to push.",
+    "marks": [
+      {
+        "tone": "bad",
+        "bold": false,
+        "dashed": false,
+        "shape": "focus",
+        "x": 1040,
+        "y": 480,
+        "w": 150,
+        "h": 300,
+        "style": "brackets"
+      },
+      {
+        "tone": "bad",
+        "bold": false,
+        "dashed": false,
+        "shape": "link",
+        "from": {
+          "x": 1440,
+          "y": 640
+        },
+        "to": {
+          "x": 1530,
+          "y": 770
+        },
+        "bend": -30,
+        "text": null
+      },
+      {
+        "tone": "bad",
+        "bold": false,
+        "dashed": false,
+        "shape": "note",
+        "x": 1500,
+        "y": 810,
+        "text": "let go",
+        "size": "medium",
+        "align": "middle"
+      }
+    ]
+  },
+  {
+    "sketchId": "sketch",
+    "title": "How rockets reach orbit",
+    "continues": false,
+    "index": 4,
+    "count": 7,
+    "replyId": "reply_4",
+    "text": "Above the thick air it tips over, and spends most of its fuel going sideways.",
+    "marks": [
+      {
+        "tone": "strong",
+        "bold": true,
+        "dashed": false,
+        "shape": "trace",
+        "points": [
+          {
+            "x": 430,
+            "y": 445
+          },
+          {
+            "x": 432,
+            "y": 380
+          },
+          {
+            "x": 470,
+            "y": 325
+          },
+          {
+            "x": 560,
+            "y": 312
+          },
+          {
+            "x": 640,
+            "y": 352
+          }
+        ],
+        "curved": true,
+        "closed": false,
+        "filled": false,
+        "arrow": true
+      },
+      {
+        "tone": "strong",
+        "bold": false,
+        "dashed": false,
+        "shape": "note",
+        "x": 640,
+        "y": 250,
+        "text": "sideways",
+        "size": "medium",
+        "align": "start"
+      }
+    ]
+  },
+  {
+    "sketchId": "sketch",
+    "title": "How rockets reach orbit",
+    "continues": false,
+    "index": 5,
+    "count": 7,
+    "replyId": "reply_5",
+    "text": "At nearly eight kilometres a second, the Earth curves away as fast as the rocket falls.",
+    "marks": [
+      {
+        "tone": "bad",
+        "bold": false,
+        "dashed": false,
+        "shape": "link",
+        "from": {
+          "x": 738,
+          "y": 500
+        },
+        "to": {
+          "x": 614,
+          "y": 560
+        },
+        "bend": 0,
+        "text": null
+      },
+      {
+        "tone": "bad",
+        "bold": false,
+        "dashed": false,
+        "shape": "note",
+        "x": 790,
+        "y": 480,
+        "text": "gravity",
+        "size": "small",
+        "align": "start"
+      },
+      {
+        "tone": "strong",
+        "bold": false,
+        "dashed": false,
+        "shape": "note",
+        "x": 440,
+        "y": 120,
+        "text": "7.8 km/s",
+        "size": "large",
+        "align": "middle"
+      }
+    ]
+  },
+  {
+    "sketchId": "sketch",
+    "title": "How rockets reach orbit",
+    "continues": false,
+    "index": 6,
+    "count": 7,
+    "replyId": "reply_6",
+    "text": "So it keeps falling, and it keeps missing. That is orbit.",
+    "marks": [
+      {
+        "tone": "strong",
+        "bold": true,
+        "dashed": false,
+        "shape": "trace",
+        "points": [
+          {
+            "x": 738,
+            "y": 500
+          },
+          {
+            "x": 768,
+            "y": 640
+          },
+          {
+            "x": 735,
+            "y": 770
+          },
+          {
+            "x": 640,
+            "y": 890
+          },
+          {
+            "x": 500,
+            "y": 958
+          },
+          {
+            "x": 350,
+            "y": 957
+          },
+          {
+            "x": 210,
+            "y": 882
+          },
+          {
+            "x": 118,
+            "y": 760
+          },
+          {
+            "x": 92,
+            "y": 620
+          },
+          {
+            "x": 122,
+            "y": 490
+          },
+          {
+            "x": 220,
+            "y": 360
+          },
+          {
+            "x": 340,
+            "y": 303
+          },
+          {
+            "x": 430,
+            "y": 290
+          }
+        ],
+        "curved": true,
+        "closed": false,
+        "filled": false,
+        "arrow": true
+      },
+      {
+        "tone": "strong",
+        "bold": false,
+        "dashed": false,
+        "shape": "focus",
+        "x": 310,
+        "y": 90,
+        "w": 260,
+        "h": 60,
+        "style": "underline"
+      }
+    ]
+  }
+]

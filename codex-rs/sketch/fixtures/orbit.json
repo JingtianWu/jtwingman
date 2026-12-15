@@ -1,0 +1,63 @@
+{
+  "title": "How rockets reach orbit",
+  "beats": [
+    {
+      "say": "An orbit is a fall that never reaches the ground.",
+      "marks": [
+        { "kind": "orb", "id": "earth", "x": 250, "y": 450, "w": 360, "h": 360, "text": "Earth", "filled": true, "bold": true },
+        { "kind": "orb", "id": "orbit", "x": 90, "y": 290, "w": 680, "h": 680, "tone": "quiet", "dashed": true },
+        { "kind": "note", "x": 64, "y": 250, "text": "orbit", "tone": "quiet" }
+      ]
+    },
+    {
+      "say": "A rocket is mostly fuel, stacked in stages, with a small load on top.",
+      "marks": [
+        { "kind": "block", "id": "stage1", "x": 1040, "y": 480, "w": 150, "h": 300, "text": "fuel", "filled": true },
+        { "kind": "block", "id": "stage2", "x": 1040, "y": 260, "w": 150, "h": 200, "text": "fuel" },
+        { "kind": "trace", "id": "nose", "points": [[1040, 248], [1056, 160], [1115, 76], [1174, 160], [1190, 248]], "curved": true },
+        { "kind": "note", "x": 1230, "y": 170, "text": "load" },
+        { "kind": "note", "x": 1230, "y": 360, "text": "second stage" },
+        { "kind": "note", "x": 1230, "y": 630, "text": "first stage" }
+      ]
+    },
+    {
+      "say": "The engine throws hot gas down, and that pushes the rocket up.",
+      "marks": [
+        { "kind": "trace", "id": "engine", "points": [[1080, 790], [1150, 790], [1170, 830], [1060, 830]], "closed": true },
+        { "kind": "trace", "points": [[1075, 840], [1085, 910], [1115, 975], [1145, 910], [1155, 840]], "curved": true, "tone": "strong", "bold": true },
+        { "kind": "link", "from": [1330, 820], "to": [1330, 960], "text": "hot gas", "tone": "strong" },
+        { "kind": "link", "from": [940, 700], "to": [940, 400], "text": "push", "tone": "good", "bold": true }
+      ]
+    },
+    {
+      "say": "When the first stage runs dry it drops away, so there is less weight to push.",
+      "marks": [
+        { "kind": "focus", "target": "stage1", "style": "brackets", "tone": "bad" },
+        { "kind": "link", "from": [1440, 640], "to": [1530, 770], "bend": -30, "tone": "bad" },
+        { "kind": "note", "x": 1500, "y": 810, "text": "let go", "align": "middle", "tone": "bad" }
+      ]
+    },
+    {
+      "say": "Above the thick air it tips over, and spends most of its fuel going sideways.",
+      "marks": [
+        { "kind": "trace", "points": [[430, 445], [432, 380], [470, 325], [560, 312], [640, 352]], "curved": true, "arrow": true, "tone": "strong", "bold": true },
+        { "kind": "note", "x": 640, "y": 250, "text": "sideways", "tone": "strong" }
+      ]
+    },
+    {
+      "say": "At nearly eight kilometres a second, the Earth curves away as fast as the rocket falls.",
+      "marks": [
+        { "kind": "link", "from": [738, 500], "to": [614, 560], "tone": "bad" },
+        { "kind": "note", "x": 790, "y": 480, "text": "gravity", "tone": "bad", "size": "small" },
+        { "kind": "note", "x": 440, "y": 120, "text": "7.8 km/s", "size": "large", "align": "middle", "tone": "strong" }
+      ]
+    },
+    {
+      "say": "So it keeps falling, and it keeps missing. That is orbit.",
+      "marks": [
+        { "kind": "trace", "points": [[738, 500], [768, 640], [735, 770], [640, 890], [500, 958], [350, 957], [210, 882], [118, 760], [92, 620], [122, 490], [220, 360], [340, 303], [430, 290]], "curved": true, "arrow": true, "tone": "strong", "bold": true },
+        { "kind": "focus", "x": 310, "y": 90, "w": 260, "h": 60, "style": "underline", "tone": "strong" }
+      ]
+    }
+  ]
+}

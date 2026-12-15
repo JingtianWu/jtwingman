@@ -1,0 +1,16 @@
+packages:
+  - browser
+  - hud/web
+patchedDependencies:
+  "chrome-devtools-mcp@1.9.0": browser/patches/chrome-devtools-mcp@1.9.0.patch
+ignoredBuiltDependencies:
+  - esbuild
+  - koffi
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude: []
+
+blockExoticSubdeps: true
+strictDepBuilds: true
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 10080
+trustPolicyExclude: []

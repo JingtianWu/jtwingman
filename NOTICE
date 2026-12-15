@@ -1,0 +1,36 @@
+JTWingman
+Copyright 2026 Jingtian Wu
+
+JTWingman is licensed under the Apache License, Version 2.0 (see LICENSE). It
+contains code from the projects below. THIRD_PARTY_NOTICES.md says what each was
+used for and gives the licence texts.
+
+JTWingman's backend (codex-rs/ and its build files) is a modified version of
+OpenAI Codex. Files taken from Codex have been changed, added to and removed for
+JTWingman. JTWingman is not affiliated with or endorsed by OpenAI or any other
+project or company named here.
+
+OpenAI Codex
+Copyright 2025 OpenAI
+
+This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
+Copyright (c) 2016-2022 Florian Dehau
+Copyright (c) 2023-2025 The Ratatui Developers
+
+This project includes code derived from [OpenClaw](https://github.com/openclaw/openclaw), licensed under the MIT license.
+Copyright (c) 2026 OpenClaw Foundation
+
+This project includes code derived from [open-codex-computer-use](https://github.com/iFurySt/open-codex-computer-use), licensed under the MIT license.
+Copyright (c) 2026 Leo
+
+This project includes code derived from [LiveKit Agents](https://github.com/livekit/agents), licensed under the Apache License 2.0.
+Copyright 2023 LiveKit, Inc.
+
+This project includes code derived from [Qwen Live Harness](https://github.com/QwenLM/Qwen-Live-Harness), licensed under the Apache License 2.0.
+Copyright 2026 Qwen
+
+This project includes code derived from [DuckDuckGo's Apple browsers](https://github.com/duckduckgo/apple-browsers), licensed under the Apache License 2.0.
+Copyright 2021 DuckDuckGo
+
+This project includes [MediaRemote Adapter](https://github.com/ungive/mediaremote-adapter), licensed under the BSD 3-Clause license.
+Copyright (c) 2025, Jonas van den Berg and contributors

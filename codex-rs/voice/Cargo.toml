@@ -1,0 +1,21 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "codex-voice"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "codex_voice"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-history = { workspace = true }
+codex-protocol = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

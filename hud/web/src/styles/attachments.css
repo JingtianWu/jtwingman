@@ -1,0 +1,1280 @@
+/* =============================================
+   ATTACHMENTS
+   Files on their way into a message, in sent messages, and opened over the dim.
+   ============================================= */
+
+/* ── A file dragged over the right panel: its content fades under a light veil ── */
+.chat::after,
+jt-right-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.chat[data-attachment-drop-active]::after,
+jt-right-panel[data-attachment-drop-active]::after {
+  opacity: 0.1;
+}
+
+.chat > *,
+jt-right-panel > * {
+  transition: opacity 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.chat[data-attachment-drop-active] > *,
+jt-right-panel[data-attachment-drop-active] > * {
+  opacity: 0.5;
+}
+
+/* The veil keeps to the panel's cut corners. */
+jt-right-panel::after {
+  clip-path: polygon(
+    16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px),
+    calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px
+  );
+}
+
+/* ── Composer: the attachment row ── */
+.agent-chat__input {
+  --chat-attachment-hit-slop: 12px;
+}
+
+.chat-attachments-preview {
+  display: flex;
+  gap: 18px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  /* Extend only the scrollport's transparent bounds for the original remove
+     target and focus ring; the extra padding cancels the overlap. */
+  width: calc(100% + var(--chat-attachment-hit-slop));
+  max-width: calc(100% + var(--chat-attachment-hit-slop));
+  margin-block-start: calc(-1 * var(--chat-attachment-hit-slop));
+  margin-inline-end: calc(-1 * var(--chat-attachment-hit-slop));
+  padding-block: calc(var(--chat-attachment-hit-slop) + 6px) 10px;
+  padding-inline: 0 var(--chat-attachment-hit-slop);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+
+.chat-attachments-preview::-webkit-scrollbar {
+  display: none;
+}
+
+.chat-attachments-preview[data-scrollable="true"][data-at-start="true"][data-at-end="false"] {
+  mask-image: linear-gradient(
+    to right,
+    black 0,
+    black calc(100% - var(--chat-composer-editor-inset-inline)),
+    transparent 100%
+  );
+}
+
+.chat-attachments-preview[data-scrollable="true"][data-at-start="false"][data-at-end="false"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--chat-composer-editor-inset-inline),
+    black calc(100% - var(--chat-composer-editor-inset-inline)),
+    transparent 100%
+  );
+}
+
+.chat-attachments-preview[data-scrollable="true"][data-at-start="false"][data-at-end="true"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--chat-composer-editor-inset-inline),
+    black 100%
+  );
+}
+
+.chat-attachment-thumb {
+  --chat-attachment-radius: var(--radius-row);
+
+  position: relative;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--chat-attachment-radius);
+  border: 1px solid var(--border);
+  background: var(--chat-composer-surface, var(--popover));
+  transition:
+    border-color var(--duration-fast) ease,
+    background var(--duration-fast) ease;
+}
+
+.chat-attachment-loading {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease-out;
+}
+
+.chat-attachment-loading[data-state="reading"] {
+  opacity: 1;
+  background: var(--chat-composer-surface, var(--popover));
+}
+
+.chat-attachment-loading > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: color-mix(in srgb, var(--text) 14%, transparent);
+  transform-origin: left;
+  transition: transform 100ms linear;
+}
+
+.chat-attachment-loading[data-indeterminate="true"] > span {
+  animation: chat-attachment-fill 1.5s ease-in-out infinite;
+}
+
+@keyframes chat-attachment-fill {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  65% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.chat-attachment-error {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-attachment-loading,
+  .chat-attachment-loading > span {
+    transition: none;
+  }
+
+  .chat-attachment-loading[data-indeterminate="true"] > span {
+    animation: none;
+    transform: scaleX(1);
+    opacity: 0.5;
+  }
+}
+
+.chat-attachment-thumb--file,
+.chat-attachment-thumb--browser-annotation {
+  border-color: color-mix(in srgb, var(--text) 24%, var(--border));
+}
+
+/* Wide enough for a pasted text's "Show in text field" beside its icon. */
+.chat-attachment-thumb--file {
+  width: 224px;
+  height: 56px;
+}
+
+.chat-attachment-thumb img {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--chat-attachment-radius) - 1px);
+  object-fit: cover;
+}
+
+.chat-attachment-image-button.chat-attachment-image-button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--chat-attachment-radius) - 1px);
+}
+
+.chat-attachment-image-button.chat-attachment-image-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--chat-attachment-radius) - 1px);
+  background: color-mix(in srgb, var(--text-strong) 8%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.chat-attachment-thumb:is(:hover, :focus-within) .chat-attachment-image-button::after {
+  opacity: 1;
+}
+
+.chat-attachment-remove {
+  position: absolute;
+  /* The rail reserves this overhang so the full target clears images and neighbors. */
+  top: -18px;
+  right: -18px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border-radius: 50%;
+  border: none;
+  /* The panel's own colour behind the mark, so it reads over any picture. */
+  background: color-mix(in srgb, var(--panel-strong) 82%, transparent);
+  background-clip: content-box;
+  color: var(--text-strong);
+  font-size: 12px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+}
+
+.chat-attachment-thumb:is(:hover, :focus-within) .chat-attachment-remove {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: none) {
+  .chat-attachment-remove {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.chat-attachment-remove svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chat-attachment-file {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  padding: 8px 12px;
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--text);
+  border-radius: calc(var(--chat-attachment-radius) - 1px);
+  background: transparent;
+  transition: background var(--duration-fast) ease;
+}
+
+.chat-attachment-thumb--file:is(:hover, :focus-within) .chat-attachment-file {
+  background: color-mix(in srgb, var(--chat-composer-surface, var(--popover)) 86%, var(--text));
+}
+
+.chat-attachment-file--video {
+  padding: 0 12px 0 0;
+  gap: 8px;
+}
+
+.chat-attachment-file-icon {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  color: var(--file-icon-glyph);
+  background: var(--chat-file-icon-dark) center / contain no-repeat;
+}
+
+.chat-attachment-file-icon__overlay {
+  position: absolute;
+  inset: 15px;
+  background-color: var(--chat-file-icon-accent);
+  -webkit-mask: var(--chat-file-icon-overlay) center / 14px 14px no-repeat;
+  mask: var(--chat-file-icon-overlay) center / 14px 14px no-repeat;
+}
+
+.chat-attachment-file-icon--unavailable {
+  opacity: 0.42;
+}
+
+.chat-attachment-file__preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  padding: 4px;
+  color: var(--muted);
+}
+
+.chat-attachment-file__preview img {
+  border-radius: max(0px, calc(var(--chat-attachment-radius) - 5px));
+  outline: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+  outline-offset: -1px;
+}
+
+.chat-attachment-file__preview > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.chat-attachment-video__play {
+  position: absolute;
+  inset-inline-end: 7px;
+  bottom: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--popover);
+  color: var(--text-strong);
+}
+
+.chat-attachment-video__play svg {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.chat-attachment-file__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+}
+
+.chat-attachment-file__icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chat-attachment-file__name {
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-attachment-file__body {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.chat-attachment-file__type {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-attachment-text-action {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: none;
+  color: var(--muted);
+  background: transparent;
+  cursor: var(--cursor-action);
+  font: inherit;
+  overflow: hidden;
+  font-size: 12.5px;
+  /* Tall enough that the underline stays inside the line, which the clipping would cut off. */
+  line-height: 1rem;
+  text-align: left;
+}
+
+.chat-attachment-text-action__label {
+  overflow: hidden;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-attachment-text-action:is(:hover, :focus-visible) {
+  color: var(--text);
+}
+
+.chat-attachment-text-action svg {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.agent-chat__file-input,
+.agent-chat__photo-input,
+.agent-chat__camera-input {
+  display: none;
+}
+
+/* A card that opens: one target spans it, behind its content; the subtitle's own action stays
+   above that target and keeps its click. */
+.chat-attachment-file[data-openable] {
+  position: relative;
+  cursor: var(--cursor-action);
+}
+
+.chat-attachment-file__open {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: var(--cursor-action);
+}
+
+.chat-attachment-file__open:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.chat-attachment-file[data-openable] > :not(.chat-attachment-file__open) {
+  position: relative;
+  pointer-events: none;
+}
+
+.chat-attachment-file[data-openable] .chat-attachment-text-action {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* ── Sent messages: pictures and cards above the typed text ── */
+
+/* Only top-level blocks share message rhythm; list/quote interiors keep their
+   own spacing. Reset edge margins so a first or last block adds no extra gap. */
+:is(.chat-bubble, .chat-tool-msg-body, .chat-message-avatar-anchor) {
+  > :is(
+    .chat-message-images,
+    .chat-assistant-attachments,
+    .chat-assistant-attachment-card,
+    .chat-pairing-qr-notices,
+    .chat-thinking,
+    .chat-tool-card__widget-host,
+    .chat-text,
+    .chat-json-collapse,
+    .chat-message-disclosure,
+    .chat-message-avatar-anchor,
+    .chat-tools-inline
+  ) {
+    margin-block: 0;
+
+    + :is(
+      .chat-message-images,
+      .chat-assistant-attachments,
+      .chat-assistant-attachment-card,
+      .chat-pairing-qr-notices,
+      .chat-thinking,
+      .chat-tool-card__widget-host,
+      .chat-text,
+      .chat-json-collapse,
+      .chat-message-disclosure,
+      .chat-message-avatar-anchor,
+      .chat-tools-inline
+    ) {
+      margin-block-start: var(--chat-block-gap);
+    }
+  }
+}
+
+/* Keep media close to its prompt without compressing the prompt's paragraphs. */
+.chat-group.user
+  .chat-bubble--with-images
+  > .chat-message-images
+  + :is(.chat-text, .chat-message-disclosure, .chat-json-collapse, .chat-message-avatar-anchor) {
+  margin-block-start: var(--space-2);
+}
+
+/* Match the sender tint's specificity so media stays outside the painted text
+   surface on either participant's side. */
+.chat-group.user .chat-bubble.chat-bubble--with-images {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--chat-user-content-align);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.chat-group.user
+  :is(.chat-bubble--with-images, .chat-bubble--with-images > .chat-message-avatar-anchor)
+  > :is(.chat-text, .chat-message-disclosure, .chat-json-collapse) {
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--chat-bubble-background);
+}
+
+/* Message images (sent images displayed in chat) */
+.chat-message-images {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  width: 100%;
+  gap: var(--chat-block-gap);
+}
+
+.chat-message-image-button {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.chat-image-frame {
+  position: relative;
+  display: inline-flex;
+  max-width: min(100%, 400px);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.chat-image-frame--image {
+  display: block;
+  flex: none;
+  /* A definite intrinsic width keeps fit-content user grids from collapsing. */
+  width: var(--chat-image-width);
+  aspect-ratio: var(--chat-image-ratio);
+  background: color-mix(in srgb, var(--bg-muted) 45%, var(--bg));
+}
+
+.chat-image-frame--image > .chat-message-image-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.chat-image-frame--image .chat-message-image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+.chat-message-image-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -3px;
+}
+
+.chat-message-image {
+  width: auto;
+  max-width: min(100%, 400px);
+  height: auto;
+  max-height: 360px;
+  border-radius: var(--radius-xl);
+  object-fit: contain;
+  transition: transform 150ms ease-out;
+}
+
+.chat-video-preview {
+  width: 400px;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-muted);
+}
+
+.chat-video-preview__content,
+.chat-video-preview .chat-message-image-button,
+.chat-video-preview .chat-message-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chat-video-preview__content {
+  min-width: 0;
+}
+
+.chat-video-preview__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: auto;
+  border-radius: 50%;
+  color: var(--media-foreground);
+  background: color-mix(in srgb, var(--media-bg) 55%, transparent);
+  pointer-events: none;
+}
+
+.chat-video-preview__play svg {
+  width: 24px;
+  height: 24px;
+}
+
+.chat-video-preview__play svg polygon {
+  fill: currentColor;
+}
+
+/* A video whose first frame fails keeps its tile, with the file's card inside it. */
+.chat-message-images--gallery .chat-video-preview {
+  .chat-assistant-attachment-card {
+    height: 100%;
+    overflow: auto;
+  }
+
+  .chat-assistant-attachment-card__header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .chat-attachment-file-icon,
+  .chat-assistant-attachment-card__status-separator {
+    display: none;
+  }
+}
+
+.chat-image-frame:hover .chat-message-image,
+.chat-assistant-attachments > .chat-message-image-button:hover .chat-message-image {
+  transform: scale(1.02);
+}
+
+/* User media shares the text bubble's side. Multi-item turns use compact
+   gallery tiles; assistant transcript images remain one per row. */
+.chat-group.user .chat-message-images {
+  --chat-user-image-grid-size: 112px;
+  display: grid;
+  grid-template-columns: repeat(3, var(--chat-user-image-grid-size));
+  justify-content: var(--chat-user-content-align);
+  justify-items: var(--chat-user-content-align);
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  margin: 0;
+}
+
+.chat-group.user .chat-message-images > * {
+  display: grid;
+  justify-items: var(--chat-user-content-align);
+}
+
+.chat-group.user .chat-message-images--two-column {
+  grid-template-columns: repeat(2, var(--chat-user-image-grid-size));
+}
+
+.chat-group.user:not(.chat-group--peer)
+  .chat-message-images--five
+  > .chat-image-frame:nth-child(4) {
+  grid-column: 2;
+}
+
+.chat-group.user .chat-message-images--single {
+  grid-template-columns: minmax(0, auto);
+}
+
+.chat-group.user
+  .chat-message-images--gallery
+  :is(.chat-image-frame, .chat-message-image-button, .chat-message-image) {
+  width: var(--chat-user-image-grid-size);
+  min-width: 0;
+  height: var(--chat-user-image-grid-size);
+  max-height: none;
+  object-fit: cover;
+}
+
+.chat-assistant-attachments {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  gap: var(--chat-block-gap);
+}
+
+.chat-assistant-attachments--preview-chips {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: var(--chat-user-content-align, flex-start);
+}
+
+.chat-group.user .chat-bubble--with-files {
+  width: 100%;
+}
+
+.chat-assistant-attachment-card {
+  --chat-attachment-border: var(--border);
+
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--chat-attachment-border);
+  border-radius: var(--radius-row);
+  background: var(--surface);
+  transition: background-color 120ms ease;
+}
+
+.chat-assistant-attachment-card:hover {
+  background-color: var(--bg-hover);
+}
+
+.chat-assistant-attachment-card[data-openable] {
+  cursor: var(--cursor-action);
+}
+
+.chat-assistant-attachment-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px;
+}
+
+.chat-assistant-attachment-card__header:has(
+  .chat-attachment-file-icon[data-mode="large-placeholder"]
+) {
+  padding-left: 10px;
+}
+
+.chat-assistant-attachment-card__identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-assistant-attachment-card__details {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.chat-assistant-attachment-card__title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-assistant-attachment-card__meta {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A sent file's card opens on a click anywhere, through a button that covers it. */
+.chat-assistant-attachment-card[data-openable] {
+  position: relative;
+}
+
+.chat-assistant-attachment-card[data-openable] > :not(.chat-attachment-file__open) {
+  position: relative;
+  pointer-events: none;
+}
+
+/* ── Sent messages: a message whose voice session ended before it was recorded ── */
+
+/* Delivery recovery stays visible even when identity metadata is collapsed. */
+.chat-group-footer.chat-group-footer--send-status {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chat-send-status {
+  display: inline-flex;
+  order: 2;
+  align-items: center;
+  gap: 4px;
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.chat-group-footer .chat-send-status__action {
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+.chat-group-footer .chat-send-status__action:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* ── Audio in its player ── */
+jt-audio-player {
+  display: block;
+  width: 100%;
+}
+
+.chat-audio-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px;
+}
+
+.chat-audio-player:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.chat-audio-player__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  color: var(--accent-foreground);
+  background: var(--accent);
+  cursor: var(--cursor-action);
+  transition: background-color 120ms ease;
+}
+
+.chat-audio-player__toggle:hover {
+  background: var(--accent-hover);
+}
+
+.chat-audio-player__toggle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.chat-audio-player__toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.chat-audio-player__toggle svg :is(polygon, rect) {
+  fill: currentColor;
+}
+
+.chat-audio-player__timeline {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-audio-player__seek {
+  width: 100%;
+  height: 4px;
+  margin: 0;
+  border-radius: 999px;
+  appearance: none;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0 var(--chat-audio-progress),
+    color-mix(in srgb, var(--muted) 48%, transparent) var(--chat-audio-progress)
+      var(--chat-audio-buffered),
+    color-mix(in srgb, var(--border) 72%, transparent) var(--chat-audio-buffered) 100%
+  );
+  cursor: var(--cursor-action);
+}
+
+.chat-audio-player__seek::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  appearance: none;
+  border: 2px solid var(--card);
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.chat-audio-player__seek::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--card);
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.chat-audio-player__seek:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.chat-audio-player__time {
+  display: block;
+  width: 62px;
+  flex: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chat-audio-player__volume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  color: var(--muted);
+  background: transparent;
+  cursor: var(--cursor-action);
+  transition:
+    color 120ms ease,
+    background-color 120ms ease;
+}
+
+.chat-audio-player__volume:hover {
+  color: var(--text-strong);
+  background: var(--bg-hover);
+}
+
+.chat-audio-player__volume:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.chat-audio-player__volume svg {
+  width: 17px;
+  height: 17px;
+}
+
+.chat-audio-player__media {
+  display: none;
+}
+
+/* ── The viewer: an image or a video over the whole darkened display ── */
+.jt-modal.jt-modal--viewer {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.jt-modal--viewer::backdrop {
+  background: var(--viewer-dim);
+}
+
+.jt-modal--viewer .jt-modal__body {
+  width: 100%;
+  height: 100%;
+}
+
+jt-image-viewer {
+  display: contents;
+}
+
+.jt-image-viewer {
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+/* With no controls below them, a picture and a video keep the same inset on every side. */
+.jt-image-viewer__stage {
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.jt-image-viewer__stage {
+  touch-action: none;
+}
+
+.jt-image-viewer__stage:focus {
+  outline: none;
+}
+
+.jt-image-viewer__slide {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+}
+
+.jt-image-viewer__image,
+.jt-image-viewer__video {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.jt-image-viewer__image {
+  width: auto;
+  border-radius: var(--radius-xl);
+  cursor: zoom-in;
+  -webkit-user-drag: none;
+}
+
+.jt-image-viewer__video {
+  width: min(1280px, 100%);
+  background: var(--media-bg);
+}
+
+.jt-image-viewer__image.zoomed {
+  cursor: grab;
+}
+
+.jt-image-viewer__error {
+  position: fixed;
+  z-index: 1;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--media-foreground);
+  border: 1px solid var(--border);
+  background: var(--media-veil);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 48px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jt-modal--viewer {
+    --show-duration: 0ms;
+    --hide-duration: 0ms;
+  }
+}
+
+/* ── The pasted-text editor ── */
+.jt-modal.jt-modal--editor {
+  width: calc(100vw * 11 / 12);
+  max-width: 56rem;
+}
+
+.pasted-text-editor__field {
+  width: 100%;
+  height: 65vh;
+  max-height: 70vh;
+  min-height: 20rem;
+  margin-top: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 16px;
+  resize: none;
+  outline: none;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.pasted-text-editor__field:focus-visible {
+  border-color: var(--gold);
+}
+
+/* ── A file previewed over the dim ── */
+.jt-modal.jt-modal--preview {
+  width: 100%;
+  max-width: min(56rem, calc(100vw * 11 / 12));
+  max-height: 90vh;
+}
+
+.file-preview {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.file-preview__header {
+  flex-shrink: 0;
+  padding: 24px 24px 0;
+}
+
+.file-preview__title {
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-preview__meta {
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-preview__body {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px 24px;
+}
+
+.file-preview__loading {
+  height: 240px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.file-preview__unavailable,
+.file-preview__body > .file-preview__note {
+  display: flex;
+  min-height: 128px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.file-preview__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.file-preview__unavailable .exec-approval-actions {
+  margin-top: 0;
+}
+
+.file-preview__frame {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.file-preview__text-actions {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 4px;
+  pointer-events: none;
+}
+
+.file-preview__text-actions > * {
+  border-radius: 8px;
+  background: var(--surface);
+  pointer-events: auto;
+}
+
+.file-preview__text,
+.file-preview__markdown {
+  margin: -24px 0 0;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+/* Clear of the copy button over the text's first lines. */
+.file-preview__text,
+.file-preview__markdown {
+  padding-right: 40px;
+}
+
+.file-preview__text {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 24px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.file-preview__text:focus-visible {
+  outline: none;
+}
+
+.file-preview .chat-audio-player {
+  border-radius: 8px;
+  background: var(--surface);
+}

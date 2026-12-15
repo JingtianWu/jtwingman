@@ -1,0 +1,793 @@
+/* =============================================
+   LEFT PANEL (JT)
+   ============================================= */
+jt-left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--panel-gap);
+  width: var(--panel-width);
+}
+
+.sidebar-sessions {
+  --sidebar-row-height: 47px;
+  --sidebar-title-line-height: 20px;
+
+  flex: 1 1 0;
+}
+
+.sidebar-sessions__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  /* The scroller sits in the panel's margin, so the rows keep the panel's full width. */
+  margin-inline-end: -12px;
+  padding-inline-end: 6px;
+  /* Always scrolling, so its thin bar never moves the rows. */
+  overflow-y: scroll;
+}
+
+/* JT: the search field, under the head while searching. */
+.sidebar-session-search {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 9px;
+  height: 36px;
+  margin-top: 12px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--muted);
+}
+
+.sidebar-session-search:focus-within {
+  border-color: var(--gold);
+}
+
+.sidebar-session-search__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.sidebar-session-search__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sidebar-session-search__field {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+.sidebar-session-search__field::placeholder {
+  color: var(--dim);
+}
+
+.sidebar-session-search__field::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* =============================================
+   SESSION LIST
+   ============================================= */
+.sidebar-session-error {
+  flex: 0 0 auto;
+  margin-top: 12px;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  color: var(--danger);
+}
+
+.sidebar-recent-sessions {
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+}
+
+.sidebar-recent-sessions__group {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+}
+
+.sidebar-recent-sessions__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  margin-bottom: 5px;
+}
+
+.sidebar-session-group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  text-align: left;
+}
+
+.sidebar-session-group-toggle:hover {
+  color: var(--text);
+}
+
+.sidebar-session-group-toggle__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.sidebar-session-group-toggle__icon svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 2.4px;
+}
+
+.sidebar-session-group-count {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar-session-group-actions {
+  width: 24px;
+  height: 24px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-recent-sessions__head:where(:hover, :has(:focus-visible)) .sidebar-session-group-actions,
+.sidebar-session-group-actions[aria-expanded="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar-recent-sessions__label-text {
+  min-width: 0;
+  flex: 0 1 auto;
+  color: inherit;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.sidebar-recent-sessions__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 12px;
+}
+
+.sidebar-session-pagination {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 4px;
+}
+
+.sidebar-session-empty-hint {
+  display: block;
+  padding: 18px 0;
+  color: var(--dim);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.sidebar-session--archived .sidebar-recent-session__name {
+  color: var(--dim);
+}
+
+/* The dragged row leaves its place empty while its picture follows the pointer and the
+   rows shift around the gap. */
+.sidebar-recent-session--dragging {
+  opacity: 0;
+}
+
+/* The rows' hover comes from the page's pointer tracking, not from :hover, which the web view
+   leaves stuck on rows a drag moved. */
+
+.sidebar-recent-session {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+  height: var(--sidebar-row-height);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: default;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.sidebar-recent-session--hovered {
+  border-color: var(--muted);
+  background: var(--bg-hover);
+}
+
+.sidebar-recent-session.sidebar-recent-session--active {
+  border-color: var(--gold);
+  background: var(--surface-raised);
+  box-shadow: 0 0 10px var(--glow-soft);
+  color: var(--text);
+}
+
+.sidebar-recent-session.sidebar-recent-session--active.sidebar-recent-session--hovered {
+  background: var(--bg-hover);
+}
+
+.sidebar-recent-session__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0 14px 0 12px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sidebar-recent-session__link:focus-visible {
+  outline-offset: -2px;
+}
+
+.sidebar-recent-session__link[aria-disabled="true"] {
+  cursor: default;
+}
+
+.sidebar-recent-session__text {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sidebar-recent-session__name {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14.5px;
+  line-height: var(--sidebar-title-line-height);
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.sidebar-recent-session__time {
+  flex: none;
+  color: var(--dim);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* The row's dot: unread news in it, delegated work as a ring around it. */
+.sidebar-session-indicator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.sidebar-recent-session__aside {
+  position: absolute;
+  inset: 50% 10px auto auto;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* The controls take the place of the time and the dot while the pointer or the keyboard is here. */
+.sidebar-recent-session:not(.sidebar-recent-session--draft):is(.sidebar-recent-session--hovered, :focus-within)
+  :is(.sidebar-recent-session__time, .sidebar-session-indicator) {
+  visibility: hidden;
+}
+
+/* Row actions */
+.session-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.session-action {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.session-row-host.sidebar-recent-session--hovered .session-action,
+.session-row-host:focus-within .session-action {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.session-row-host--pinned .session-action--pin svg {
+  fill: currentColor;
+}
+
+.session-glyph__badge {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--glow);
+}
+
+.session-glyph__work {
+  position: absolute;
+  inset: -2px;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-full);
+}
+
+.session-glyph__work--running {
+  border-block-start-color: transparent;
+  animation: hud-spin 1.6s linear infinite;
+}
+
+.session-glyph__work--waiting {
+  border-color: var(--danger-line);
+}
+
+@keyframes hud-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hover marquee */
+.hover-marquee {
+  --hover-marquee-fade-width: 12px;
+  --hover-marquee-fade-direction: to right;
+
+  overflow: hidden;
+  text-align: start;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.hover-marquee:dir(rtl) {
+  --hover-marquee-fade-direction: to left;
+}
+
+.hover-marquee__text {
+  display: inline-block;
+  width: max-content;
+  transform: translateX(0);
+  transition: transform 180ms ease-out;
+}
+
+.hover-marquee--overflowing {
+  mask-image: linear-gradient(
+    var(--hover-marquee-fade-direction),
+    black calc(100% - var(--hover-marquee-fade-width)),
+    transparent
+  );
+}
+
+.hover-marquee--scrolling {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--hover-marquee-fade-width),
+    black calc(100% - var(--hover-marquee-fade-width)),
+    transparent
+  );
+}
+
+.hover-marquee--scrolling > .hover-marquee__text {
+  transform: translateX(var(--hover-marquee-shift, 0));
+  transition-duration: var(--hover-marquee-duration, 600ms);
+  transition-timing-function: linear;
+}
+
+/* =============================================
+   MENU
+   ============================================= */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* The menu floats; its element takes no place among the panels. It takes the pointer wherever it
+   is drawn: one opened beside a panel would otherwise inherit the column's click-through. */
+jt-menu {
+  display: contents;
+}
+
+.jt-menu {
+  position: fixed;
+  pointer-events: auto;
+  z-index: 121;
+  width: 272px;
+  overflow: auto;
+  max-height: var(--auto-size-available-height);
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--overlay-fill);
+  box-shadow: var(--overlay-shadow);
+  animation: menu-in 140ms var(--ease-out);
+  outline: none;
+}
+
+.jt-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: default;
+}
+
+.jt-menu__item:hover,
+.jt-menu__item:focus-visible {
+  border-color: var(--border-faint);
+  background: var(--surface-raised);
+  outline: none;
+}
+
+.jt-menu__item:disabled {
+  opacity: 0.5;
+}
+
+.jt-menu__item--danger,
+.jt-menu__item--danger .jt-menu__icon {
+  color: var(--danger);
+}
+
+.jt-menu__icon {
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: var(--gold);
+}
+
+.jt-menu__icon svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6px;
+}
+
+.jt-menu__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jt-menu__check {
+  color: var(--gold-hot);
+}
+
+.jt-menu__separator {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--border-soft);
+}
+
+.jt-menu__title {
+  padding: 6px 10px 4px;
+  color: var(--dim);
+  font-size: 10.5px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* =============================================
+   DIALOGS
+   ============================================= */
+.jt-modal {
+  width: min(360px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--text);
+  --show-duration: 150ms;
+  --hide-duration: 150ms;
+
+  &.show {
+    animation: show-dialog var(--show-duration) ease;
+
+    &::backdrop {
+      animation: show-backdrop var(--show-duration) ease;
+    }
+  }
+
+  &.hide {
+    animation: hide-dialog var(--hide-duration) ease;
+
+    &::backdrop {
+      animation: hide-backdrop var(--hide-duration) ease;
+    }
+  }
+}
+
+.jt-modal::backdrop {
+  background: var(--dialog-dim);
+}
+
+/* The dialog's outline is the panels'; its content draws no box of its own. */
+.jt-modal__body {
+  position: relative;
+}
+
+/* An outlined box scrolls inside its outline, clear of the cut corners. */
+.jt-modal:is(.jt-modal--settings, .jt-modal--usage) .jt-modal__body {
+  max-height: calc(100vh - 48px - 2 * 18px);
+  margin: 18px 8px 18px 0;
+  overflow-y: auto;
+}
+
+.jt-modal__body > .settings-muted {
+  padding: 24px var(--panel-inset);
+}
+
+/* A dialog with nothing to focus first holds focus itself; the whole dialog needs no ring. */
+.jt-modal:focus-visible {
+  outline: none;
+}
+
+/* Scaled with transform rather than the scale property: this system's WebKit sizes a video's
+   controls by undoing only transform, so under scale they kept the size of the opening frame. */
+@keyframes show-dialog {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes show-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hide-dialog {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes hide-backdrop {
+  to {
+    opacity: 0;
+  }
+}
+
+.exec-approval-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 20px var(--panel-inset);
+}
+
+.exec-approval-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* A dialog's title, as a panel's. */
+.exec-approval-title {
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.exec-approval-sub {
+  margin-top: 8px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.exec-approval-error {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.exec-approval-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.input-dialog__field {
+  margin-top: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span {
+  color: var(--dim);
+  font-size: 10.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.field input {
+  height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.field input:focus-visible {
+  border-color: var(--gold);
+}
+
+/* =============================================
+   TOAST
+   ============================================= */
+jt-toast-host {
+  display: contents;
+}
+
+.app-toast {
+  position: fixed;
+  right: 20px;
+  top: 20px;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(370px, calc(100vw - 32px));
+  padding: 7px 7px 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--overlay-fill);
+  color: var(--text);
+  box-shadow: var(--overlay-shadow);
+}
+
+.app-toast--bottom {
+  top: auto;
+  bottom: 20px;
+}
+
+.app-toast__message {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-height: min(240px, 40dvh);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.app-toast__action,
+.app-toast__dismiss {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.app-toast__action {
+  min-height: 30px;
+  max-width: 35%;
+  padding: 4px 10px;
+  background: var(--surface-raised);
+  color: var(--gold-hot);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.app-toast__dismiss {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.app-toast__dismiss svg {
+  width: 14px;
+  height: 14px;
+}
+
+:is(.app-toast__action, .app-toast__dismiss):is(:hover, :focus-visible) {
+  border-color: var(--muted);
+  background: var(--bg-hover);
+  color: var(--text-strong);
+}
+
+/* The footer under the conversation list: Settings, which opens its menu above it. */
+.sidebar-footer-bar {
+  flex: none;
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.sidebar-footer-bar__settings {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+}
+
+.sidebar-footer-bar__settings:is(:hover, [aria-expanded="true"]) .hud-tile {
+  border-color: var(--muted);
+  background: var(--bg-hover);
+  color: var(--gold-hot);
+}
+
+/* A choice's description wraps under its label. */
+.jt-menu__text .chat-controls__permission-option-description {
+  display: block;
+  white-space: normal;
+}

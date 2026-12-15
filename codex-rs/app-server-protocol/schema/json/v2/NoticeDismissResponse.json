@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "dismissed": {
+      "description": "The notices removed, in the order named; unknown ids and waiting work are left out.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "dismissed"
+  ],
+  "title": "NoticeDismissResponse",
+  "type": "object"
+}

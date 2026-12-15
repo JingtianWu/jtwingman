@@ -1,0 +1,63 @@
+//! JT's voice seam: what JT asks of a voice provider, what the provider can do, and what JT
+//! hears back. Every voice provider is an adapter behind [`VoiceAdapter`]; JT's core speaks
+//! only these types.
+
+mod error;
+mod event;
+mod ids;
+mod session;
+mod tools;
+
+pub use codex_protocol::voice_capabilities::AudioEncoding;
+pub use codex_protocol::voice_capabilities::AudioFormat;
+pub use codex_protocol::voice_capabilities::ContextEditing;
+pub use codex_protocol::voice_capabilities::VoiceCapabilities;
+pub use codex_protocol::voice_capabilities::VoiceRequirements;
+pub use error::VoiceError;
+pub use error::VoiceErrorClass;
+pub use error::sanitized_provider_text;
+pub use event::AudioChunk;
+pub use event::AudioPosition;
+pub use event::ItemKind;
+pub use event::PreviousItem;
+pub use event::ReplyStatus;
+pub use event::VoiceEvent;
+pub use event::VoiceUsage;
+pub use ids::ItemId;
+pub use ids::ReplyId;
+pub use ids::RequestId;
+pub use ids::SpeechId;
+pub use session::AudioFrame;
+pub use session::ContextEdit;
+pub use session::ContextItem;
+pub use session::ContextUpdate;
+pub use session::ItemTranscript;
+pub use session::OutputModality;
+pub use session::RefusedItems;
+pub use session::ReplyRequest;
+pub use session::SessionMode;
+pub use session::SessionUpdate;
+pub use session::ToolChoice;
+pub use session::ToolReply;
+pub use session::TurnDetection;
+pub use session::VoiceAdapter;
+pub use session::VoiceConnection;
+pub use session::VoiceFuture;
+pub use session::VoiceSession;
+pub use session::VoiceSessionConfig;
+pub use session::VoiceToolResult;
+pub use tools::DELEGATE_TOOL_NAME;
+pub use tools::EXPLAIN_WITH_DRAWING_TOOL_NAME;
+pub use tools::REMAIN_SILENT_TOOL_NAME;
+pub use tools::THINK_DEEPER_TOOL_NAME;
+pub use tools::WAIT_FOR_USER_TOOL_NAME;
+pub use tools::acts_at_once;
+pub use tools::delegate_tool;
+pub use tools::explain_with_drawing_tool;
+pub use tools::for_whole_request;
+pub use tools::hands_over;
+pub use tools::is_hand_over_tool;
+pub use tools::remain_silent_tool;
+pub use tools::think_deeper_tool;
+pub use tools::wait_for_user_tool;
+pub use tools::with_hand_over_form;

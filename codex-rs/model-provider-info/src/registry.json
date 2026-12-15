@@ -1,0 +1,7874 @@
+{
+ "source": "OpenClaw v2026.9.9",
+ "providers": [
+  {
+   "id": "alibaba",
+   "name": "Alibaba Model Studio",
+   "envVars": [
+    "MODELSTUDIO_API_KEY",
+    "DASHSCOPE_API_KEY",
+    "QWEN_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "alibaba-model-studio-api-key",
+     "method": "api-key",
+     "label": "Alibaba Model Studio API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Alibaba Model Studio"
+    }
+   ],
+   "models": []
+  },
+  {
+   "id": "amazon-bedrock",
+   "name": "Amazon Bedrock",
+   "envVars": [
+    "AWS_BEARER_TOKEN_BEDROCK"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": [],
+   "discovery": "refreshable",
+   "api": "bedrock-converse-stream",
+   "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+   "modelsFromService": true
+  },
+  {
+   "id": "amazon-bedrock-mantle",
+   "name": "Amazon Bedrock Mantle",
+   "envVars": [
+    "AWS_BEARER_TOKEN_BEDROCK"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": [
+    {
+     "id": "anthropic.claude-opus-5-5",
+     "name": "Claude Opus 5.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "anthropic.claude-sonnet-5-5",
+     "name": "Claude Sonnet 5.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "anthropic.claude-haiku-5-5",
+     "name": "Claude Haiku 5.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "anthropic.claude-opus-5",
+     "name": "Claude Opus 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "anthropic.claude-sonnet-5",
+     "name": "Claude Sonnet 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "anthropic.claude-opus-4-7",
+     "name": "Claude Opus 4.7",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "anthropic.claude-mythos-5",
+     "name": "Claude Mythos 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "anthropic.claude-mythos-preview",
+     "name": "Claude Mythos Preview",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "anthropic-messages",
+     "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/anthropic",
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    }
+   ],
+   "discovery": "refreshable",
+   "api": "openai-completions",
+   "baseUrl": "https://bedrock-mantle.us-east-1.api.aws/v1"
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "envVars": [
+    "ANTHROPIC_OAUTH_TOKEN",
+    "ANTHROPIC_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "apiKey",
+     "method": "api-key",
+     "label": "Anthropic API key",
+     "featured": true,
+     "priority": 0,
+     "group": "Anthropic"
+    }
+   ],
+   "models": [
+    {
+     "id": "claude-haiku-5-5",
+     "name": "Claude Haiku 5.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "capable"
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-opus-5-5",
+     "name": "Claude Opus 5.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-fable-5-2",
+     "name": "Claude Fable 5.2",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-fable-5-1",
+     "name": "Claude Fable 5.1",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-fable-5",
+     "name": "Claude Fable 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-opus-5",
+     "name": "Claude Opus 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-sonnet-5-5",
+     "name": "Claude Sonnet 5.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-sonnet-5",
+     "name": "Claude Sonnet 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-mythos-5-2",
+     "name": "Claude Mythos 5.2",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-mythos-5",
+     "name": "Claude Mythos 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-opus-4-8",
+     "name": "Claude Opus 4.8",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "status": "deprecated",
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "claude-haiku-4-5",
+     "name": "Claude Haiku 4.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 64000,
+     "compat": {
+      "codeMode": "capable"
+     }
+    }
+   ],
+   "family": "anthropic",
+   "api": "anthropic-messages",
+   "baseUrl": "https://api.anthropic.com",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "anthropic-vertex",
+   "name": "Anthropic Vertex",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [
+    {
+     "id": "claude-fable-5-2",
+     "name": "Claude Fable 5.2",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-fable-5-1",
+     "name": "Claude Fable 5.1",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-fable-5",
+     "name": "Claude Fable 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-opus-5-5",
+     "name": "Claude Opus 5.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-sonnet-5-5",
+     "name": "Claude Sonnet 5.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "name": "Claude Haiku 5.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-opus-5",
+     "name": "Claude Opus 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-mythos-5",
+     "name": "Claude Mythos 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-sonnet-5",
+     "name": "Claude Sonnet 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-opus-4-8",
+     "name": "Claude Opus 4.8",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-opus-4-6",
+     "name": "Claude Opus 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": null,
+      "max": "max"
+     }
+    },
+    {
+     "id": "claude-sonnet-4-6",
+     "name": "Claude Sonnet 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "thinkingLevelMap": {
+      "xhigh": null,
+      "max": "max"
+     }
+    }
+   ],
+   "api": "anthropic-messages",
+   "baseUrl": "https://aiplatform.googleapis.com",
+   "defaultModel": "claude-sonnet-4-6"
+  },
+  {
+   "id": "apple-fm",
+   "name": "Apple Foundation Models",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "apple-fm",
+     "method": "local",
+     "label": "Apple Foundation Models (on-device)",
+     "featured": true,
+     "priority": 0,
+     "hint": "Free on-device setup and utility tasks; choose a separate model for your agent",
+     "group": "Apple Foundation Models"
+    }
+   ],
+   "models": [
+    {
+     "id": "system",
+     "name": "Apple Foundation Models",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 8192,
+     "maxTokens": 1024,
+     "compat": {
+      "supportsTools": true,
+      "supportsJsonSchemaResponseFormat": true,
+      "supportsDeveloperRole": false,
+      "supportsUsageInStreaming": true
+     }
+    }
+   ],
+   "api": "apple-fm",
+   "baseUrl": "http://127.0.0.1",
+   "defaultModel": "system"
+  },
+  {
+   "id": "arcee",
+   "name": "Arcee AI",
+   "envVars": [
+    "ARCEEAI_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "arceeai-api-key",
+     "method": "arcee-platform",
+     "label": "Arcee AI API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "Direct (chat.arcee.ai)",
+     "group": "Arcee AI"
+    },
+    {
+     "id": "arceeai-openrouter",
+     "method": "openrouter",
+     "label": "OpenRouter API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "Via OpenRouter (openrouter.ai)",
+     "group": "Arcee AI"
+    }
+   ],
+   "models": [
+    {
+     "id": "trinity-mini",
+     "name": "Trinity Mini 26B",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 80000
+    },
+    {
+     "id": "trinity-large-preview",
+     "name": "Trinity Large Preview",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 16384
+    },
+    {
+     "id": "trinity-large-thinking",
+     "name": "Trinity Large Thinking",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 80000,
+     "compat": {
+      "supportsTools": false,
+      "supportsReasoningEffort": false
+     }
+    }
+   ],
+   "discovery": "runtime",
+   "api": "openai-completions",
+   "baseUrl": "https://api.arcee.ai/api/v1",
+   "defaultModel": "trinity-large-thinking",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/models"
+   },
+   "methodBaseUrls": {
+    "arcee-platform": "https://api.arcee.ai/api/v1"
+   }
+  },
+  {
+   "id": "azure",
+   "name": "azure",
+   "envVars": [
+    "AZURE_SPEECH_KEY",
+    "AZURE_SPEECH_API_KEY",
+    "SPEECH_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "azure-speech",
+   "name": "azure-speech",
+   "envVars": [
+    "AZURE_SPEECH_KEY",
+    "AZURE_SPEECH_API_KEY",
+    "SPEECH_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "bailian-token-plan",
+   "name": "bailian-token-plan",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [],
+   "family": "modelstudio"
+  },
+  {
+   "id": "baseten",
+   "name": "Baseten",
+   "envVars": [
+    "BASETEN_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "baseten-api-key",
+     "method": "api-key",
+     "label": "Baseten API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Baseten"
+    }
+   ],
+   "models": [
+    {
+     "id": "deepseek-ai/DeepSeek-V4-Pro",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262000,
+     "maxTokens": 262000,
+     "compat": {
+      "codeMode": "capable",
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "minimal",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "reasoningEffortMap": {
+       "off": "none",
+       "none": "none",
+       "adaptive": "max"
+      }
+     }
+    },
+    {
+     "id": "zai-org/GLM-4.7",
+     "name": "GLM 4.7",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 200000
+    },
+    {
+     "id": "zai-org/GLM-5.2",
+     "name": "GLM 5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 524000,
+     "maxTokens": 262000,
+     "compat": {
+      "codeMode": "capable",
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "high",
+       "max"
+      ],
+      "reasoningEffortMap": {
+       "off": "none",
+       "none": "none",
+       "minimal": "high",
+       "low": "high",
+       "medium": "high",
+       "xhigh": "high",
+       "adaptive": "max"
+      }
+     }
+    },
+    {
+     "id": "zai-org/GLM-5.2-Fast",
+     "name": "GLM 5.2 Fast",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 524000,
+     "maxTokens": 262000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "high",
+       "max"
+      ],
+      "reasoningEffortMap": {
+       "off": "none",
+       "none": "none",
+       "minimal": "high",
+       "low": "high",
+       "medium": "high",
+       "xhigh": "high",
+       "adaptive": "max"
+      }
+     }
+    },
+    {
+     "id": "thinkingmachines/inkling",
+     "name": "Inkling",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048000,
+     "maxTokens": 32000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "minimal",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "reasoningEffortMap": {
+       "off": "none",
+       "none": "none",
+       "adaptive": "max"
+      }
+     }
+    },
+    {
+     "id": "moonshotai/Kimi-K2.6",
+     "name": "Kimi K2.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262000,
+     "maxTokens": 262000
+    },
+    {
+     "id": "moonshotai/Kimi-K2.7-Code",
+     "name": "Kimi K2.7 Code",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262000,
+     "maxTokens": 262000
+    },
+    {
+     "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+     "name": "Nemotron Ultra",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 202000,
+     "maxTokens": 202000
+    },
+    {
+     "id": "openai/gpt-oss-120b",
+     "name": "GPT OSS 120B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "minimal",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "reasoningEffortMap": {
+       "off": "none",
+       "none": "none",
+       "adaptive": "max"
+      }
+     }
+    }
+   ],
+   "family": "baseten",
+   "supportsStreamingUsage": true,
+   "api": "openai-completions",
+   "baseUrl": "https://inference.baseten.co/v1",
+   "defaultModel": "thinkingmachines/inkling",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "brave",
+   "name": "brave",
+   "envVars": [
+    "BRAVE_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "byteplus",
+   "name": "BytePlus",
+   "envVars": [
+    "BYTEPLUS_API_KEY"
+   ],
+   "authAliases": [
+    {
+     "alias": "byteplus-plan"
+    }
+   ],
+   "connect": [
+    {
+     "id": "byteplus-api-key",
+     "method": "api-key",
+     "label": "BytePlus API key",
+     "featured": false,
+     "priority": 0,
+     "group": "BytePlus"
+    }
+   ],
+   "models": [
+    {
+     "id": "dola-seed-2-1-turbo-260628",
+     "name": "Dola Seed 2.1 Turbo",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 256000
+    },
+    {
+     "id": "seed-2-0-code-preview-260328",
+     "name": "Seed 2.0 Code Preview",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "glm-5-2-260617",
+     "name": "GLM 5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "deepseek-v4-pro-260425",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 384000
+    },
+    {
+     "id": "deepseek-v4-flash-260425",
+     "name": "DeepSeek V4 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 384000
+    },
+    {
+     "id": "glm-4-7-251222",
+     "name": "GLM 4.7",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 128000,
+     "status": "deprecated"
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://ark.ap-southeast.bytepluses.com/api/v3",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "byteplus-plan",
+   "name": "byteplus-plan",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [
+    {
+     "id": "ark-code-latest",
+     "name": "Ark Coding Plan",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 4096
+    },
+    {
+     "id": "kimi-k2.5",
+     "name": "Kimi K2.5 Coding",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 32768
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://ark.ap-southeast.bytepluses.com/api/coding/v3",
+   "defaultModel": "ark-code-latest",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "cerebras",
+   "name": "Cerebras",
+   "envVars": [
+    "CEREBRAS_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "cerebras-api-key",
+     "method": "api-key",
+     "label": "Cerebras API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Cerebras"
+    }
+   ],
+   "models": [
+    {
+     "id": "zai-glm-4.7",
+     "name": "Z.ai GLM 4.7",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 40960,
+     "status": "deprecated"
+    },
+    {
+     "id": "gpt-oss-120b",
+     "name": "GPT OSS 120B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 40960
+    },
+    {
+     "id": "gemma-4-31b",
+     "name": "Gemma 4 31B",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 40960
+    }
+   ],
+   "family": "cerebras",
+   "api": "openai-completions",
+   "baseUrl": "https://api.cerebras.ai/v1",
+   "defaultModel": "gemma-4-31b",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "chutes",
+   "name": "Chutes",
+   "envVars": [
+    "CHUTES_API_KEY",
+    "CHUTES_OAUTH_TOKEN"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "chutes",
+     "method": "oauth",
+     "label": "Chutes (OAuth)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Browser sign-in",
+     "group": "Chutes"
+    },
+    {
+     "id": "chutes-api-key",
+     "method": "api-key",
+     "label": "Chutes API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "Open-source models including Llama, DeepSeek, and more",
+     "group": "Chutes"
+    }
+   ],
+   "models": [
+    {
+     "id": "deepseek-ai/DeepSeek-V3.2-TEE",
+     "name": "deepseek-ai/DeepSeek-V3.2-TEE",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 65536
+    },
+    {
+     "id": "moonshotai/Kimi-K2.6-TEE",
+     "name": "moonshotai/Kimi-K2.6-TEE",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65535
+    },
+    {
+     "id": "moonshotai/Kimi-K2.5-TEE",
+     "name": "moonshotai/Kimi-K2.5-TEE",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65535,
+     "status": "deprecated"
+    },
+    {
+     "id": "zai-org/GLM-5.2-TEE",
+     "name": "zai-org/GLM-5.2-TEE",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65535
+    },
+    {
+     "id": "MiniMaxAI/MiniMax-M2.5-TEE",
+     "name": "MiniMaxAI/MiniMax-M2.5-TEE",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 196608,
+     "maxTokens": 65536
+    },
+    {
+     "id": "Qwen/Qwen3.6-27B-TEE",
+     "name": "Qwen/Qwen3.6-27B-TEE",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536
+    },
+    {
+     "id": "Qwen/Qwen3.5-397B-A17B-TEE",
+     "name": "Qwen/Qwen3.5-397B-A17B-TEE",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536,
+     "status": "deprecated"
+    }
+   ],
+   "family": "chutes",
+   "api": "openai-completions",
+   "baseUrl": "https://llm.chutes.ai/v1",
+   "defaultModel": "zai-org/GLM-5.2-TEE",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "claude-cli",
+   "name": "claude-cli",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [
+    {
+     "id": "claude-haiku-5-5",
+     "name": "Claude Haiku 5.5 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "claude-opus-5-5",
+     "name": "Claude Opus 5.5 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "claude-opus-5",
+     "name": "Claude Opus 5 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "claude-sonnet-5-5",
+     "name": "Claude Sonnet 5.5 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "claude-sonnet-5",
+     "name": "Claude Sonnet 5 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "claude-fable-5-2",
+     "name": "Claude Fable 5.2 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "claude-fable-5-1",
+     "name": "Claude Fable 5.1 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "claude-fable-5",
+     "name": "Claude Fable 5 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "claude-opus-4-8",
+     "name": "Claude Opus 4.8 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 128000,
+     "status": "deprecated"
+    },
+    {
+     "id": "claude-opus-4-7",
+     "name": "Claude Opus 4.7 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "claude-sonnet-4-6",
+     "name": "Claude Sonnet 4.6 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "claude-opus-4-6",
+     "name": "Claude Opus 4.6 (Claude CLI)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 128000
+    }
+   ],
+   "discovery": "static"
+  },
+  {
+   "id": "clawrouter",
+   "name": "ClawRouter",
+   "envVars": [
+    "CLAWROUTER_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "clawrouter-api-key",
+     "method": "api-key",
+     "label": "ClawRouter proxy key",
+     "featured": false,
+     "priority": 0,
+     "hint": "Approved models through one managed key",
+     "group": "ClawRouter"
+    }
+   ],
+   "models": []
+  },
+  {
+   "id": "cloudflare-ai-gateway",
+   "name": "Cloudflare AI Gateway",
+   "envVars": [
+    "CLOUDFLARE_AI_GATEWAY_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "cloudflare-ai-gateway-api-key",
+     "method": "api-key",
+     "label": "Cloudflare AI Gateway",
+     "featured": false,
+     "priority": 0,
+     "hint": "Account ID + Gateway ID + API key",
+     "group": "Cloudflare AI Gateway"
+    }
+   ],
+   "models": [
+    {
+     "id": "claude-sonnet-4-6",
+     "name": "Claude Sonnet 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 64000
+    }
+   ],
+   "api": "anthropic-messages",
+   "baseUrl": "https://gateway.ai.cloudflare.com/v1",
+   "defaultModel": "claude-sonnet-4-6",
+   "keyFields": [
+    {
+     "id": "accountId",
+     "label": "Cloudflare Account ID"
+    },
+    {
+     "id": "gatewayId",
+     "label": "Cloudflare AI Gateway ID"
+    }
+   ],
+   "keyBaseUrl": "https://gateway.ai.cloudflare.com/v1/{accountId}/{gatewayId}/anthropic"
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere",
+   "envVars": [
+    "COHERE_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "cohere-api-key",
+     "method": "api-key",
+     "label": "Cohere API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Cohere"
+    }
+   ],
+   "models": [
+    {
+     "id": "command-a-plus-05-2026",
+     "name": "Command A+",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 64000,
+     "compat": {
+      "supportsStore": false,
+      "supportsUsageInStreaming": false,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "high"
+      ],
+      "reasoningEffortMap": {
+       "off": "none",
+       "none": "none",
+       "minimal": "high",
+       "low": "high",
+       "medium": "high",
+       "high": "high",
+       "xhigh": "high",
+       "adaptive": "high",
+       "max": "high"
+      },
+      "maxTokensField": "max_tokens"
+     }
+    },
+    {
+     "id": "command-a-03-2025",
+     "name": "Command A",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 8000,
+     "status": "deprecated",
+     "compat": {
+      "supportsStore": false,
+      "supportsUsageInStreaming": false,
+      "maxTokensField": "max_tokens"
+     }
+    },
+    {
+     "id": "command-a-reasoning-08-2025",
+     "name": "Command A Reasoning",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 32000,
+     "status": "deprecated",
+     "compat": {
+      "supportsStore": false,
+      "supportsUsageInStreaming": false,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "high"
+      ],
+      "reasoningEffortMap": {
+       "off": "none",
+       "none": "none",
+       "minimal": "high",
+       "low": "high",
+       "medium": "high",
+       "high": "high",
+       "xhigh": "high",
+       "adaptive": "high",
+       "max": "high"
+      },
+      "maxTokensField": "max_tokens"
+     }
+    },
+    {
+     "id": "command-a-vision-07-2025",
+     "name": "Command A Vision",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 8000,
+     "status": "deprecated",
+     "compat": {
+      "supportsStore": false,
+      "supportsUsageInStreaming": false,
+      "supportsTools": false,
+      "maxTokensField": "max_tokens"
+     }
+    },
+    {
+     "id": "north-mini-code-1-0",
+     "name": "North Mini Code 1.0",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 64000,
+     "compat": {
+      "supportsStore": false,
+      "supportsUsageInStreaming": false,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "high"
+      ],
+      "reasoningEffortMap": {
+       "off": "none",
+       "none": "none",
+       "minimal": "high",
+       "low": "high",
+       "medium": "high",
+       "high": "high",
+       "xhigh": "high",
+       "adaptive": "high",
+       "max": "high"
+      },
+      "maxTokensField": "max_tokens"
+     }
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://api.cohere.ai/compatibility/v1",
+   "defaultModel": "command-a-plus-05-2026",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "comfy",
+   "name": "ComfyUI",
+   "envVars": [
+    "COMFY_API_KEY",
+    "COMFY_CLOUD_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "comfy-cloud-api-key",
+     "method": "cloud-api-key",
+     "label": "Comfy Cloud API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "Required for cloud workflows",
+     "group": "ComfyUI"
+    }
+   ],
+   "models": []
+  },
+  {
+   "id": "dashscope",
+   "name": "dashscope",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [],
+   "family": "modelstudio"
+  },
+  {
+   "id": "deepgram",
+   "name": "deepgram",
+   "envVars": [
+    "DEEPGRAM_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "deepinfra",
+   "name": "DeepInfra",
+   "envVars": [
+    "DEEPINFRA_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "deepinfra-api-key",
+     "method": "api-key",
+     "label": "DeepInfra API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "Unified API for open source models",
+     "group": "DeepInfra"
+    }
+   ],
+   "models": [
+    {
+     "id": "deepseek-ai/DeepSeek-V4-Flash",
+     "name": "DeepSeek V4 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 1048576,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "deepseek-ai/DeepSeek-V4-Pro",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 1048576,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "zai-org/GLM-5.2",
+     "name": "GLM-5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 1048576,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "stepfun-ai/Step-3.7-Flash",
+     "name": "Step 3.7 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144,
+     "compat": {
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "moonshotai/Kimi-K2.7-Code",
+     "name": "Kimi K2.7 Code",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144,
+     "compat": {
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "moonshotai/Kimi-K2.6",
+     "name": "Kimi K2.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144,
+     "compat": {
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+     "name": "NVIDIA Nemotron 3 Ultra 550B A55B",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144,
+     "compat": {
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B",
+     "name": "NVIDIA Nemotron 3 Super 120B A12B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144,
+     "compat": {
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "deepseek-ai/DeepSeek-V3.2",
+     "name": "DeepSeek V3.2",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 163840,
+     "maxTokens": 163840,
+     "status": "deprecated",
+     "compat": {
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "zai-org/GLM-5.1",
+     "name": "GLM-5.1",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 202752,
+     "maxTokens": 202752,
+     "status": "deprecated",
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "stepfun-ai/Step-3.5-Flash",
+     "name": "Step 3.5 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144,
+     "status": "deprecated",
+     "compat": {
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "moonshotai/Kimi-K2.5",
+     "name": "Kimi K2.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144,
+     "status": "deprecated",
+     "compat": {
+      "supportsUsageInStreaming": true
+     }
+    }
+   ],
+   "family": "deepinfra",
+   "api": "openai-completions",
+   "baseUrl": "https://api.deepinfra.com/v1/openai",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek",
+   "envVars": [
+    "DEEPSEEK_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "deepseek-api-key",
+     "method": "api-key",
+     "label": "DeepSeek API key",
+     "featured": false,
+     "priority": 0,
+     "group": "DeepSeek"
+    }
+   ],
+   "models": [
+    {
+     "id": "deepseek-v4-flash",
+     "name": "DeepSeek V4 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 384000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "maxTokensField": "max_tokens",
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "deepseek-v4-pro",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 384000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "maxTokensField": "max_tokens",
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "deepseek-v4-flash-vision-exp",
+     "name": "DeepSeek V4 Flash Vision (Experimental)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 384000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "maxTokensField": "max_tokens",
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "deepseek-flash",
+     "name": "DeepSeek V4.1 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 384000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "maxTokensField": "max_tokens",
+      "codeMode": "preferred"
+     }
+    }
+   ],
+   "family": "deepseek",
+   "api": "openai-completions",
+   "baseUrl": "https://api.deepseek.com",
+   "defaultModel": "deepseek-v4-pro",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "elevenlabs",
+   "name": "elevenlabs",
+   "envVars": [
+    "ELEVENLABS_API_KEY",
+    "XI_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "exa",
+   "name": "exa",
+   "envVars": [
+    "EXA_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "fal",
+   "name": "fal",
+   "envVars": [
+    "FAL_KEY",
+    "FAL_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "fal-api-key",
+     "method": "api-key",
+     "label": "fal API key",
+     "featured": false,
+     "priority": 0,
+     "group": "fal"
+    }
+   ],
+   "models": []
+  },
+  {
+   "id": "featherless",
+   "name": "Featherless AI",
+   "envVars": [
+    "FEATHERLESS_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "featherless-api-key",
+     "method": "api-key",
+     "label": "Featherless AI API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "OpenAI-compatible access to open models",
+     "group": "Featherless AI"
+    }
+   ],
+   "models": [
+    {
+     "id": "Qwen/Qwen3-32B",
+     "name": "Qwen3 32B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 32768,
+     "maxTokens": 4096,
+     "compat": {
+      "supportsStore": false,
+      "supportsDeveloperRole": false,
+      "supportsReasoningEffort": false,
+      "supportsUsageInStreaming": false,
+      "maxTokensField": "max_tokens",
+      "thinkingFormat": "qwen-chat-template",
+      "supportsStrictMode": false
+     }
+    }
+   ],
+   "family": "featherless",
+   "api": "openai-completions",
+   "baseUrl": "https://api.featherless.ai/v1",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "firecrawl",
+   "name": "firecrawl",
+   "envVars": [
+    "FIRECRAWL_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "fireworks",
+   "name": "Fireworks",
+   "envVars": [
+    "FIREWORKS_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "fireworks-api-key",
+     "method": "api-key",
+     "label": "Fireworks API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Fireworks"
+    }
+   ],
+   "models": [
+    {
+     "id": "accounts/fireworks/routers/glm-5p3-fast",
+     "name": "GLM 5.3 Fast",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 256000
+    },
+    {
+     "id": "accounts/fireworks/models/kimi-k2p6",
+     "name": "Kimi K2.6",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144
+    },
+    {
+     "id": "accounts/fireworks/routers/kimi-k2p6-turbo",
+     "name": "Kimi K2.6 Fast",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 256000,
+     "compat": {
+      "unsupportedToolSchemaKeywords": [
+       "not"
+      ]
+     }
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://api.fireworks.ai/inference/v1",
+   "defaultModel": "accounts/fireworks/routers/glm-5p3-fast",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "fish-audio",
+   "name": "fish-audio",
+   "envVars": [
+    "FISH_API_KEY",
+    "FISH_AUDIO_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "gmi",
+   "name": "GMI Cloud",
+   "envVars": [
+    "GMI_API_KEY"
+   ],
+   "authAliases": [
+    {
+     "alias": "gmi-cloud"
+    },
+    {
+     "alias": "gmicloud"
+    }
+   ],
+   "connect": [
+    {
+     "id": "gmi-api-key",
+     "method": "api-key",
+     "label": "GMI Cloud API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "OpenAI-compatible GMI Cloud endpoint",
+     "group": "GMI Cloud"
+    }
+   ],
+   "models": [
+    {
+     "id": "zai-org/GLM-5.2-FP8",
+     "name": "GLM-5.2 FP8",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 128000
+    },
+    {
+     "id": "zai-org/GLM-5.1-FP8",
+     "name": "GLM-5.1 FP8",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 202752,
+     "maxTokens": 65536,
+     "status": "deprecated"
+    },
+    {
+     "id": "deepseek-ai/DeepSeek-V4-Pro",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 384000,
+     "compat": {
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "deepseek-ai/DeepSeek-V3.2",
+     "name": "DeepSeek V3.2",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 163840,
+     "maxTokens": 65536,
+     "status": "deprecated"
+    },
+    {
+     "id": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash Lite",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "anthropic/claude-sonnet-5",
+     "name": "Claude Sonnet 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 409600,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "anthropic/claude-sonnet-4.6",
+     "name": "Claude Sonnet 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 409600,
+     "maxTokens": 64000,
+     "status": "deprecated"
+    },
+    {
+     "id": "openai/gpt-5.6-sol",
+     "name": "GPT-5.6 Sol",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "capable"
+     }
+    }
+   ],
+   "family": "gmi",
+   "api": "openai-completions",
+   "baseUrl": "https://api.gmi-serving.com/v1",
+   "defaultModel": "openai/gpt-5.6-sol",
+   "discovery": "refreshable",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/models"
+   }
+  },
+  {
+   "id": "gmi-cloud",
+   "name": "gmi-cloud",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [],
+   "family": "gmi"
+  },
+  {
+   "id": "gmicloud",
+   "name": "gmicloud",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [],
+   "family": "gmi"
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "envVars": [
+    "GEMINI_API_KEY",
+    "GOOGLE_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "gemini-api-key",
+     "method": "api-key",
+     "label": "Google AI Studio API key",
+     "featured": true,
+     "priority": 0,
+     "hint": "Supported API-key access from aistudio.google.com/apikey",
+     "group": "Google"
+    }
+   ],
+   "models": [
+    {
+     "id": "gemini-2.5-pro",
+     "name": "Gemini 2.5 Pro",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536
+    },
+    {
+     "id": "gemini-2.5-flash",
+     "name": "Gemini 2.5 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536
+    },
+    {
+     "id": "gemini-2.5-flash-lite",
+     "name": "Gemini 2.5 Flash-Lite",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536
+    },
+    {
+     "id": "gemini-3.5-flash",
+     "name": "Gemini 3.5 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "name": "Gemini 3.6 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "name": "Gemini 3.8 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": null
+     }
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "name": "Gemini 4 Hydrogen",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": null
+     }
+    },
+    {
+     "id": "gemini-4-neon",
+     "name": "Gemini 4 Neon",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": null
+     }
+    },
+    {
+     "id": "gemini-4-carbon",
+     "name": "Gemini 4 Carbon",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": null
+     }
+    },
+    {
+     "id": "gemini-3.7-flash",
+     "name": "Gemini 3.7 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": null
+     }
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "name": "Gemini 3.1 Pro Preview",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "name": "Gemini 3.1 Flash Lite",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gemini-3-flash-preview",
+     "name": "Gemini 3 Flash Preview",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    }
+   ],
+   "family": "google",
+   "api": "google-generative-ai",
+   "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+   "discovery": "runtime",
+   "liveCatalog": {
+    "kind": "google",
+    "path": "/models?pageSize=1000",
+    "apiKeyHeader": "x-goog-api-key"
+   }
+  },
+  {
+   "id": "google-gemini-cli",
+   "name": "google-gemini-cli",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [],
+   "family": "google"
+  },
+  {
+   "id": "google-vertex",
+   "name": "Google Vertex AI",
+   "envVars": [
+    "GOOGLE_CLOUD_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": [
+    {
+     "id": "gemini-2.5-pro",
+     "name": "Gemini 2.5 Pro",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536
+    },
+    {
+     "id": "gemini-2.5-flash",
+     "name": "Gemini 2.5 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536
+    },
+    {
+     "id": "gemini-2.5-flash-lite",
+     "name": "Gemini 2.5 Flash-Lite",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536
+    },
+    {
+     "id": "gemini-3.5-flash",
+     "name": "Gemini 3.5 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "name": "Gemini 3.6 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "name": "Gemini 3.8 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": null
+     }
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "name": "Gemini 4 Hydrogen",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": null
+     }
+    },
+    {
+     "id": "gemini-4-neon",
+     "name": "Gemini 4 Neon",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": null
+     }
+    },
+    {
+     "id": "gemini-4-carbon",
+     "name": "Gemini 4 Carbon",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": null
+     }
+    },
+    {
+     "id": "gemini-3.7-flash",
+     "name": "Gemini 3.7 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": null
+     }
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "name": "Gemini 3.1 Pro Preview",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "name": "Gemini 3.1 Flash Lite",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gemini-3-flash-preview",
+     "name": "Gemini 3 Flash Preview",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    }
+   ],
+   "family": "google",
+   "api": "google-vertex",
+   "baseUrl": "https://{location}-aiplatform.googleapis.com"
+  },
+  {
+   "id": "gradium",
+   "name": "gradium",
+   "envVars": [
+    "GRADIUM_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "groq",
+   "name": "Groq",
+   "envVars": [
+    "GROQ_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "groq-api-key",
+     "method": "api-key",
+     "label": "Groq API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "Fast OpenAI-compatible inference",
+     "group": "Groq"
+    }
+   ],
+   "models": [
+    {
+     "id": "groq/compound",
+     "name": "Compound",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 8192
+    },
+    {
+     "id": "groq/compound-mini",
+     "name": "Compound Mini",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 8192
+    },
+    {
+     "id": "llama-3.1-8b-instant",
+     "name": "Llama 3.1 8B Instant",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 131072,
+     "status": "deprecated"
+    },
+    {
+     "id": "llama-3.3-70b-versatile",
+     "name": "Llama 3.3 70B Versatile",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 32768,
+     "status": "deprecated"
+    },
+    {
+     "id": "openai/gpt-oss-120b",
+     "name": "GPT OSS 120B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 65536
+    },
+    {
+     "id": "openai/gpt-oss-20b",
+     "name": "GPT OSS 20B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 65536
+    },
+    {
+     "id": "openai/gpt-oss-safeguard-20b",
+     "name": "Safety GPT OSS 20B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 65536
+    },
+    {
+     "id": "qwen/qwen3.6-27b",
+     "name": "Qwen 3.6 27B",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 16384
+    }
+   ],
+   "family": "groq",
+   "api": "openai-completions",
+   "baseUrl": "https://api.groq.com/openai/v1",
+   "defaultModel": "openai/gpt-oss-120b",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "huggingface",
+   "name": "Hugging Face",
+   "envVars": [
+    "HUGGINGFACE_HUB_TOKEN",
+    "HF_TOKEN"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "huggingface-api-key",
+     "method": "api-key",
+     "label": "Hugging Face API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "Inference API (HF token)",
+     "group": "Hugging Face"
+    }
+   ],
+   "models": [
+    {
+     "id": "deepseek-ai/DeepSeek-R1",
+     "name": "DeepSeek R1",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 8192
+    },
+    {
+     "id": "deepseek-ai/DeepSeek-V3.1",
+     "name": "DeepSeek V3.1",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 8192
+    },
+    {
+     "id": "openai/gpt-oss-120b",
+     "name": "GPT-OSS 120B",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 8192
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://router.huggingface.co/v1",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "inworld",
+   "name": "inworld",
+   "envVars": [
+    "INWORLD_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "kie",
+   "name": "Kie AI",
+   "envVars": [
+    "KIE_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "kie-api-key",
+     "method": "api-key",
+     "label": "Kie AI API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Kie AI"
+    }
+   ],
+   "models": []
+  },
+  {
+   "id": "kilocode",
+   "name": "Kilo Gateway",
+   "envVars": [
+    "KILOCODE_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "kilocode-api-key",
+     "method": "api-key",
+     "label": "Kilo Gateway API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "API key (OpenRouter-compatible)",
+     "group": "Kilo Gateway"
+    }
+   ],
+   "models": [
+    {
+     "id": "kilo-auto/balanced",
+     "name": "Auto Balanced",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://api.kilo.ai/api/gateway/",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "kimi",
+   "name": "Moonshot AI (Kimi)",
+   "envVars": [
+    "KIMI_API_KEY",
+    "KIMICODE_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "kimi-code-api-key",
+     "method": "api-key",
+     "label": "Kimi Code API key (subscription)",
+     "featured": false,
+     "priority": 0,
+     "group": "Moonshot AI (Kimi)"
+    }
+   ],
+   "models": [
+    {
+     "id": "k3",
+     "name": "Kimi K3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "low": "low",
+      "medium": "high",
+      "high": "high",
+      "xhigh": "max",
+      "max": "max"
+     }
+    },
+    {
+     "id": "k3-256k",
+     "name": "Kimi K3 (256k)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "low": "low",
+      "medium": "high",
+      "high": "high",
+      "xhigh": "max",
+      "max": "max"
+     }
+    },
+    {
+     "id": "kimi-for-coding",
+     "name": "Kimi Code",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 32768
+    },
+    {
+     "id": "kimi-for-coding-highspeed",
+     "name": "Kimi K2.7 Code HighSpeed",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 32768
+    }
+   ],
+   "family": "moonshot",
+   "compatibilityFamily": "moonshot",
+   "api": "anthropic-messages",
+   "baseUrl": "https://api.kimi.com/coding/",
+   "headers": {
+    "User-Agent": "JTWingman/0.1.0"
+   },
+   "defaultModel": "kimi-for-coding",
+   "discovery": "static"
+  },
+  {
+   "id": "kimi-coding",
+   "name": "kimi-coding",
+   "envVars": [
+    "KIMI_API_KEY",
+    "KIMICODE_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": [],
+   "family": "moonshot",
+   "compatibilityFamily": "moonshot"
+  },
+  {
+   "id": "litellm",
+   "name": "LiteLLM",
+   "envVars": [
+    "LITELLM_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "litellm-api-key",
+     "method": "api-key",
+     "label": "LiteLLM API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "Unified gateway for 100+ LLM providers",
+     "group": "LiteLLM"
+    }
+   ],
+   "models": [
+    {
+     "id": "claude-opus-4-6",
+     "name": "Claude Opus 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    }
+   ],
+   "discovery": "runtime",
+   "api": "openai-completions",
+   "baseUrl": "http://localhost:4000",
+   "defaultModel": "claude-opus-4-6",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/v1/models",
+    "versionedPath": "/models"
+   }
+  },
+  {
+   "id": "llama-cpp",
+   "name": "Local llama.cpp",
+   "envVars": [
+    "LLAMA_SERVER_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "llama-cpp",
+     "method": "local",
+     "label": "Managed local server",
+     "featured": false,
+     "priority": 0,
+     "hint": "Choose a Qwen, Gemma, or Muse model for this Gateway's hardware and install llama.cpp",
+     "group": "Local llama.cpp"
+    },
+    {
+     "id": "llama-cpp-existing-server",
+     "method": "existing-server",
+     "label": "Existing llama-server",
+     "featured": false,
+     "priority": 0,
+     "hint": "Connect to a llama.cpp server managed outside JT",
+     "group": "Local llama.cpp"
+    }
+   ],
+   "models": [],
+   "family": "llama-cpp",
+   "supportsStreamingUsage": true,
+   "discovery": "refreshable",
+   "api": "openai-completions",
+   "baseUrl": "http://127.0.0.1:8080/v1",
+   "selfHosted": true
+  },
+  {
+   "id": "lmstudio",
+   "name": "LM Studio",
+   "envVars": [
+    "LM_API_TOKEN"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "lmstudio",
+     "method": "custom",
+     "label": "LM Studio",
+     "featured": false,
+     "priority": 0,
+     "hint": "Connect to a running LM Studio server and use an already loaded model",
+     "group": "LM Studio"
+    }
+   ],
+   "models": [],
+   "family": "lmstudio",
+   "supportsStreamingUsage": true,
+   "discovery": "refreshable",
+   "api": "openai-completions",
+   "baseUrl": "http://localhost:1234/v1",
+   "selfHosted": true
+  },
+  {
+   "id": "longcat",
+   "name": "LongCat",
+   "envVars": [
+    "LONGCAT_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "longcat-api-key",
+     "method": "api-key",
+     "label": "LongCat API key",
+     "featured": false,
+     "priority": 0,
+     "group": "LongCat"
+    }
+   ],
+   "models": [
+    {
+     "id": "LongCat-2.0",
+     "name": "LongCat 2.0",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "supportsStore": false,
+      "supportsDeveloperRole": false,
+      "supportsReasoningEffort": false,
+      "supportsUsageInStreaming": false,
+      "supportsStrictMode": false,
+      "maxTokensField": "max_tokens",
+      "requiresReasoningContentOnAssistantMessages": true,
+      "thinkingFormat": "deepseek"
+     }
+    }
+   ],
+   "family": "longcat",
+   "api": "openai-completions",
+   "baseUrl": "https://api.longcat.chat/openai",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "meta",
+   "name": "Meta",
+   "envVars": [
+    "MODEL_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "meta-api-key",
+     "method": "api-key",
+     "label": "Meta API key",
+     "featured": true,
+     "priority": 0,
+     "hint": "Meta (Responses API)",
+     "group": "Meta"
+    }
+   ],
+   "models": [
+    {
+     "id": "muse-spark-1.3",
+     "name": "Muse Spark 1.3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "supportsTools": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "minimal",
+       "low",
+       "medium",
+       "high",
+       "xhigh"
+      ]
+     },
+     "thinkingLevelMap": {
+      "off": "minimal",
+      "minimal": "minimal",
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": "xhigh"
+     }
+    },
+    {
+     "id": "muse-spark-1.3-contributor",
+     "name": "Muse Spark 1.3 Contributor",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "supportsTools": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "minimal",
+       "low",
+       "medium",
+       "high",
+       "xhigh"
+      ]
+     },
+     "thinkingLevelMap": {
+      "off": "minimal",
+      "minimal": "minimal",
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": "xhigh"
+     }
+    },
+    {
+     "id": "muse-spark-1.2",
+     "name": "Muse Spark 1.2",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "supportsTools": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "minimal",
+       "low",
+       "medium",
+       "high",
+       "xhigh"
+      ]
+     },
+     "thinkingLevelMap": {
+      "off": "minimal",
+      "minimal": "minimal",
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": "xhigh"
+     }
+    },
+    {
+     "id": "muse-spark-1.2-contributor",
+     "name": "Muse Spark 1.2 Contributor",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "supportsTools": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "minimal",
+       "low",
+       "medium",
+       "high",
+       "xhigh"
+      ]
+     },
+     "thinkingLevelMap": {
+      "off": "minimal",
+      "minimal": "minimal",
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": "xhigh"
+     }
+    },
+    {
+     "id": "muse-spark-1.1",
+     "name": "Muse Spark 1.1",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "supportsTools": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "minimal",
+       "low",
+       "medium",
+       "high",
+       "xhigh"
+      ]
+     },
+     "thinkingLevelMap": {
+      "off": "minimal",
+      "minimal": "minimal",
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": "xhigh"
+     }
+    }
+   ],
+   "family": "meta",
+   "api": "openai-responses",
+   "baseUrl": "https://api.meta.ai/v1",
+   "defaultModel": "muse-spark-1.3",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "microsoft-foundry",
+   "name": "Microsoft Foundry",
+   "envVars": [
+    "AZURE_OPENAI_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "microsoft-foundry-entra",
+     "method": "entra-id",
+     "label": "Microsoft Foundry (Entra ID / az login)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Use your Azure login — no API key needed",
+     "group": "Microsoft Foundry"
+    },
+    {
+     "id": "microsoft-foundry-apikey",
+     "method": "api-key",
+     "label": "Microsoft Foundry (API key)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Use an Azure OpenAI API key directly",
+     "group": "Microsoft Foundry"
+    }
+   ],
+   "models": [],
+   "api": "openai-completions",
+   "modelsFromCredential": true
+  },
+  {
+   "id": "minimax",
+   "name": "MiniMax",
+   "envVars": [
+    "MINIMAX_CODE_PLAN_KEY",
+    "MINIMAX_CODING_API_KEY",
+    "MINIMAX_API_KEY"
+   ],
+   "authAliases": [
+    {
+     "alias": "minimax-cn"
+    }
+   ],
+   "connect": [
+    {
+     "id": "minimax-global-api",
+     "method": "api-global",
+     "label": "MiniMax API key (Global)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Global endpoint - api.minimax.io",
+     "group": "MiniMax"
+    },
+    {
+     "id": "minimax-cn-api",
+     "method": "api-cn",
+     "label": "MiniMax API key (CN)",
+     "featured": false,
+     "priority": 0,
+     "hint": "CN endpoint - api.minimaxi.com",
+     "group": "MiniMax"
+    }
+   ],
+   "models": [
+    {
+     "id": "MiniMax-M3",
+     "name": "MiniMax M3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 131072
+    },
+    {
+     "id": "MiniMax-M2.7",
+     "name": "MiniMax M2.7",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 204800,
+     "maxTokens": 131072
+    },
+    {
+     "id": "MiniMax-M2.7-highspeed",
+     "name": "MiniMax M2.7 Highspeed",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 204800,
+     "maxTokens": 131072
+    }
+   ],
+   "discovery": "runtime",
+   "api": "anthropic-messages",
+   "baseUrl": "https://api.minimax.io/anthropic",
+   "defaultModel": "MiniMax-M3",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/v1/models",
+    "apiKeyHeader": "X-Api-Key"
+   },
+   "methodBaseUrls": {
+    "api-global": "https://api.minimax.io/anthropic",
+    "api-cn": "https://api.minimaxi.com/anthropic"
+   }
+  },
+  {
+   "id": "mistral",
+   "name": "Mistral AI",
+   "envVars": [
+    "MISTRAL_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "mistral-api-key",
+     "method": "api-key",
+     "label": "Mistral API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Mistral AI"
+    }
+   ],
+   "models": [
+    {
+     "id": "codestral-latest",
+     "name": "Codestral (latest)",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 4096
+    },
+    {
+     "id": "devstral-medium-latest",
+     "name": "Devstral 2 (latest)",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 32768,
+     "status": "deprecated"
+    },
+    {
+     "id": "mistral-large-latest",
+     "name": "Mistral Large 3 (latest)",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 16384
+    },
+    {
+     "id": "mistral-medium-2508",
+     "name": "Mistral Medium 3.1",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 8192,
+     "status": "deprecated"
+    },
+    {
+     "id": "mistral-medium-3-5",
+     "name": "Mistral Medium 3.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192
+    },
+    {
+     "id": "mistral-small-latest",
+     "name": "Mistral Small 4 (latest)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 16384
+    },
+    {
+     "id": "mistral-small-2603",
+     "name": "Mistral Small 4 (26.03)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 16384
+    }
+   ],
+   "family": "mistral",
+   "api": "openai-completions",
+   "baseUrl": "https://api.mistral.ai/v1",
+   "defaultModel": "mistral-large-latest",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "modelstudio",
+   "name": "modelstudio",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [],
+   "family": "modelstudio"
+  },
+  {
+   "id": "moonshot",
+   "name": "Moonshot AI (Kimi)",
+   "envVars": [
+    "MOONSHOT_API_KEY",
+    "KIMI_API_KEY"
+   ],
+   "authAliases": [
+    {
+     "alias": "moonshot-ai"
+    },
+    {
+     "alias": "moonshotai"
+    }
+   ],
+   "connect": [
+    {
+     "id": "moonshot-api-key",
+     "method": "api-key",
+     "label": "Moonshot API key (.ai)",
+     "featured": false,
+     "priority": 0,
+     "group": "Moonshot AI (Kimi)"
+    },
+    {
+     "id": "moonshot-api-key-cn",
+     "method": "api-key-cn",
+     "label": "Moonshot API key (.cn)",
+     "featured": false,
+     "priority": 0,
+     "group": "Moonshot AI (Kimi)"
+    }
+   ],
+   "models": [
+    {
+     "id": "kimi-k3.1-pro",
+     "name": "Kimi K3.1 Pro",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 1048576,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "high",
+       "max"
+      ],
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": null,
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": "max",
+      "max": "max"
+     }
+    },
+    {
+     "id": "kimi-k3.1-pro-highspeed",
+     "name": "Kimi K3.1 Pro Highspeed",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 1048576,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "high",
+       "max"
+      ],
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": null,
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": "max",
+      "max": "max"
+     }
+    },
+    {
+     "id": "kimi-k3",
+     "name": "Kimi K3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 1048576,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "high",
+       "max"
+      ],
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": null,
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": "max",
+      "max": "max"
+     }
+    },
+    {
+     "id": "kimi-k2.7-code",
+     "name": "Kimi K2.7 Code",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144
+    },
+    {
+     "id": "kimi-k2.7-code-highspeed",
+     "name": "Kimi K2.7 Code HighSpeed",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144
+    }
+   ],
+   "family": "moonshot",
+   "compatibilityFamily": "moonshot",
+   "api": "openai-completions",
+   "baseUrl": "https://api.moonshot.ai/v1",
+   "defaultModel": "kimi-k3",
+   "discovery": "refreshable",
+   "methodBaseUrls": {
+    "api-key-cn": "https://api.moonshot.cn/v1"
+   }
+  },
+  {
+   "id": "novita",
+   "name": "NovitaAI",
+   "envVars": [
+    "NOVITA_API_KEY"
+   ],
+   "authAliases": [
+    {
+     "alias": "novita-ai"
+    },
+    {
+     "alias": "novitaai"
+    }
+   ],
+   "connect": [
+    {
+     "id": "novita-api-key",
+     "method": "api-key",
+     "label": "NovitaAI API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "OpenAI-compatible NovitaAI endpoint",
+     "group": "NovitaAI"
+    }
+   ],
+   "models": [
+    {
+     "id": "moonshotai/kimi-k3",
+     "name": "Kimi K3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 1048576,
+     "compat": {
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "moonshotai/kimi-k2.7-code",
+     "name": "Kimi K2.7 Code",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144
+    },
+    {
+     "id": "minimax/minimax-m3",
+     "name": "MiniMax M3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 131072
+    },
+    {
+     "id": "zai-org/glm-5.2",
+     "name": "GLM-5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "deepseek/deepseek-v4-pro",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 393216,
+     "compat": {
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "deepseek/deepseek-v4-flash",
+     "name": "DeepSeek V4 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 393216,
+     "compat": {
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "qwen/qwen3.7-max",
+     "name": "Qwen3.7-Max",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "minimax/minimax-m2.7",
+     "name": "MiniMax M2.7",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 204800,
+     "maxTokens": 131072,
+     "status": "deprecated"
+    }
+   ],
+   "family": "novita",
+   "api": "openai-completions",
+   "baseUrl": "https://api.novita.ai/openai/v1",
+   "defaultModel": "deepseek/deepseek-v4-pro",
+   "discovery": "refreshable",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/models"
+   }
+  },
+  {
+   "id": "novita-ai",
+   "name": "novita-ai",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [],
+   "family": "novita"
+  },
+  {
+   "id": "novitaai",
+   "name": "novitaai",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [],
+   "family": "novita"
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "envVars": [
+    "NVIDIA_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "nvidia-api-key",
+     "method": "api-key",
+     "label": "NVIDIA API key",
+     "featured": false,
+     "priority": 0,
+     "group": "NVIDIA"
+    }
+   ],
+   "models": [
+    {
+     "id": "nvidia/nemotron-3-ultra-550b-a55b",
+     "name": "Nemotron 3 Ultra 550B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 8192,
+     "compat": {
+      "requiresStringContent": true
+     }
+    },
+    {
+     "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+     "name": "Nemotron 3.5 Lightning 30B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 16384,
+     "compat": {
+      "requiresStringContent": true
+     }
+    },
+    {
+     "id": "nvidia/nemotron-3-super-120b-a12b",
+     "name": "Nemotron 3 Super 120B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 8192,
+     "compat": {
+      "requiresStringContent": true
+     }
+    },
+    {
+     "id": "z-ai/glm-5.2",
+     "name": "GLM 5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 202752,
+     "maxTokens": 8192,
+     "compat": {
+      "requiresStringContent": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "moonshotai/kimi-k2.6",
+     "name": "Kimi K2.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536,
+     "compat": {
+      "requiresStringContent": true
+     }
+    },
+    {
+     "id": "minimaxai/minimax-m3",
+     "name": "Minimax M3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 196608,
+     "maxTokens": 8192,
+     "compat": {
+      "requiresStringContent": true
+     }
+    },
+    {
+     "id": "deepseek-ai/deepseek-v4-pro",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 16384,
+     "compat": {
+      "requiresStringContent": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "qwen/qwen3.5-397b-a17b",
+     "name": "Qwen3.5 397B A17B",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 32768,
+     "status": "deprecated",
+     "compat": {
+      "requiresStringContent": true
+     }
+    },
+    {
+     "id": "moonshotai/kimi-k2.5",
+     "name": "Kimi K2.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 32768,
+     "status": "deprecated",
+     "compat": {
+      "requiresStringContent": true
+     }
+    },
+    {
+     "id": "z-ai/glm-5.1",
+     "name": "GLM 5.1",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 202752,
+     "maxTokens": 8192,
+     "status": "deprecated",
+     "compat": {
+      "requiresStringContent": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "z-ai/glm5",
+     "name": "GLM-5",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 202752,
+     "maxTokens": 8192,
+     "status": "deprecated",
+     "compat": {
+      "requiresStringContent": true
+     }
+    },
+    {
+     "id": "minimaxai/minimax-m2.7",
+     "name": "Minimax M2.7",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 204800,
+     "maxTokens": 16384,
+     "status": "deprecated",
+     "compat": {
+      "requiresStringContent": true
+     }
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://integrate.api.nvidia.com/v1",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "ollama",
+   "name": "Ollama",
+   "envVars": [
+    "OLLAMA_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "ollama",
+     "method": "local",
+     "label": "Ollama",
+     "featured": false,
+     "priority": 0,
+     "hint": "Connect to an Ollama server and select a cloud or local model",
+     "group": "Ollama"
+    }
+   ],
+   "models": [],
+   "family": "ollama",
+   "discovery": "refreshable",
+   "api": "ollama",
+   "baseUrl": "http://127.0.0.1:11434",
+   "selfHosted": true
+  },
+  {
+   "id": "ollama-cloud",
+   "name": "Ollama",
+   "envVars": [
+    "OLLAMA_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "ollama-cloud",
+     "method": "api-key",
+     "label": "Ollama Cloud",
+     "featured": false,
+     "priority": 0,
+     "hint": "Hosted models via ollama.com",
+     "group": "Ollama"
+    }
+   ],
+   "models": [
+    {
+     "id": "kimi-k2.5",
+     "name": "kimi-k2.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192,
+     "status": "deprecated",
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "kimi-k2.6",
+     "name": "kimi-k2.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "kimi-k2.7-code",
+     "name": "kimi-k2.7-code",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "kimi-k3",
+     "name": "kimi-k3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "deepseek-v4-flash",
+     "name": "deepseek-v4-flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "deepseek-v4-flash:0731",
+     "name": "deepseek-v4-flash:0731",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "deepseek-v4-flash:preview",
+     "name": "deepseek-v4-flash:preview",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "deepseek-v4-pro",
+     "name": "deepseek-v4-pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "deepseek-v4-pro:0813",
+     "name": "deepseek-v4-pro:0813",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "deepseek-v4-pro:preview",
+     "name": "deepseek-v4-pro:preview",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 524288,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "gemma4",
+     "name": "gemma4",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "gemma4:31b",
+     "name": "gemma4:31b",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "glm-5.1",
+     "name": "glm-5.1",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 202752,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "glm-5.2",
+     "name": "glm-5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "gpt-oss:120b",
+     "name": "gpt-oss:120b",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "gpt-oss:20b",
+     "name": "gpt-oss:20b",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "minimax-m2.7",
+     "name": "minimax-m2.7",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 196608,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "minimax-m3",
+     "name": "minimax-m3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 524288,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "mistral-large-3:675b",
+     "name": "mistral-large-3:675b",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "nemotron-3-nano:30b",
+     "name": "nemotron-3-nano:30b",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "nemotron-3-super",
+     "name": "nemotron-3-super",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "nemotron-3-ultra",
+     "name": "nemotron-3-ultra",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "qwen3.5",
+     "name": "qwen3.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    },
+    {
+     "id": "qwen3.5:397b",
+     "name": "qwen3.5:397b",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsTools": true,
+      "supportsUsageInStreaming": true
+     }
+    }
+   ],
+   "family": "ollama-cloud",
+   "api": "ollama",
+   "baseUrl": "https://ollama.com",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "envVars": [
+    "OPENAI_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "openai",
+     "method": "oauth",
+     "label": "Codex login (browser)",
+     "featured": false,
+     "priority": -10,
+     "hint": "Sign in to Codex locally with your ChatGPT account",
+     "group": "OpenAI"
+    },
+    {
+     "id": "openai-device-code",
+     "method": "device-code",
+     "label": "Codex login (device code)",
+     "featured": true,
+     "priority": -40,
+     "hint": "Use a browser code when JT runs on a remote VM",
+     "group": "OpenAI"
+    },
+    {
+     "id": "openai-api-key",
+     "method": "api-key",
+     "label": "OpenAI API Key",
+     "featured": true,
+     "priority": 5,
+     "hint": "Use your OpenAI API key directly",
+     "group": "OpenAI"
+    }
+   ],
+   "models": [
+    {
+     "id": "gpt-6.3-astra",
+     "name": "GPT-6.3 Astra",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "supportsTemperature": false,
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": null,
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "name": "GPT-6.2 Astra",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "supportsTemperature": false,
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": null,
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "gpt-6-astra",
+     "name": "GPT-6 Astra",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "supportsTemperature": false,
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": null,
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "name": "GPT-6.2 Sol",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "supportsTemperature": false,
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": null,
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "name": "GPT-6.1 Sol",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "supportsTemperature": false,
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": null,
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "name": "GPT-6.1 Terra",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "supportsTemperature": false,
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": "none",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "gpt-6-sol",
+     "name": "GPT-6 Sol",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "supportsTemperature": false,
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": "none",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "supportsTemperature": false,
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": "none",
+      "minimal": "low",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "gpt-5.6-sol",
+     "name": "GPT-5.6 Sol",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "supportsTemperature": false,
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": "none",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "name": "GPT-5.6 Terra",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "supportsTemperature": false,
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": "none",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "gpt-5.6-luna",
+     "name": "GPT-5.6 Luna",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "supportsTemperature": false,
+      "codeMode": "preferred"
+     },
+     "thinkingLevelMap": {
+      "off": "none",
+      "xhigh": "xhigh",
+      "max": "max"
+     }
+    },
+    {
+     "id": "gpt-5.5",
+     "name": "GPT-5.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "status": "deprecated",
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gpt-5.5-pro",
+     "name": "gpt-5.5-pro",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "status": "deprecated",
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "gpt-5.4",
+     "name": "GPT-5.4",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "gpt-5.4-pro",
+     "name": "GPT-5.4 Pro",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1050000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "gpt-5.4-mini",
+     "name": "GPT-5.4 Mini",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 400000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "gpt-5.4-nano",
+     "name": "GPT-5.4 Nano",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 400000,
+     "maxTokens": 128000
+    }
+   ],
+   "family": "openai-family",
+   "api": "openai-responses",
+   "baseUrl": "https://api.openai.com/v1",
+   "discovery": "runtime"
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "envVars": [
+    "OPENCODE_API_KEY",
+    "OPENCODE_ZEN_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "opencode-zen",
+     "method": "api-key",
+     "label": "OpenCode Zen catalog",
+     "featured": false,
+     "priority": 0,
+     "group": "OpenCode"
+    }
+   ],
+   "models": [
+    {
+     "id": "claude-opus-5",
+     "name": "Claude Opus 5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "anthropic-messages",
+     "baseUrl": "https://opencode.ai/zen",
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "maxTokensField": "max_tokens",
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "gpt-5.6-sol",
+     "name": "GPT-5.6 Sol",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "openai-responses",
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "maxTokensField": "max_tokens",
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "gpt-5-nano",
+     "name": "GPT-5 Nano",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "openai-responses",
+     "contextWindow": 400000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "minimal",
+       "low",
+       "medium",
+       "high"
+      ],
+      "maxTokensField": "max_tokens"
+     },
+     "thinkingLevelMap": {
+      "off": null
+     }
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "name": "Gemini 3.6 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "google-generative-ai",
+     "contextWindow": 1048576,
+     "maxTokens": 65536,
+     "compat": {
+      "codeMode": "capable",
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "minimal",
+       "low",
+       "medium",
+       "high"
+      ],
+      "maxTokensField": "max_tokens"
+     }
+    },
+    {
+     "id": "minimax-m3",
+     "name": "MiniMax M3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 512000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "maxTokensField": "max_tokens",
+      "supportsDeveloperRole": false,
+      "supportsStrictMode": false
+     }
+    },
+    {
+     "id": "kimi-k3",
+     "name": "Kimi K3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "max"
+      ],
+      "maxTokensField": "max_tokens",
+      "supportsDeveloperRole": false,
+      "supportsStrictMode": false,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "big-pickle",
+     "name": "Big Pickle",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 32000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "maxTokensField": "max_tokens",
+      "supportsDeveloperRole": false,
+      "supportsStrictMode": false
+     }
+    }
+   ],
+   "family": "opencode",
+   "api": "openai-completions",
+   "baseUrl": "https://opencode.ai/zen/v1",
+   "discovery": "runtime"
+  },
+  {
+   "id": "opencode-go",
+   "name": "OpenCode",
+   "envVars": [
+    "OPENCODE_API_KEY",
+    "OPENCODE_ZEN_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "opencode-go",
+     "method": "api-key",
+     "label": "OpenCode Go catalog",
+     "featured": false,
+     "priority": 0,
+     "group": "OpenCode"
+    }
+   ],
+   "models": [
+    {
+     "id": "deepseek-v4-pro",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 384000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "high",
+       "max"
+      ],
+      "maxTokensField": "max_tokens",
+      "supportsDeveloperRole": false,
+      "supportsStrictMode": false,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "deepseek-v4-flash",
+     "name": "DeepSeek V4 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 384000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "high",
+       "max"
+      ],
+      "maxTokensField": "max_tokens",
+      "supportsDeveloperRole": false,
+      "supportsStrictMode": false,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "kimi-k3",
+     "name": "Kimi K3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "max"
+      ],
+      "maxTokensField": "max_tokens",
+      "supportsDeveloperRole": false,
+      "supportsStrictMode": false,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "kimi-k2.6",
+     "name": "Kimi K2.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsDeveloperRole": false,
+      "supportsStrictMode": false
+     }
+    },
+    {
+     "id": "gpt-5.6-luna",
+     "name": "GPT-5.6 Luna",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "openai-responses",
+     "contextWindow": 1050000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "maxTokensField": "max_tokens",
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "qwen3.8-max",
+     "name": "Qwen3.8 Max",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "api": "anthropic-messages",
+     "baseUrl": "https://opencode.ai/zen/go",
+     "contextWindow": 1000000,
+     "maxTokens": 131072,
+     "compat": {
+      "thinkingFormat": "qwen",
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "hy3-preview",
+     "name": "HY3 Preview",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 32768,
+     "status": "preview",
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsDeveloperRole": false,
+      "supportsStrictMode": false
+     }
+    }
+   ],
+   "family": "opencode",
+   "api": "openai-completions",
+   "baseUrl": "https://opencode.ai/zen/go/v1",
+   "discovery": "runtime"
+  },
+  {
+   "id": "openrouter",
+   "name": "OpenRouter",
+   "envVars": [
+    "OPENROUTER_API_KEY"
+   ],
+   "authAliases": [
+    {
+     "alias": "arcee",
+     "baseUrls": [
+      "https://openrouter.ai/api/v1",
+      "https://openrouter.ai/v1"
+     ]
+    }
+   ],
+   "connect": [
+    {
+     "id": "openrouter-api-key",
+     "method": "api-key",
+     "label": "OpenRouter API key",
+     "featured": false,
+     "priority": 0,
+     "group": "OpenRouter"
+    },
+    {
+     "id": "openrouter-oauth",
+     "method": "oauth",
+     "label": "OpenRouter OAuth",
+     "featured": true,
+     "priority": 0,
+     "hint": "Browser sign-in",
+     "group": "OpenRouter"
+    }
+   ],
+   "models": [
+    {
+     "id": "openrouter/auto",
+     "name": "OpenRouter Auto",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 8192
+    },
+    {
+     "id": "moonshotai/kimi-k2.6",
+     "name": "MoonshotAI: Kimi K2.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144
+    },
+    {
+     "id": "moonshotai/kimi-k2.5",
+     "name": "MoonshotAI: Kimi K2.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144
+    }
+   ],
+   "family": "openrouter",
+   "discovery": "runtime",
+   "api": "openai-completions",
+   "baseUrl": "https://openrouter.ai/api/v1",
+   "defaultModel": "openrouter/auto",
+   "liveCatalog": {
+    "kind": "openrouter",
+    "path": "/models"
+   }
+  },
+  {
+   "id": "parallel",
+   "name": "parallel",
+   "envVars": [
+    "PARALLEL_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "perplexity",
+   "name": "perplexity",
+   "envVars": [
+    "PERPLEXITY_API_KEY",
+    "OPENROUTER_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "pixverse",
+   "name": "PixVerse",
+   "envVars": [
+    "PIXVERSE_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "pixverse-api-key",
+     "method": "api-key",
+     "label": "PixVerse API key",
+     "featured": false,
+     "priority": 0,
+     "hint": "Wizard prompts for International or CN endpoint.",
+     "group": "PixVerse"
+    }
+   ],
+   "models": []
+  },
+  {
+   "id": "qianfan",
+   "name": "Qianfan",
+   "envVars": [
+    "QIANFAN_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "qianfan-api-key",
+     "method": "api-key",
+     "label": "Qianfan API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Qianfan"
+    }
+   ],
+   "models": [
+    {
+     "id": "deepseek-v4-pro",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 393216,
+     "compat": {
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "ernie-5.1",
+     "name": "ERNIE 5.1",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "ernie-5.0",
+     "name": "ERNIE 5.0",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "deepseek-v3.2",
+     "name": "DeepSeek V3.2",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 32768,
+     "status": "deprecated"
+    },
+    {
+     "id": "ernie-5.0-thinking-preview",
+     "name": "ERNIE-5.0-Thinking-Preview",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 65536,
+     "status": "deprecated"
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://qianfan.baidubce.com/v2",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "qwen",
+   "name": "Qwen Cloud",
+   "envVars": [
+    "QWEN_API_KEY",
+    "MODELSTUDIO_API_KEY",
+    "DASHSCOPE_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "qwen-standard-api-key-cn",
+     "method": "standard-api-key-cn",
+     "label": "Standard API Key for China (pay-as-you-go)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint: dashscope.aliyuncs.com",
+     "group": "Qwen Cloud"
+    },
+    {
+     "id": "qwen-standard-api-key",
+     "method": "standard-api-key",
+     "label": "Standard API Key for Global/Intl (pay-as-you-go)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint: dashscope-intl.aliyuncs.com",
+     "group": "Qwen Cloud"
+    },
+    {
+     "id": "qwen-api-key-cn",
+     "method": "api-key-cn",
+     "label": "Coding Plan API Key for China (subscription)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint: coding.dashscope.aliyuncs.com",
+     "group": "Qwen Cloud"
+    },
+    {
+     "id": "qwen-api-key",
+     "method": "api-key",
+     "label": "Coding Plan API Key for Global/Intl (subscription)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint: coding-intl.dashscope.aliyuncs.com",
+     "group": "Qwen Cloud"
+    }
+   ],
+   "models": [
+    {
+     "id": "qwen3.5-plus",
+     "name": "qwen3.5-plus",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "qwen3.6-flash",
+     "name": "qwen3.6-flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "qwen3.6-plus",
+     "name": "qwen3.6-plus",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "qwen3.7-max",
+     "name": "qwen3.7-max",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "qwen3.7-plus",
+     "name": "qwen3.7-plus",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "qwen4-max",
+     "name": "qwen4-max",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 262144,
+     "compat": {
+      "codeMode": "capable",
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "high",
+       "xhigh"
+      ],
+      "reasoningEffortMap": {
+       "minimal": "low",
+       "medium": "high",
+       "max": "xhigh"
+      }
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "medium": "high",
+      "max": "xhigh"
+     }
+    },
+    {
+     "id": "qwen3.8-max",
+     "name": "qwen3.8-max",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "capable",
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "xhigh"
+      ],
+      "reasoningEffortMap": {
+       "minimal": "low",
+       "high": "xhigh",
+       "max": "xhigh"
+      }
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "high": "xhigh",
+      "max": "xhigh"
+     }
+    },
+    {
+     "id": "qwen3.8-flash",
+     "name": "qwen3.8-flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 131072,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "xhigh"
+      ],
+      "reasoningEffortMap": {
+       "minimal": "low",
+       "high": "xhigh",
+       "max": "xhigh"
+      }
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "high": "xhigh",
+      "max": "xhigh"
+     }
+    },
+    {
+     "id": "qwen3-max-2026-01-23",
+     "name": "qwen3-max-2026-01-23",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536
+    },
+    {
+     "id": "qwen3-coder-next",
+     "name": "qwen3-coder-next",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536
+    },
+    {
+     "id": "qwen3-coder-plus",
+     "name": "qwen3-coder-plus",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "MiniMax-M2.5",
+     "name": "MiniMax-M2.5",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "glm-5",
+     "name": "glm-5",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 202752,
+     "maxTokens": 16384
+    },
+    {
+     "id": "glm-4.7",
+     "name": "glm-4.7",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 202752,
+     "maxTokens": 16384
+    },
+    {
+     "id": "kimi-k2.5",
+     "name": "kimi-k2.5",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 32768
+    }
+   ],
+   "family": "modelstudio",
+   "api": "openai-completions",
+   "discovery": "runtime",
+   "baseUrl": "https://coding-intl.dashscope.aliyuncs.com/v1",
+   "defaultModel": "qwen3.5-plus",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/models"
+   },
+   "methodBaseUrls": {
+    "api-key": "https://coding-intl.dashscope.aliyuncs.com/v1",
+    "api-key-cn": "https://coding.dashscope.aliyuncs.com/v1",
+    "standard-api-key": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "standard-api-key-cn": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+   }
+  },
+  {
+   "id": "qwen-token-plan",
+   "name": "Qwen Token Plan",
+   "envVars": [
+    "QWEN_TOKEN_PLAN_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "qwen-token-plan",
+     "method": "api-key",
+     "label": "Qwen Token Plan (Global/Intl)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint: token-plan.ap-southeast-1.maas.aliyuncs.com",
+     "group": "Qwen Cloud"
+    },
+    {
+     "id": "qwen-token-plan-cn",
+     "method": "api-key-cn",
+     "label": "Qwen Token Plan (China)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint: token-plan.cn-beijing.maas.aliyuncs.com",
+     "group": "Qwen Cloud"
+    }
+   ],
+   "models": [
+    {
+     "id": "qwen3.7-plus",
+     "name": "qwen3.7-plus",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "qwen4-max",
+     "name": "qwen4-max",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 262144,
+     "compat": {
+      "codeMode": "capable",
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "high",
+       "xhigh"
+      ],
+      "reasoningEffortMap": {
+       "minimal": "low",
+       "medium": "high",
+       "max": "xhigh"
+      }
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "medium": "high",
+      "max": "xhigh"
+     }
+    },
+    {
+     "id": "qwen3.8-max",
+     "name": "qwen3.8-max",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "capable",
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "xhigh"
+      ],
+      "reasoningEffortMap": {
+       "minimal": "low",
+       "high": "xhigh",
+       "max": "xhigh"
+      }
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "high": "xhigh",
+      "max": "xhigh"
+     }
+    },
+    {
+     "id": "qwen3.8-flash",
+     "name": "qwen3.8-flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 131072,
+     "compat": {
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "xhigh"
+      ],
+      "reasoningEffortMap": {
+       "minimal": "low",
+       "high": "xhigh",
+       "max": "xhigh"
+      }
+     },
+     "thinkingLevelMap": {
+      "minimal": "low",
+      "high": "xhigh",
+      "max": "xhigh"
+     }
+    },
+    {
+     "id": "qwen3.6-plus",
+     "name": "qwen3.6-plus",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536
+    },
+    {
+     "id": "qwen3-coder-next",
+     "name": "qwen3-coder-next",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536,
+     "status": "deprecated"
+    },
+    {
+     "id": "kimi-k2.5",
+     "name": "kimi-k2.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 98304
+    },
+    {
+     "id": "glm-5",
+     "name": "glm-5",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 202752,
+     "maxTokens": 16384
+    },
+    {
+     "id": "MiniMax-M2.5",
+     "name": "MiniMax-M2.5",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 196608,
+     "maxTokens": 32768
+    }
+   ],
+   "family": "modelstudio",
+   "api": "openai-completions",
+   "baseUrl": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+   "discovery": "refreshable",
+   "defaultModel": "qwen3.7-plus",
+   "liveCatalog": {
+    "kind": "openai-compatible",
+    "path": "/models"
+   },
+   "methodBaseUrls": {
+    "api-key": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+    "api-key-cn": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+   }
+  },
+  {
+   "id": "qwencloud",
+   "name": "qwencloud",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [],
+   "family": "modelstudio"
+  },
+  {
+   "id": "radius",
+   "name": "Radius",
+   "envVars": [
+    "RADIUS_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "radius-api-key",
+     "method": "api-key",
+     "label": "Radius API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Radius"
+    }
+   ],
+   "models": [],
+   "discovery": "refreshable",
+   "api": "pi-messages",
+   "baseUrl": "https://radius.pi.dev/v1",
+   "defaultModel": "balanced",
+   "liveCatalog": {
+    "kind": "radius",
+    "path": "/config"
+   }
+  },
+  {
+   "id": "runway",
+   "name": "Runway",
+   "envVars": [
+    "RUNWAYML_API_SECRET",
+    "RUNWAY_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "runway-api-key",
+     "method": "api-key",
+     "label": "Runway API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Runway"
+    }
+   ],
+   "models": []
+  },
+  {
+   "id": "senseaudio",
+   "name": "senseaudio",
+   "envVars": [
+    "SENSEAUDIO_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "sglang",
+   "name": "SGLang",
+   "envVars": [
+    "SGLANG_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "sglang",
+     "method": "custom",
+     "label": "SGLang",
+     "featured": false,
+     "priority": 0,
+     "hint": "Fast self-hosted OpenAI-compatible server",
+     "group": "SGLang"
+    }
+   ],
+   "models": [],
+   "family": "sglang",
+   "supportsStreamingUsage": true,
+   "discovery": "refreshable",
+   "api": "openai-completions",
+   "baseUrl": "http://127.0.0.1:30000/v1",
+   "selfHosted": true
+  },
+  {
+   "id": "stepfun",
+   "name": "StepFun",
+   "envVars": [
+    "STEPFUN_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "stepfun-standard-api-key-cn",
+     "method": "standard-api-key-cn",
+     "label": "StepFun Standard API key (China)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint: api.stepfun.com/v1",
+     "group": "StepFun"
+    },
+    {
+     "id": "stepfun-standard-api-key-intl",
+     "method": "standard-api-key-intl",
+     "label": "StepFun Standard API key (Global/Intl)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint: api.stepfun.ai/v1",
+     "group": "StepFun"
+    }
+   ],
+   "models": [
+    {
+     "id": "step-3.7-flash",
+     "name": "Step 3.7 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144,
+     "compat": {
+      "supportsStore": false,
+      "supportsDeveloperRole": false,
+      "supportsUsageInStreaming": false,
+      "supportsReasoningEffort": true,
+      "supportsStrictMode": false,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "high"
+      ],
+      "maxTokensField": "max_tokens",
+      "reasoningEffortMap": {
+       "off": "low",
+       "none": "low",
+       "minimal": "low",
+       "low": "low",
+       "medium": "medium",
+       "high": "high",
+       "xhigh": "high",
+       "adaptive": "high",
+       "max": "high"
+      }
+     },
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "high",
+      "max": "high"
+     }
+    },
+    {
+     "id": "step-3.5-flash",
+     "name": "Step 3.5 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://api.stepfun.ai/v1",
+   "discovery": "refreshable",
+   "methodBaseUrls": {
+    "standard-api-key-cn": "https://api.stepfun.com/v1",
+    "standard-api-key-intl": "https://api.stepfun.ai/v1"
+   }
+  },
+  {
+   "id": "stepfun-plan",
+   "name": "StepFun",
+   "envVars": [
+    "STEPFUN_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "stepfun-plan-api-key-cn",
+     "method": "plan-api-key-cn",
+     "label": "StepFun Step Plan API key (China)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint: api.stepfun.com/step_plan/v1",
+     "group": "StepFun"
+    },
+    {
+     "id": "stepfun-plan-api-key-intl",
+     "method": "plan-api-key-intl",
+     "label": "StepFun Step Plan API key (Global/Intl)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint: api.stepfun.ai/step_plan/v1",
+     "group": "StepFun"
+    }
+   ],
+   "models": [
+    {
+     "id": "step-3.7-flash",
+     "name": "Step 3.7 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144,
+     "compat": {
+      "supportsStore": false,
+      "supportsDeveloperRole": false,
+      "supportsUsageInStreaming": false,
+      "supportsReasoningEffort": true,
+      "supportsStrictMode": false,
+      "supportedReasoningEfforts": [
+       "low",
+       "medium",
+       "high"
+      ],
+      "maxTokensField": "max_tokens",
+      "reasoningEffortMap": {
+       "off": "low",
+       "none": "low",
+       "minimal": "low",
+       "low": "low",
+       "medium": "medium",
+       "high": "high",
+       "xhigh": "high",
+       "adaptive": "high",
+       "max": "high"
+      }
+     },
+     "thinkingLevelMap": {
+      "off": "low",
+      "minimal": "low",
+      "xhigh": "high",
+      "max": "high"
+     }
+    },
+    {
+     "id": "step-3.5-flash",
+     "name": "Step 3.5 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536
+    },
+    {
+     "id": "step-3.5-flash-2603",
+     "name": "Step 3.5 Flash 2603",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://api.stepfun.ai/step_plan/v1",
+   "discovery": "refreshable",
+   "methodBaseUrls": {
+    "plan-api-key-cn": "https://api.stepfun.com/step_plan/v1",
+    "plan-api-key-intl": "https://api.stepfun.ai/step_plan/v1"
+   }
+  },
+  {
+   "id": "synthetic",
+   "name": "Synthetic",
+   "envVars": [
+    "SYNTHETIC_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "synthetic-api-key",
+     "method": "api-key",
+     "label": "Synthetic API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Synthetic"
+    }
+   ],
+   "models": [
+    {
+     "id": "hf:MiniMaxAI/MiniMax-M3",
+     "name": "MiniMax M3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 65536
+    },
+    {
+     "id": "hf:moonshotai/Kimi-K2.7-Code",
+     "name": "Kimi K2.7 Code",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192
+    },
+    {
+     "id": "hf:nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+     "name": "NVIDIA Nemotron 3 Super 120B A12B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 8192
+    },
+    {
+     "id": "hf:openai/gpt-oss-120b",
+     "name": "GPT OSS 120B",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 8192
+    },
+    {
+     "id": "hf:Qwen/Qwen3.6-27B",
+     "name": "Qwen3.6 27B",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 81920
+    },
+    {
+     "id": "hf:zai-org/GLM-4.7-Flash",
+     "name": "GLM-4.7 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 196608,
+     "maxTokens": 131072
+    },
+    {
+     "id": "hf:zai-org/GLM-5.2",
+     "name": "GLM-5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 524288,
+     "maxTokens": 131072
+    }
+   ],
+   "discovery": "refreshable",
+   "api": "anthropic-messages",
+   "baseUrl": "https://api.synthetic.new/anthropic",
+   "defaultModel": "hf:MiniMaxAI/MiniMax-M3",
+   "liveCatalog": {
+    "kind": "synthetic",
+    "url": "https://api.synthetic.new/openai/v1/models"
+   }
+  },
+  {
+   "id": "tavily",
+   "name": "tavily",
+   "envVars": [
+    "TAVILY_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "tencent-tokenhub",
+   "name": "Tencent Cloud",
+   "envVars": [
+    "TOKENHUB_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "tokenhub-api-key",
+     "method": "api-key",
+     "label": "Tencent TokenHub",
+     "featured": false,
+     "priority": 0,
+     "group": "Tencent Cloud"
+    }
+   ],
+   "models": [
+    {
+     "id": "hy3-preview",
+     "name": "Hy3 preview (TokenHub)",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 128000,
+     "status": "deprecated",
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "low",
+       "high"
+      ]
+     }
+    },
+    {
+     "id": "hy3",
+     "name": "Hy3 (TokenHub)",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "high"
+      ]
+     }
+    },
+    {
+     "id": "hy4-preview",
+     "name": "Hy4 preview (TokenHub)",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 64000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "high"
+      ]
+     }
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://tokenhub.tencentmaas.com/v1",
+   "defaultModel": "hy4-preview",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "tencent-tokenplan",
+   "name": "Tencent Cloud",
+   "envVars": [
+    "TOKENPLAN_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "tokenplan-api-key",
+     "method": "api-key",
+     "label": "Tencent TokenPlan",
+     "featured": false,
+     "priority": 0,
+     "group": "Tencent Cloud"
+    }
+   ],
+   "models": [
+    {
+     "id": "hy3",
+     "name": "Hy3 (TokenPlan)",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "high"
+      ]
+     }
+    },
+    {
+     "id": "hy4-preview",
+     "name": "Hy4 preview (TokenPlan)",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 64000,
+     "compat": {
+      "supportsUsageInStreaming": true,
+      "supportsReasoningEffort": true,
+      "supportedReasoningEfforts": [
+       "none",
+       "high"
+      ]
+     }
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://api.lkeap.cloud.tencent.com/plan/v3",
+   "defaultModel": "hy4-preview",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "together",
+   "name": "Together AI",
+   "envVars": [
+    "TOGETHER_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "together-api-key",
+     "method": "api-key",
+     "label": "Together AI API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Together AI"
+    }
+   ],
+   "models": [
+    {
+     "id": "moonshotai/Kimi-K2.6",
+     "name": "Kimi K2.6 FP4",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 32768
+    },
+    {
+     "id": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+     "name": "Llama 3.3 70B Instruct Turbo",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 131072,
+     "maxTokens": 8192
+    },
+    {
+     "id": "deepseek-ai/DeepSeek-V4-Pro",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 512000,
+     "maxTokens": 384000,
+     "compat": {
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "zai-org/GLM-5.2",
+     "name": "GLM 5.2 FP4",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "capable"
+     }
+    }
+   ],
+   "family": "together",
+   "api": "openai-completions",
+   "baseUrl": "https://api.together.xyz/v1",
+   "defaultModel": "moonshotai/Kimi-K2.6",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "venice",
+   "name": "Venice AI",
+   "envVars": [
+    "VENICE_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "venice-api-key",
+     "method": "api-key",
+     "label": "Venice AI API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Venice AI"
+    }
+   ],
+   "models": [
+    {
+     "id": "zai-org-glm-5-2",
+     "name": "GLM 5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 131072,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "zai-org-glm-4.7",
+     "name": "GLM 4.7",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 198000,
+     "maxTokens": 16384,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "venice-uncensored-1-2",
+     "name": "Venice Uncensored 1.2",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "google-gemma-4-31b-it",
+     "name": "Google Gemma 4 31B Instruct",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 8192,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "kimi-k2-6",
+     "name": "Kimi K2.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 65536,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "deepseek-v3.2",
+     "name": "DeepSeek V3.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 160000,
+     "maxTokens": 32768,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "qwen3-235b-a22b-thinking-2507",
+     "name": "Qwen3 235B Thinking",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 16384,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "qwen3-coder-480b-a35b-instruct-turbo",
+     "name": "Qwen3 Coder 480B Turbo",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 65536,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "qwen3-vl-235b-a22b",
+     "name": "Qwen3 VL 235B (Vision)",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 16384,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "grok-4-5",
+     "name": "Grok 4.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 500000,
+     "maxTokens": 32000,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "qwen-3-7-max",
+     "name": "Qwen 3.7 Max (via Venice)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "qwen-3-7-plus",
+     "name": "Qwen 3.7 Plus (via Venice)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 65536,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "claude-fable-5",
+     "name": "Claude Fable 5 (via Venice)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsUsageInStreaming": false,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "claude-opus-5",
+     "name": "Claude Opus 5 (via Venice)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsUsageInStreaming": false,
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "claude-sonnet-4-6",
+     "name": "Claude Sonnet 4.6 (via Venice)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 64000,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "openai-gpt-56-sol",
+     "name": "GPT-5.6 Sol (via Venice)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000,
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "zai-org-glm-4.6",
+     "name": "GLM 4.6",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 198000,
+     "maxTokens": 16384,
+     "status": "deprecated",
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "google-gemma-3-27b-it",
+     "name": "Google Gemma 3 27B Instruct",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 198000,
+     "maxTokens": 16384,
+     "status": "deprecated",
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    },
+    {
+     "id": "kimi-k2-5",
+     "name": "Kimi K2.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 65536,
+     "status": "deprecated",
+     "compat": {
+      "supportsUsageInStreaming": false
+     }
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://api.venice.ai/api/v1",
+   "defaultModel": "zai-org-glm-4.7",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "vercel-ai-gateway",
+   "name": "Vercel AI Gateway",
+   "envVars": [
+    "AI_GATEWAY_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "ai-gateway-api-key",
+     "method": "api-key",
+     "label": "Vercel AI Gateway API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Vercel AI Gateway"
+    }
+   ],
+   "models": [
+    {
+     "id": "anthropic/claude-opus-4.6",
+     "name": "Claude Opus 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "openai/gpt-5.4",
+     "name": "GPT 5.4",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "openai/gpt-5.4-pro",
+     "name": "GPT 5.4 Pro",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "moonshotai/kimi-k2.6",
+     "name": "Kimi K2.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 262144,
+     "maxTokens": 262144
+    }
+   ],
+   "discovery": "refreshable",
+   "api": "anthropic-messages",
+   "baseUrl": "https://ai-gateway.vercel.sh",
+   "defaultModel": "anthropic/claude-opus-4.6",
+   "liveCatalog": {
+    "kind": "vercel-ai-gateway",
+    "url": "https://ai-gateway.vercel.sh/v1/models"
+   }
+  },
+  {
+   "id": "vllm",
+   "name": "vLLM",
+   "envVars": [
+    "VLLM_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "vllm",
+     "method": "custom",
+     "label": "vLLM",
+     "featured": false,
+     "priority": 0,
+     "hint": "Local/self-hosted OpenAI-compatible server",
+     "group": "vLLM"
+    }
+   ],
+   "models": [],
+   "family": "vllm",
+   "supportsStreamingUsage": true,
+   "discovery": "refreshable",
+   "api": "openai-completions",
+   "baseUrl": "http://127.0.0.1:8000/v1",
+   "selfHosted": true
+  },
+  {
+   "id": "volcengine",
+   "name": "Volcano Engine",
+   "envVars": [
+    "VOLCANO_ENGINE_API_KEY"
+   ],
+   "authAliases": [
+    {
+     "alias": "volcengine-plan"
+    }
+   ],
+   "connect": [
+    {
+     "id": "volcengine-api-key",
+     "method": "api-key",
+     "label": "Volcano Engine API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Volcano Engine"
+    }
+   ],
+   "models": [
+    {
+     "id": "doubao-seed-evolving",
+     "name": "Doubao Seed Evolving",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 256000
+    },
+    {
+     "id": "doubao-seed-2-1-pro-260628",
+     "name": "Doubao Seed 2.1 Pro",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 256000
+    },
+    {
+     "id": "doubao-seed-2-1-turbo-260628",
+     "name": "Doubao Seed 2.1 Turbo",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 256000
+    },
+    {
+     "id": "glm-5-2-260617",
+     "name": "GLM 5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 128000
+    },
+    {
+     "id": "deepseek-v4-pro-260425",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 384000
+    },
+    {
+     "id": "deepseek-v4-flash-260425",
+     "name": "DeepSeek V4 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 384000
+    },
+    {
+     "id": "kimi-k2-5-260127",
+     "name": "Kimi K2.5",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 4096,
+     "status": "deprecated"
+    },
+    {
+     "id": "glm-4-7-251222",
+     "name": "GLM 4.7",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 128000,
+     "status": "deprecated"
+    },
+    {
+     "id": "deepseek-v3-2-251201",
+     "name": "DeepSeek V3.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 128000,
+     "maxTokens": 32000,
+     "status": "deprecated"
+    }
+   ],
+   "supportsStreamingUsage": true,
+   "api": "openai-completions",
+   "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "volcengine-plan",
+   "name": "volcengine-plan",
+   "envVars": [],
+   "authAliases": [],
+   "connect": [],
+   "models": [
+    {
+     "id": "ark-code-latest",
+     "name": "Ark Coding Plan",
+     "reasoning": false,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 4096
+    },
+    {
+     "id": "doubao-seed-2.1-turbo",
+     "name": "Doubao Seed 2.1 Turbo",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 256000
+    },
+    {
+     "id": "glm-5.2",
+     "name": "GLM 5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 128000,
+     "compat": {
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "deepseek-v4-pro",
+     "name": "DeepSeek V4 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 384000,
+     "compat": {
+      "codeMode": "capable"
+     }
+    },
+    {
+     "id": "deepseek-v4-flash",
+     "name": "DeepSeek V4 Flash",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1024000,
+     "maxTokens": 384000,
+     "compat": {
+      "codeMode": "capable"
+     }
+    }
+   ],
+   "supportsStreamingUsage": true,
+   "api": "openai-completions",
+   "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
+   "defaultModel": "ark-code-latest",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "volcengine-tts",
+   "name": "volcengine-tts",
+   "envVars": [
+    "VOLCENGINE_TTS_API_KEY",
+    "BYTEPLUS_SEED_SPEECH_API_KEY",
+    "VOLCENGINE_TTS_TOKEN"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "voyage",
+   "name": "voyage",
+   "envVars": [
+    "VOYAGE_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [],
+   "models": []
+  },
+  {
+   "id": "vydra",
+   "name": "Vydra",
+   "envVars": [
+    "VYDRA_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "vydra-api-key",
+     "method": "api-key",
+     "label": "Vydra API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Vydra"
+    }
+   ],
+   "models": []
+  },
+  {
+   "id": "xai",
+   "name": "xAI (Grok)",
+   "envVars": [
+    "XAI_API_KEY"
+   ],
+   "authAliases": [
+    {
+     "alias": "x-ai"
+    }
+   ],
+   "connect": [
+    {
+     "id": "xai-api-key",
+     "method": "api-key",
+     "label": "xAI API key",
+     "featured": true,
+     "priority": 0,
+     "group": "xAI (Grok)"
+    }
+   ],
+   "models": [
+    {
+     "id": "grok-4.7",
+     "name": "Grok 4.7",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 500000,
+     "maxTokens": 64000
+    },
+    {
+     "id": "grok-4.6",
+     "name": "Grok 4.6",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 500000,
+     "maxTokens": 64000
+    },
+    {
+     "id": "grok-4.5",
+     "name": "Grok 4.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 500000,
+     "maxTokens": 64000
+    },
+    {
+     "id": "grok-build-0.1",
+     "name": "Grok Build 0.1",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 256000,
+     "maxTokens": 64000
+    },
+    {
+     "id": "grok-4.3",
+     "name": "Grok 4.3",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 64000
+    },
+    {
+     "id": "grok-4.20-0309-reasoning",
+     "name": "Grok 4.20 0309 (Reasoning)",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 30000
+    },
+    {
+     "id": "grok-4.20-0309-non-reasoning",
+     "name": "Grok 4.20 0309 (Non-Reasoning)",
+     "reasoning": false,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 30000
+    }
+   ],
+   "family": "xai",
+   "api": "openai-responses",
+   "baseUrl": "https://api.x.ai/v1",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "xiaomi",
+   "name": "Xiaomi",
+   "envVars": [
+    "XIAOMI_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "xiaomi-api-key",
+     "method": "api-key",
+     "label": "Xiaomi API key (Pay-as-you-go)",
+     "featured": false,
+     "priority": 0,
+     "group": "Xiaomi"
+    }
+   ],
+   "models": [
+    {
+     "id": "mimo-v2.6-pro",
+     "name": "Xiaomi MiMo V2.6 Pro",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "mimo-v2.6-flash",
+     "name": "Xiaomi MiMo V2.6 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "mimo-v2.6-pro-ultraspeed",
+     "name": "Xiaomi MiMo V2.6 Pro UltraSpeed",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072
+    },
+    {
+     "id": "mimo-v2.5",
+     "name": "Xiaomi MiMo V2.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "mimo-v2.5-pro",
+     "name": "Xiaomi MiMo V2.5 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://api.xiaomimimo.com/v1",
+   "discovery": "refreshable"
+  },
+  {
+   "id": "xiaomi-token-plan",
+   "name": "Xiaomi",
+   "envVars": [
+    "XIAOMI_TOKEN_PLAN_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "xiaomi-token-plan-ams",
+     "method": "token-plan-ams",
+     "label": "Xiaomi Token Plan (Europe)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint preset: token-plan-ams.xiaomimimo.com/v1",
+     "group": "Xiaomi"
+    },
+    {
+     "id": "xiaomi-token-plan-cn",
+     "method": "token-plan-cn",
+     "label": "Xiaomi Token Plan (China)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint preset: token-plan-cn.xiaomimimo.com/v1",
+     "group": "Xiaomi"
+    },
+    {
+     "id": "xiaomi-token-plan-sgp",
+     "method": "token-plan-sgp",
+     "label": "Xiaomi Token Plan (Singapore)",
+     "featured": false,
+     "priority": 0,
+     "hint": "Endpoint preset: token-plan-sgp.xiaomimimo.com/v1",
+     "group": "Xiaomi"
+    }
+   ],
+   "models": [
+    {
+     "id": "mimo-v2.6-pro",
+     "name": "Xiaomi MiMo V2.6 Pro",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "mimo-v2.6-flash",
+     "name": "Xiaomi MiMo V2.6 Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "mimo-v2.5-pro",
+     "name": "Xiaomi MiMo V2.5 Pro",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072
+    },
+    {
+     "id": "mimo-v2.5",
+     "name": "Xiaomi MiMo V2.5",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    }
+   ],
+   "api": "openai-completions",
+   "baseUrl": "https://token-plan-sgp.xiaomimimo.com/v1",
+   "discovery": "refreshable",
+   "methodBaseUrls": {
+    "token-plan-ams": "https://token-plan-ams.xiaomimimo.com/v1",
+    "token-plan-cn": "https://token-plan-cn.xiaomimimo.com/v1",
+    "token-plan-sgp": "https://token-plan-sgp.xiaomimimo.com/v1"
+   }
+  },
+  {
+   "id": "zai",
+   "name": "Z.AI",
+   "envVars": [
+    "ZAI_API_KEY",
+    "Z_AI_API_KEY"
+   ],
+   "authAliases": [],
+   "connect": [
+    {
+     "id": "zai-api-key",
+     "method": "api-key",
+     "label": "Z.AI API key",
+     "featured": false,
+     "priority": 0,
+     "group": "Z.AI"
+    },
+    {
+     "id": "zai-coding-global",
+     "method": "coding-global",
+     "label": "Coding-Plan-Global",
+     "featured": false,
+     "priority": 0,
+     "hint": "GLM Coding Plan Global (api.z.ai)",
+     "group": "Z.AI"
+    },
+    {
+     "id": "zai-coding-cn",
+     "method": "coding-cn",
+     "label": "Coding-Plan-CN",
+     "featured": false,
+     "priority": 0,
+     "hint": "GLM Coding Plan CN (open.bigmodel.cn)",
+     "group": "Z.AI"
+    },
+    {
+     "id": "zai-global",
+     "method": "global",
+     "label": "Global",
+     "featured": false,
+     "priority": 0,
+     "hint": "Z.AI Global (api.z.ai)",
+     "group": "Z.AI"
+    },
+    {
+     "id": "zai-cn",
+     "method": "cn",
+     "label": "CN",
+     "featured": false,
+     "priority": 0,
+     "hint": "Z.AI CN (open.bigmodel.cn)",
+     "group": "Z.AI"
+    }
+   ],
+   "models": [
+    {
+     "id": "glm-5.4",
+     "name": "GLM-5.4",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "glm-5.3",
+     "name": "GLM-5.3",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "glm-5.3-flash",
+     "name": "GLM-5.3-Flash",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 1048576,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "glm-5.2",
+     "name": "GLM-5.2",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 1000000,
+     "maxTokens": 131072,
+     "compat": {
+      "codeMode": "preferred"
+     }
+    },
+    {
+     "id": "glm-5-turbo",
+     "name": "GLM-5-Turbo",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 131072
+    },
+    {
+     "id": "glm-5v-turbo",
+     "name": "GLM-5V-Turbo",
+     "reasoning": true,
+     "input": [
+      "text",
+      "image"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 131072
+    },
+    {
+     "id": "glm-5.1",
+     "name": "GLM-5.1",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 200000,
+     "maxTokens": 131072,
+     "status": "deprecated",
+     "compat": {
+      "codeMode": "preferred"
+     }
+    }
+   ],
+   "family": "zai",
+   "api": "openai-completions",
+   "baseUrl": "https://api.z.ai/api/paas/v4",
+   "defaultModel": "glm-5.2",
+   "discovery": "refreshable",
+   "methodBaseUrls": {
+    "global": "https://api.z.ai/api/paas/v4",
+    "cn": "https://open.bigmodel.cn/api/paas/v4",
+    "coding-global": "https://api.z.ai/api/coding/paas/v4",
+    "coding-cn": "https://open.bigmodel.cn/api/coding/paas/v4"
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "endpointClass": "anthropic-public",
+   "hosts": [
+    "api.anthropic.com"
+   ]
+  },
+  {
+   "endpointClass": "cerebras-native",
+   "hosts": [
+    "api.cerebras.ai"
+   ]
+  },
+  {
+   "endpointClass": "chutes-native",
+   "hosts": [
+    "llm.chutes.ai"
+   ]
+  },
+  {
+   "endpointClass": "deepinfra-native",
+   "hosts": [
+    "api.deepinfra.com"
+   ]
+  },
+  {
+   "endpointClass": "deepseek-native",
+   "hosts": [
+    "api.deepseek.com"
+   ]
+  },
+  {
+   "endpointClass": "gmi-native",
+   "hosts": [
+    "api.gmi-serving.com"
+   ]
+  },
+  {
+   "endpointClass": "google-generative-ai",
+   "hosts": [
+    "generativelanguage.googleapis.com"
+   ]
+  },
+  {
+   "endpointClass": "google-vertex",
+   "hosts": [
+    "aiplatform.googleapis.com"
+   ]
+  },
+  {
+   "endpointClass": "google-vertex",
+   "hosts": [
+    "aiplatform.eu.rep.googleapis.com"
+   ]
+  },
+  {
+   "endpointClass": "google-vertex",
+   "hosts": [
+    "aiplatform.us.rep.googleapis.com"
+   ]
+  },
+  {
+   "endpointClass": "google-vertex",
+   "hostSuffixes": [
+    "-aiplatform.googleapis.com"
+   ]
+  },
+  {
+   "endpointClass": "groq-native",
+   "hosts": [
+    "api.groq.com"
+   ]
+  },
+  {
+   "endpointClass": "meta-native",
+   "hosts": [
+    "api.meta.ai"
+   ]
+  },
+  {
+   "endpointClass": "minimax-native",
+   "hosts": [
+    "api.minimax.io",
+    "api.minimaxi.com"
+   ]
+  },
+  {
+   "endpointClass": "mistral-public",
+   "hosts": [
+    "api.mistral.ai"
+   ]
+  },
+  {
+   "endpointClass": "moonshot-native",
+   "baseUrls": [
+    "https://api.moonshot.ai/v1",
+    "https://api.moonshot.cn/v1"
+   ]
+  },
+  {
+   "endpointClass": "novita-native",
+   "hosts": [
+    "api.novita.ai"
+   ]
+  },
+  {
+   "endpointClass": "nvidia-native",
+   "hosts": [
+    "integrate.api.nvidia.com"
+   ],
+   "baseUrls": [
+    "https://integrate.api.nvidia.com/v1"
+   ]
+  },
+  {
+   "endpointClass": "openai-public",
+   "hosts": [
+    "api.openai.com"
+   ],
+   "hostSuffixes": [
+    ".api.openai.com"
+   ]
+  },
+  {
+   "endpointClass": "openai",
+   "hosts": [
+    "chatgpt.com"
+   ]
+  },
+  {
+   "endpointClass": "azure-openai",
+   "hostSuffixes": [
+    ".openai.azure.com"
+   ]
+  },
+  {
+   "endpointClass": "opencode-native",
+   "baseUrls": [
+    "https://opencode.ai/zen",
+    "https://opencode.ai/zen/v1"
+   ]
+  },
+  {
+   "endpointClass": "opencode-go-native",
+   "baseUrls": [
+    "https://opencode.ai/zen/go",
+    "https://opencode.ai/zen/go/v1"
+   ]
+  },
+  {
+   "endpointClass": "openrouter",
+   "hostSuffixes": [
+    "openrouter.ai"
+   ]
+  },
+  {
+   "endpointClass": "modelstudio-native",
+   "baseUrls": [
+    "https://coding-intl.dashscope.aliyuncs.com/v1",
+    "https://coding.dashscope.aliyuncs.com/v1",
+    "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+    "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+   ]
+  },
+  {
+   "endpointClass": "xai-native",
+   "hosts": [
+    "api.x.ai"
+   ]
+  },
+  {
+   "endpointClass": "xiaomi-native",
+   "hosts": [
+    "api.xiaomimimo.com",
+    "token-plan-ams.xiaomimimo.com",
+    "token-plan-cn.xiaomimimo.com",
+    "token-plan-sgp.xiaomimimo.com"
+   ]
+  },
+  {
+   "endpointClass": "zai-native",
+   "hosts": [
+    "api.z.ai",
+    "open.bigmodel.cn"
+   ]
+  }
+ ]
+}

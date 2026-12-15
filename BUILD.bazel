@@ -1,0 +1,5 @@
+load("@apple_support//xcode:xcode_config.bzl", "xcode_config")
+
+xcode_config(name = "disable_xcode")
+
+exports_files(["workspace_root_test_launcher.sh.tpl"])

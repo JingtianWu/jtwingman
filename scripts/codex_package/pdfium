@@ -1,0 +1,31 @@
+#!/usr/bin/env dotslash
+
+{
+  "name": "libpdfium.dylib",
+  "platforms": {
+    "macos-aarch64": {
+      "size": 3533019,
+      "hash": "sha256",
+      "digest": "52e94ca5aa8847934330daf3f8150c190682c5ca93831468794f8b90d4392e40",
+      "format": "tar.gz",
+      "path": "lib/libpdfium.dylib",
+      "providers": [
+        {
+          "url": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F7881/pdfium-mac-arm64.tgz"
+        }
+      ]
+    },
+    "macos-x86_64": {
+      "size": 3588813,
+      "hash": "sha256",
+      "digest": "6dedf83990e0e3d6b7c93c9e7589c5a126b0ae14b7464d76120cff7a26afb18b",
+      "format": "tar.gz",
+      "path": "lib/libpdfium.dylib",
+      "providers": [
+        {
+          "url": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F7881/pdfium-mac-x64.tgz"
+        }
+      ]
+    }
+  }
+}

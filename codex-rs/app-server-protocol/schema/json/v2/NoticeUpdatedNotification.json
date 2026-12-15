@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Notice": {
+      "description": "Something JT reports to the user, kept in its inbox.",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "createdAt": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "delegationId": {
+          "description": "The background work it is about.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delivery": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/NoticeDelivery"
+            }
+          ],
+          "description": "How it reached the user."
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/NoticeKind"
+        },
+        "occurrences": {
+          "description": "How many times it happened: a failure with the same cause counts again.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "requestId": {
+          "description": "JT's id of the waiting request it asks the user about.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resolved": {
+          "description": "Waiting work was answered or withdrawn.",
+          "type": "boolean"
+        },
+        "scheduleId": {
+          "description": "The schedule or watch that raised it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "threadId": {
+          "description": "The conversation the news belongs to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "body",
+        "createdAt",
+        "delivery",
+        "id",
+        "kind",
+        "occurrences",
+        "read",
+        "resolved",
+        "title",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "NoticeDelivery": {
+      "description": "How a notice reached the user. JT's code decides it, never a model.",
+      "oneOf": [
+        {
+          "description": "Not yet delivered.",
+          "enum": [
+            "pending"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Voice is telling it.",
+          "enum": [
+            "speaking"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Its audio played: the user heard it.",
+          "enum": [
+            "heard"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Not heard: voice was off, on another conversation, or cut it off.",
+          "enum": [
+            "unheard"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Kept without telling, such as a changed failure cause within the cooldown.",
+          "enum": [
+            "silent"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "NoticeKind": {
+      "oneOf": [
+        {
+          "description": "Background work finished.",
+          "enum": [
+            "finished"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Background work failed.",
+          "enum": [
+            "failed"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Background work waits for the user.",
+          "enum": [
+            "waiting"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A reminder the user asked for.",
+          "enum": [
+            "reminder"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A watch saw what it was watching for.",
+          "enum": [
+            "watch"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Something JT runs on its own needs the user.",
+          "enum": [
+            "attention"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A summary of what the user had not dealt with. JT no longer raises these.",
+          "enum": [
+            "digest"
+          ],
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "properties": {
+    "notice": {
+      "$ref": "#/definitions/Notice"
+    }
+  },
+  "required": [
+    "notice"
+  ],
+  "title": "NoticeUpdatedNotification",
+  "type": "object"
+}

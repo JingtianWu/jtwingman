@@ -1,0 +1,24 @@
+---
+source: core/tests/suite/pending_input.rs
+expression: snapshot
+---
+Scenario: /responses POST bodies (input only, redacted like other suite snapshots)
+
+## First request
+00:additional_tools
+01:message/developer:<BASE_INSTRUCTIONS>
+02:message/developer:<PERMISSIONS_INSTRUCTIONS>
+03:message/user:<ENVIRONMENT_CONTEXT:cwd=<CWD>>
+04:message/user:first prompt
+
+## Second request
+00:additional_tools
+01:message/developer:<BASE_INSTRUCTIONS>
+02:message/developer:<PERMISSIONS_INSTRUCTIONS>
+03:message/user:<ENVIRONMENT_CONTEXT:cwd=<CWD>>
+04:message/user:first prompt
+05:reasoning:summary=thinking:encrypted=true
+06:function_call/shell
+07:message/assistant:first answer
+08:function_call_output:unsupported call: shell
+09:message/user:second prompt

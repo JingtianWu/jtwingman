@@ -1,0 +1,538 @@
+[workspace]
+members = [
+    "agent-graph-store",
+    "agent-tools",
+    "anthropic",
+    "build-info",
+    "chat-completions",
+    "transcript-policy",
+    "ollama",
+    "radius",
+    "apple-fm",
+    "google",
+    "google-auth",
+    "aws-auth",
+    "bedrock",
+    "executor",
+    "attachment-store",
+    "attachments",
+    "async-utils",
+    "app-server",
+    "app-server-transport",
+    "app-server-client",
+    "app-server-protocol",
+    "app-server-protocol-noop-macros",
+    "apply-patch",
+    "arg0",
+    "features",
+    "install-context",
+    "code-mode",
+    "code-mode-host",
+    "code-mode-protocol",
+    "code-mode-runtime",
+    "codex-home",
+    "config",
+    "config-schema",
+    "context-fragments",
+    "shell-command",
+    "sketch",
+    "skills",
+    "core",
+    "core-plugins",
+    "diagnostics",
+    "history",
+    "http-client",
+    "secrets",
+    "file-system",
+    "exec-server-protocol",
+    "exec-server",
+    "exec-server/tests/support",
+    "execpolicy",
+    "ext/browser",
+    "ext/cua",
+    "ext/desktop",
+    "ext/extension-api",
+    "ext/items",
+    "ext/memories",
+    "ext/mcp",
+    "ext/skills",
+    "ext/web-search",
+    "keyring-store",
+    "file-search",
+    "file-watcher",
+    "inbox",
+    "scheduler",
+    "watches",
+    "media-transcripts",
+    "login",
+    "codex-mcp",
+    "memories/read",
+    "memories/write",
+    "model-provider-info",
+    "models-manager",
+    "network-proxy",
+    "process-hardening",
+    "request-diagnostics",
+    "protocol",
+    "prompts",
+    "rollout",
+    "rollout-trace",
+    "rmcp-client",
+    "response-debug-context",
+    "sandboxing",
+    "otel",
+    "otel-trace-websocket",
+    "tool-call-repair",
+    "tools",
+    "turn-facts",
+    "usage",
+    "voice",
+    "voice/tests/support",
+    "websocket-client",
+    "utils/absolute-path",
+    "utils/audio",
+    "utils/path-uri",
+    "utils/cargo-bin",
+    "git-utils",
+    "utils/cache",
+    "utils/git-discovery",
+    "utils/image",
+    "utils/json-to-toml",
+    "utils/home-dir",
+    "utils/pty",
+    "utils/redacted-string",
+    "utils/rustls-provider",
+    "utils/string",
+    "utils/cli",
+    "utils/output-truncation",
+    "utils/pdf",
+    "utils/path-utils",
+    "utils/plugins",
+    "utils/stream-parser",
+    "utils/template",
+    "codex-client",
+    "codex-api",
+    "state",
+    "terminal-detection",
+    "test-binary-support",
+    "thread-store",
+    "uds",
+    "codex-experimental-api-macros",
+    "plugin",
+    "model-provider",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.154.0"
+# Track the edition for all workspace crates in one place. Individual
+# crates can still override this value, but keeping it here means new
+# crates created with `cargo new -w ...` automatically inherit the 2024
+# edition.
+edition = "2024"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+# Internal
+app_test_support = { path = "app-server/tests/common" }
+codex-turn-facts = { path = "turn-facts" }
+codex-usage = { path = "usage" }
+codex-voice = { path = "voice" }
+codex-voice-test-support = { path = "voice/tests/support" }
+codex-agent-graph-store = { path = "agent-graph-store" }
+codex-agent-tools = { path = "agent-tools" }
+codex-anthropic = { path = "anthropic" }
+codex-api = { path = "codex-api" }
+codex-attachment-store = { path = "attachment-store" }
+codex-attachments = { path = "attachments" }
+codex-chat-completions = { path = "chat-completions" }
+codex-transcript-policy = { path = "transcript-policy" }
+codex-ollama = { path = "ollama" }
+codex-radius = { path = "radius" }
+codex-apple-fm = { path = "apple-fm" }
+codex-aws-auth = { path = "aws-auth" }
+codex-bedrock = { path = "bedrock" }
+codex-google = { path = "google" }
+codex-google-auth = { path = "google-auth" }
+codex-app-server-client = { path = "app-server-client" }
+codex-app-server-transport = { path = "app-server-transport" }
+codex-app-server-protocol = { path = "app-server-protocol" }
+codex-app-server-protocol-noop-macros = { path = "app-server-protocol-noop-macros" }
+codex-apply-patch = { path = "apply-patch" }
+codex-arg0 = { path = "arg0" }
+codex-async-utils = { path = "async-utils" }
+codex-build-info = { path = "build-info" }
+codex-client = { path = "codex-client" }
+codex-code-mode = { path = "code-mode" }
+codex-code-mode-protocol = { path = "code-mode-protocol" }
+codex-code-mode-runtime = { path = "code-mode-runtime" }
+codex-home = { path = "codex-home" }
+codex-http-client = { path = "http-client" }
+codex-websocket-client = { path = "websocket-client" }
+codex-config = { path = "config" }
+codex-context-fragments = { path = "context-fragments" }
+codex-core = { path = "core" }
+codex-core-plugins = { path = "core-plugins" }
+codex-diagnostics = { path = "diagnostics" }
+codex-file-system = { path = "file-system" }
+codex-exec-server-protocol = { path = "exec-server-protocol" }
+codex-exec-server = { path = "exec-server" }
+codex-exec-server-test-support = { path = "exec-server/tests/support" }
+codex-execpolicy = { path = "execpolicy" }
+codex-executor = { path = "executor" }
+codex-extension-api = { path = "ext/extension-api" }
+codex-extension-items = { path = "ext/items" }
+codex-experimental-api-macros = { path = "codex-experimental-api-macros" }
+codex-features = { path = "features" }
+codex-request-diagnostics = { path = "request-diagnostics" }
+codex-install-context = { path = "install-context" }
+codex-file-search = { path = "file-search" }
+codex-file-watcher = { path = "file-watcher" }
+codex-inbox = { path = "inbox" }
+codex-scheduler = { path = "scheduler" }
+codex-watches = { path = "watches" }
+codex-media-transcripts = { path = "media-transcripts" }
+codex-git-utils = { path = "git-utils" }
+codex-history = { path = "history" }
+codex-keyring-store = { path = "keyring-store" }
+codex-login = { path = "login" }
+codex-browser-extension = { path = "ext/browser" }
+codex-cua-extension = { path = "ext/cua" }
+codex-desktop-extension = { path = "ext/desktop" }
+codex-memories-extension = { path = "ext/memories" }
+codex-web-search-extension = { path = "ext/web-search" }
+codex-memories-read = { path = "memories/read" }
+codex-memories-write = { path = "memories/write" }
+codex-mcp = { path = "codex-mcp" }
+codex-mcp-extension = { path = "ext/mcp" }
+codex-model-provider-info = { path = "model-provider-info" }
+codex-models-manager = { path = "models-manager" }
+codex-network-proxy = { path = "network-proxy" }
+codex-otel = { path = "otel" }
+codex-otel-trace-websocket = { path = "otel-trace-websocket" }
+codex-plugin = { path = "plugin" }
+codex-model-provider = { path = "model-provider" }
+codex-process-hardening = { path = "process-hardening" }
+codex-protocol = { path = "protocol" }
+codex-prompts = { path = "prompts" }
+codex-response-debug-context = { path = "response-debug-context" }
+codex-rmcp-client = { path = "rmcp-client" }
+codex-rollout = { path = "rollout" }
+codex-rollout-trace = { path = "rollout-trace" }
+codex-sandboxing = { path = "sandboxing" }
+codex-secrets = { path = "secrets" }
+codex-shell-command = { path = "shell-command" }
+codex-skills-extension = { path = "ext/skills" }
+codex-sketch = { path = "sketch" }
+codex-skills = { path = "skills" }
+codex-state = { path = "state" }
+codex-terminal-detection = { path = "terminal-detection" }
+codex-test-binary-support = { path = "test-binary-support" }
+codex-thread-store = { path = "thread-store" }
+codex-tool-call-repair = { path = "tool-call-repair" }
+codex-tools = { path = "tools" }
+codex-uds = { path = "uds" }
+codex-utils-absolute-path = { path = "utils/absolute-path" }
+codex-utils-audio = { path = "utils/audio" }
+codex-utils-cache = { path = "utils/cache" }
+codex-utils-cargo-bin = { path = "utils/cargo-bin" }
+codex-utils-cli = { path = "utils/cli" }
+codex-utils-git-discovery = { path = "utils/git-discovery" }
+codex-utils-home-dir = { path = "utils/home-dir" }
+codex-utils-image = { path = "utils/image" }
+codex-utils-json-to-toml = { path = "utils/json-to-toml" }
+codex-utils-output-truncation = { path = "utils/output-truncation" }
+codex-utils-path = { path = "utils/path-utils" }
+codex-utils-path-uri = { path = "utils/path-uri" }
+codex-utils-pdf = { path = "utils/pdf" }
+codex-utils-plugins = { path = "utils/plugins" }
+codex-utils-pty = { path = "utils/pty" }
+codex-utils-redacted-string = { path = "utils/redacted-string" }
+codex-utils-rustls-provider = { path = "utils/rustls-provider" }
+codex-utils-stream-parser = { path = "utils/stream-parser" }
+codex-utils-string = { path = "utils/string" }
+codex-utils-template = { path = "utils/template" }
+core_test_support = { path = "core/tests/common" }
+
+# External
+age = "0.11.1"
+anyhow = "1"
+arc-swap = "1.9.0"
+assert_cmd = "2"
+assert_matches = "1.5.0"
+async-channel = "2.3.1"
+aws-config = "1"
+aws-credential-types = "1"
+aws-sigv4 = "1"
+aws-smithy-eventstream = "0.60"
+aws-smithy-types = "1"
+aws-types = "1"
+axum = { version = "0.8", default-features = false }
+base64 = "0.22.1"
+bitflags = "2.13.1"
+bm25 = "2.3.2"
+bytes = "1.10.1"
+calamine = "0.36.1"
+cfb = "0.14.0"
+chardetng = "0.1.17"
+chrono = "0.4.43"
+clap = "4"
+constant_time_eq = "0.3.1"
+croner = { version = "4.0.1", default-features = false }
+crossbeam-channel = "0.5.15"
+ctor = "0.6.3"
+deno_core_icudata = "0.77.0"
+derive_more = "2"
+dirs = "6"
+divan = "0.1.21"
+dns-lookup = "3.0.1"
+dotenvy = "0.15.7"
+dunce = "1.0.4"
+ego-tree = "0.11"
+encoding_rs = "0.8.35"
+eventsource-stream = "0.2.3"
+file-id = "0.2.3"
+futures = { version = "0.3", default-features = false }
+gethostname = "1.1.0"
+gix = { version = "0.81.0", default-features = false, features = ["sha1"] }
+gix-url = "0.35.2"
+glob = "0.3"
+google-cloud-auth = "1.17.0"
+globset = "0.4"
+hmac = "0.12.1"
+http = "1.3.1"
+httpdate = "1.0.3"
+iana-time-zone = "0.1.64"
+icu_decimal = "2.1"
+icu_locale_core = "2.1"
+icu_provider = { version = "2.1", features = ["sync"] }
+ignore = "0.4.23"
+image = { version = "^0.25.9", default-features = false }
+infer = "0.22.0"
+include_dir = "0.7.4"
+indexmap = "2.12.0"
+insta = "1.46.3"
+inventory = "0.3.19"
+jiff = "0.2.38"
+jsonptr = { version = "0.7.1", default-features = false }
+jsonschema = { version = "0.58.6", default-features = false }
+jsonwebtoken = "9.3.1"
+keyring = { version = "3.6", default-features = false }
+libc = "0.2.182"
+# Keep SQLx's bundled SQLite on a version containing the WAL-reset corruption fix:
+# https://www.sqlite.org/wal.html#the_wal_reset_bug
+libsqlite3-sys = { version = "0.37", default-features = false }
+log = "0.4"
+lopdf = { version = "0.46.0", default-features = false }
+lru = "0.18.2"
+maplit = "1.0.2"
+memchr = "2.7.6"
+mime_guess = "2.0.5"
+multimap = "0.10.0"
+notify = "8.2.0"
+nucleo = { git = "https://github.com/helix-editor/nucleo.git", rev = "4253de9faabb4e5c6d81d946a5e35a90f87347ee" }
+once_cell = "1.20.2"
+opentelemetry = "0.31.0"
+opentelemetry-appender-tracing = "0.31.0"
+opentelemetry-otlp = "0.31.0"
+opentelemetry-semantic-conventions = "0.31.0"
+opentelemetry_sdk = "0.31.0"
+os_info = "3.12.0"
+owo-colors = "4.3.0"
+portable-pty = "0.9.0"
+pretty_assertions = "1.4.1"
+pulldown-cmark = { version = "0.10", default-features = false }
+quick-xml = "0.41.0"
+rand = "0.9"
+rcgen = { version = "0.14.7", default-features = false, features = [
+    "aws_lc_rs",
+    "pem",
+] }
+regex = "1.12.3"
+regex-lite = "0.1.8"
+regress = { version = "0.11.1", features = ["utf16"] }
+reqwest = { version = "0.12", features = ["cookies"] }
+rmcp = { version = "=3.2.0", default-features = false }
+runfiles = { git = "https://github.com/dzbarsky/rules_rust", rev = "b56cbaa8465e74127f1ea216f813cd377295ad81" }
+rustix = { version = "1.1.4", features = ["net"] }
+rustls = { version = "0.23", default-features = false, features = [
+    "aws_lc_rs",
+    "std",
+] }
+rustls-native-certs = "0.8.3"
+rustls-pki-types = "1.14.0"
+schemars = "0.8.22"
+scraper = { version = "0.29", default-features = false }
+semver = "1.0"
+serde = { version = "1", features = ["rc"] }
+serde_ignored = "0.1.14"
+serde_json = "1"
+serde_path_to_error = "0.1.20"
+serde_with = "3.17"
+serde_yaml = "0.9"
+serial_test = "3.2.0"
+sha1 = "0.10.6"
+scopeguard = "1.2.0"
+sha2 = "0.10"
+shlex = "1.3.0"
+signal-hook = "0.3.18"
+similar = "2.7.0"
+symphonia = { version = "0.6.0", default-features = false, features = [
+    "isomp4",
+    "mkv",
+    "mp3",
+    "ogg",
+    "wav",
+] }
+socket2 = "0.6.1"
+# When bumping sqlx, audit the SQLite constructor deny list in clippy.toml.
+sqlx = { version = "0.9.0", default-features = false, features = [
+    "chrono",
+    "json",
+    "macros",
+    "migrate",
+    "runtime-tokio",
+    "tls-rustls",
+    "sqlite-bundled",
+    "time",
+    "uuid",
+] }
+starlark = { version = "0.14.2", default-features = false }
+strum = "0.27.2"
+strum_macros = "0.28.0"
+sys-locale = "0.3.2"
+system-configuration = "0.7"
+tempfile = "3.23.0"
+test-log = "0.2.19"
+thiserror = "2.0.17"
+time = "0.3.47"
+tiny_http = "0.12"
+tokio = "1"
+tokio-rustls = "0.26.4"
+tokio-stream = "0.1.18"
+tokio-test = "0.4"
+tokio-tungstenite = { version = "0.28.0", features = [
+    "proxy",
+    "rustls-tls-native-roots",
+] }
+tokio-util = "0.7.18"
+toml = "0.9.5"
+toml_edit = "0.24.0"
+tracing = "0.1.44"
+tracing-opentelemetry = "0.32.0"
+tracing-subscriber = "0.3.22"
+tracing-test = "0.2.5"
+tonic = { version = "0.14.3", default-features = false, features = ["channel", "codegen"] }
+tonic-prost = "0.14.3"
+tree-sitter = "0.25.10"
+tree-sitter-bash = "0.25"
+tree-sitter-powershell = "=0.26.4"
+ts-rs = "11"
+tungstenite = { version = "0.27.0", features = ["deflate", "proxy"] }
+unicode-normalization = "0.1.25"
+url = "2"
+urlencoding = "2.1"
+uuid = "1"
+v8 = "=150.4.0"
+walkdir = "2.5.0"
+webbrowser = "1.2.2"
+which = "8"
+whoami = "1.6.1"
+wildmatch = "2.6.1"
+zip = { version = "8.6.0", default-features = false, features = ["deflate"] }
+zstd = "0.13"
+
+wiremock = "0.6"
+
+[workspace.lints]
+rust = {}
+
+[workspace.lints.clippy]
+await_holding_invalid_type = "deny"
+await_holding_lock = "deny"
+disallowed_methods = "deny"
+expect_used = "deny"
+identity_op = "deny"
+manual_clamp = "deny"
+manual_filter = "deny"
+manual_find = "deny"
+manual_flatten = "deny"
+manual_map = "deny"
+manual_memcpy = "deny"
+manual_non_exhaustive = "deny"
+manual_ok_or = "deny"
+manual_range_contains = "deny"
+manual_retain = "deny"
+manual_strip = "deny"
+manual_try_fold = "deny"
+manual_unwrap_or = "deny"
+needless_borrow = "deny"
+needless_borrowed_reference = "deny"
+needless_collect = "deny"
+needless_late_init = "deny"
+needless_option_as_deref = "deny"
+needless_question_mark = "deny"
+needless_update = "deny"
+redundant_clone = "deny"
+redundant_closure = "deny"
+redundant_closure_for_method_calls = "deny"
+redundant_static_lifetimes = "deny"
+trivially_copy_pass_by_ref = "deny"
+uninlined_format_args = "deny"
+unnecessary_filter_map = "deny"
+unnecessary_lazy_evaluations = "deny"
+unnecessary_sort_by = "deny"
+unnecessary_to_owned = "deny"
+unwrap_used = "deny"
+
+# cargo-shear cannot see the platform-specific openssl-sys usage, so we
+# silence the false positive here instead of deleting a real dependency.
+[workspace.metadata.cargo-shear]
+ignored = [
+    "icu_provider",
+    "openssl-sys",
+]
+
+[profile.dev]
+# Keep line tables/backtraces while avoiding expensive full variable debug info
+# across local dev builds.
+debug = "limited"
+
+[profile.dev-small]
+inherits = "dev"
+opt-level = 0
+debug = "none"
+strip = "symbols"
+
+[profile.release]
+lto = "thin"
+debug = "line-tables-only"
+split-debuginfo = "off"
+# Keep release binaries symbolicateable until packaging has archived the
+# sidecar symbols and stripped the binaries.
+strip = false
+
+# Balance parallel release code generation against binary size.
+codegen-units = 4
+
+[profile.profiling]
+inherits = "release"
+debug = "full"
+lto = false
+strip = false
+
+[profile.ci-test]
+# Reduce binary size to reduce disk pressure.
+debug = "limited"
+inherits = "test"
+opt-level = 0
+
+[patch.crates-io]
+tokio-tungstenite = { git = "https://github.com/openai-oss-forks/tokio-tungstenite", rev = "0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186" }
+tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "4fffad30fe373adbdcffab9545e9e9bf4f2fc19f" }
+
+# Uncomment to debug local changes.
+# rmcp = { path = "../../rust-sdk/crates/rmcp" }
+
+[patch."ssh://git@github.com/openai-oss-forks/tungstenite-rs.git"]
+tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "4fffad30fe373adbdcffab9545e9e9bf4f2fc19f" }

@@ -1,0 +1,19 @@
+load("//:defs.bzl", "codex_rust_crate")
+
+codex_rust_crate(
+    name = "exec-server",
+    crate_name = "codex_exec_server",
+    crate_srcs = glob([
+        "src/**/*.rs",
+    ]),
+    deps_extra = [
+        "@crates//:opentelemetry",
+        "@crates//:opentelemetry_sdk",
+        "@crates//:toml",
+    ],
+    # Keep the crate's tests single-threaded under Bazel because they install
+    # process-global test-binary dispatch state.
+    integration_test_args = ["--test-threads=1"],
+    test_tags = ["no-sandbox"],
+    unit_test_args = ["--test-threads=1"],
+)

@@ -1,0 +1,108 @@
+"""Supported package targets and default binary discovery."""
+
+import os
+import platform
+import stat
+from dataclasses import dataclass
+from pathlib import Path
+
+_repo_root = os.environ.get("CODEX_REPO_ROOT")
+if _repo_root is None:
+    raise RuntimeError(
+        "CODEX_REPO_ROOT must point to the repository root; "
+        "run `just assemble-codex-package` to set it automatically"
+    )
+REPO_ROOT = Path(_repo_root)
+
+
+@dataclass(frozen=True)
+class TargetSpec:
+    target: str
+    dotslash_platform: str
+
+
+@dataclass(frozen=True)
+class PackageVariant:
+    name: str
+    cargo_bin: str
+    executable_stem: str
+
+
+@dataclass(frozen=True)
+class PackageInputs:
+    entrypoint_bin: Path
+    code_mode_host_bin: Path
+    rg_bin: Path
+    pdfium_lib: Path
+    codex_acp_bin: Path
+    browser_service_dir: Path
+    cua_driver_bin: Path
+
+
+PACKAGE_VARIANTS: dict[str, PackageVariant] = {
+    "codex-app-server": PackageVariant(
+        name="codex-app-server",
+        cargo_bin="codex-app-server",
+        executable_stem="codex-app-server",
+    ),
+}
+
+
+TARGET_SPECS: dict[str, TargetSpec] = {
+    "x86_64-apple-darwin": TargetSpec(
+        target="x86_64-apple-darwin",
+        dotslash_platform="macos-x86_64",
+    ),
+    "aarch64-apple-darwin": TargetSpec(
+        target="aarch64-apple-darwin",
+        dotslash_platform="macos-aarch64",
+    ),
+}
+
+
+HOST_RELEASE_TARGETS: dict[tuple[str, str], str] = {
+    ("darwin", "aarch64"): "aarch64-apple-darwin",
+    ("darwin", "x86_64"): "x86_64-apple-darwin",
+}
+
+
+def default_target() -> str:
+    system = platform.system().lower()
+    machine = normalize_machine(platform.machine())
+    target = HOST_RELEASE_TARGETS.get((system, machine))
+    if target is None:
+        supported = ", ".join(sorted(TARGET_SPECS))
+        raise RuntimeError(
+            f"Unsupported host platform {platform.system()}/{platform.machine()}. "
+            f"Pass --target explicitly. Supported targets: {supported}"
+        )
+    return target
+
+
+def resolve_input_path(
+    explicit_path: Path | None,
+    description: str,
+    flag_name: str,
+) -> Path:
+    if explicit_path is not None:
+        path = explicit_path.resolve()
+        if not path.is_file():
+            raise RuntimeError(f"{description} does not exist: {path}")
+        if not is_executable(path):
+            raise RuntimeError(f"{description} is not executable: {path}")
+        return path
+
+    raise RuntimeError(f"Must specify {flag_name} for {description}.")
+
+
+def is_executable(path: Path) -> bool:
+    return bool(path.stat().st_mode & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH))
+
+
+def normalize_machine(machine: str) -> str:
+    machine = machine.lower()
+    if machine in ("amd64", "x86_64"):
+        return "x86_64"
+    if machine in ("aarch64", "arm64"):
+        return "aarch64"
+    return machine

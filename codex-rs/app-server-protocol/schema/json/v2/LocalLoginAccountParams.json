@@ -1,0 +1,207 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "oneOf": [
+    {
+      "properties": {
+        "apiKey": {
+          "type": "string"
+        },
+        "connectMethod": {
+          "default": null,
+          "description": "The connect method chosen from `modelProvider/list`, for a provider whose keys are for different endpoints (MiniMax's global and China keys, Qwen's).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fields": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": null,
+          "description": "The values the connect method's `fields` ask for, by field id.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "provider": {
+          "description": "The model provider the key is for, as named in the configuration (e.g. `openai`).",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "apiKey"
+          ],
+          "title": "ApiKeyv2::LocalLoginAccountParamsType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "apiKey",
+        "provider",
+        "type"
+      ],
+      "title": "ApiKeyv2::LocalLoginAccountParams",
+      "type": "object"
+    },
+    {
+      "description": "Sign in to the provider's account in the browser; `account/login/completed` reports the end.",
+      "properties": {
+        "clientId": {
+          "default": null,
+          "description": "The user's own OAuth app, for a provider that signs in through one (Chutes).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provider": {
+          "description": "The model provider to sign in to, as named in the configuration (e.g. `openai`).",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "signIn"
+          ],
+          "title": "SignInv2::LocalLoginAccountParamsType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "type"
+      ],
+      "title": "SignInv2::LocalLoginAccountParams",
+      "type": "object"
+    },
+    {
+      "description": "Sign in with a code entered on another device; `account/login/completed` reports the end.",
+      "properties": {
+        "provider": {
+          "description": "The model provider to sign in to, as named in the configuration (e.g. `openai`).",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "deviceCode"
+          ],
+          "title": "DeviceCodev2::LocalLoginAccountParamsType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "type"
+      ],
+      "title": "DeviceCodev2::LocalLoginAccountParams",
+      "type": "object"
+    },
+    {
+      "description": "Store an access token the user pasted.",
+      "properties": {
+        "connectMethod": {
+          "default": null,
+          "description": "The connect method chosen from `modelProvider/list` (`paste-token`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expiresIn": {
+          "default": null,
+          "description": "How long the token lasts, such as `365d`, `12h` or `1h30m`; a bare number is days.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provider": {
+          "description": "The model provider the token is for, as named in the configuration.",
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "token"
+          ],
+          "title": "Tokenv2::LocalLoginAccountParamsType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "token",
+        "type"
+      ],
+      "title": "Tokenv2::LocalLoginAccountParams",
+      "type": "object"
+    },
+    {
+      "description": "Set up a model that runs on this machine (Apple Foundation Models); `account/login/completed` reports the end.",
+      "properties": {
+        "provider": {
+          "description": "The model provider to set up, as named in the configuration (e.g. `apple-fm`).",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "local"
+          ],
+          "title": "Localv2::LocalLoginAccountParamsType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "type"
+      ],
+      "title": "Localv2::LocalLoginAccountParams",
+      "type": "object"
+    },
+    {
+      "description": "Connect with this machine's cloud sign-in (Microsoft Foundry through the Azure CLI's Entra ID login), signing the CLI in with a device code when it is not; `account/login/completed` reports the end.",
+      "properties": {
+        "connectMethod": {
+          "default": null,
+          "description": "The connect method chosen from `modelProvider/list`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fields": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": null,
+          "description": "The values the connect method's `fields` ask for, by field id.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "provider": {
+          "description": "The model provider to connect, as named in the configuration.",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "cloud"
+          ],
+          "title": "Cloudv2::LocalLoginAccountParamsType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "type"
+      ],
+      "title": "Cloudv2::LocalLoginAccountParams",
+      "type": "object"
+    }
+  ],
+  "title": "LocalLoginAccountParams"
+}

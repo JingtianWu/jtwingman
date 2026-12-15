@@ -1,0 +1,428 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Delegation": {
+      "description": "Work JT handed to an executor.",
+      "properties": {
+        "createdAt": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "executor": {
+          "description": "The executor doing it: `codex`, `claude` or `gemini`.",
+          "type": "string"
+        },
+        "goal": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DelegationGoal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The executor's goal, for work it runs as one, as it last reported it; none before its first report."
+        },
+        "holder": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/DelegationHolder"
+            }
+          ],
+          "description": "Who controls what the work acts on."
+        },
+        "id": {
+          "type": "string"
+        },
+        "instruction": {
+          "description": "The work as JT handed it over.",
+          "type": "string"
+        },
+        "lastError": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastMessage": {
+          "description": "The executor's latest words, cut to their end.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resumeObservationRequired": {
+          "description": "The user handed control back and the agent has not looked at its target since; what it saw before is stale.",
+          "type": "boolean"
+        },
+        "status": {
+          "$ref": "#/definitions/DelegationStatus"
+        },
+        "threadId": {
+          "description": "The conversation that delegated it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updatedAt": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "waitingDraft": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DelegationDraft"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The content a waiting request asks the user to approve, whole."
+        },
+        "waitingFor": {
+          "description": "What the work waits for the user to decide, oldest first.",
+          "items": {
+            "$ref": "#/definitions/DelegationRequest"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "createdAt",
+        "executor",
+        "holder",
+        "id",
+        "instruction",
+        "resumeObservationRequired",
+        "status",
+        "updatedAt",
+        "waitingFor"
+      ],
+      "type": "object"
+    },
+    "DelegationDraft": {
+      "description": "Content the work asks the user to approve, exactly as it would go out. It is the agent's words, shown for the user to read; it is never the user's answer.",
+      "properties": {
+        "expiresAt": {
+          "description": "When the review expires; the work cannot be approved with this draft after it.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "fields": {
+          "description": "The whole content, each part with its exact text.",
+          "items": {
+            "$ref": "#/definitions/DelegationDraftField"
+          },
+          "type": "array"
+        },
+        "hash": {
+          "description": "Names this exact content, as its answer must.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "What the content is: a message, post, form, booking or other.",
+          "type": "string"
+        },
+        "requestId": {
+          "description": "The request in `waitingFor` that asks for its approval.",
+          "type": "string"
+        },
+        "target": {
+          "description": "Where it goes: the recipient, site or place.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expiresAt",
+        "fields",
+        "hash",
+        "kind",
+        "requestId",
+        "target"
+      ],
+      "type": "object"
+    },
+    "DelegationDraftField": {
+      "description": "One part of a draft and its exact text.",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "type": "object"
+    },
+    "DelegationGoal": {
+      "description": "Where a delegation's goal stands: its status, what it has spent, and its budget; for a goal JT drives, its turns and why JT paused or blocked it.",
+      "properties": {
+        "createdAt": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "maxTurns": {
+          "description": "For a goal JT drives: the most turns it takes before it ends blocked.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "objective": {
+          "description": "The goal JT last set for the executor.",
+          "type": "string"
+        },
+        "reason": {
+          "description": "For a goal JT drives: why JT paused or blocked it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "remainingTokens": {
+          "description": "What is left of the budget, never below zero; none without a budget.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "$ref": "#/definitions/ThreadGoalStatus"
+        },
+        "timeUsedSeconds": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "tokenBudget": {
+          "description": "Tokens the goal may spend; none without a budget.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tokensUsed": {
+          "description": "Tokens the goal has used; unknown when its executor reports none spent.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "turnsUsed": {
+          "description": "For a goal JT drives: the turns it has taken since it was set or last resumed.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "updatedAt": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "createdAt",
+        "objective",
+        "status",
+        "timeUsedSeconds",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "DelegationHolder": {
+      "description": "Who controls what a delegation acts on.",
+      "oneOf": [
+        {
+          "description": "JT's agent.",
+          "enum": [
+            "agent"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The user, who took control and has not handed it back.",
+          "enum": [
+            "user"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "DelegationOptionKind": {
+      "description": "How far an option of a waiting request reaches.",
+      "oneOf": [
+        {
+          "description": "Allow this action only this time.",
+          "enum": [
+            "allowOnce"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Allow this action and remember the choice.",
+          "enum": [
+            "allowAlways"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Refuse this action only this time.",
+          "enum": [
+            "rejectOnce"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Refuse this action and remember the choice.",
+          "enum": [
+            "rejectAlways"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A kind JT does not know, of unknown reach.",
+          "enum": [
+            "other"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "DelegationRequest": {
+      "description": "Something a delegation's work waits for the user to decide.",
+      "properties": {
+        "id": {
+          "description": "JT's id for it, unique within the delegation.",
+          "type": "string"
+        },
+        "options": {
+          "description": "The answers it offers, in the executor's order; only these can answer it.",
+          "items": {
+            "$ref": "#/definitions/DelegationRequestOption"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "options",
+        "title"
+      ],
+      "type": "object"
+    },
+    "DelegationRequestOption": {
+      "properties": {
+        "id": {
+          "description": "JT's short handle for the option, which `delegation/respond` takes.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/DelegationOptionKind"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ],
+      "type": "object"
+    },
+    "DelegationStatus": {
+      "oneOf": [
+        {
+          "enum": [
+            "starting"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A turn is running.",
+          "enum": [
+            "running"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A turn waits for the user's answer.",
+          "enum": [
+            "waiting"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The user paused it; it waits for them to resume it.",
+          "enum": [
+            "paused"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "JT stopped while it worked; it waits for the user to resume or retry it, and never runs again by itself.",
+          "enum": [
+            "interrupted"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "No turn is running; more can be sent.",
+          "enum": [
+            "idle"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The user stopped it.",
+          "enum": [
+            "stopped"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The executor failed or exited.",
+          "enum": [
+            "failed"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "ThreadGoalStatus": {
+      "enum": [
+        "active",
+        "paused",
+        "blocked",
+        "usageLimited",
+        "budgetLimited",
+        "complete"
+      ],
+      "type": "string"
+    }
+  },
+  "properties": {
+    "delegation": {
+      "$ref": "#/definitions/Delegation"
+    }
+  },
+  "required": [
+    "delegation"
+  ],
+  "title": "DelegationUpdatedNotification",
+  "type": "object"
+}

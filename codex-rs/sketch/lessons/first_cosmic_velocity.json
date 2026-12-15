@@ -1,0 +1,326 @@
+{
+ "title": "The first cosmic velocity",
+ "beats": [
+  {
+   "say": "Throw a ball from a mountain, and gravity pulls it down to the ground.",
+   "marks": [
+    {
+     "kind": "orb",
+     "id": "earth",
+     "x": 470,
+     "y": 215,
+     "w": 660,
+     "h": 660,
+     "bold": true,
+     "filled": true
+    },
+    {
+     "kind": "trace",
+     "points": [
+      [
+       734,
+       221
+      ],
+      [
+       760,
+       189
+      ],
+      [
+       769,
+       192
+      ],
+      [
+       795,
+       130
+      ],
+      [
+       805,
+       130
+      ],
+      [
+       825,
+       181
+      ],
+      [
+       834,
+       179
+      ],
+      [
+       860,
+       220
+      ]
+     ],
+     "bold": true
+    },
+    {
+     "kind": "note",
+     "x": 800,
+     "y": 735,
+     "text": "Earth",
+     "size": "large",
+     "align": "middle",
+     "tone": "quiet"
+    },
+    {
+     "kind": "trace",
+     "points": [
+      [
+       800.0,
+       130.0
+      ],
+      [
+       844.8,
+       144.2
+      ],
+      [
+       882.2,
+       182.1
+      ],
+      [
+       908.1,
+       233.3
+      ]
+     ],
+     "curved": true,
+     "arrow": true
+    }
+   ]
+  },
+  {
+   "say": "Throw it harder, and it lands farther away.",
+   "marks": [
+    {
+     "kind": "trace",
+     "points": [
+      [
+       800.0,
+       130.0
+      ],
+      [
+       876.9,
+       149.2
+      ],
+      [
+       939.1,
+       200.3
+      ],
+      [
+       979.5,
+       268.2
+      ]
+     ],
+     "curved": true,
+     "arrow": true
+    },
+    {
+     "kind": "trace",
+     "points": [
+      [
+       800.0,
+       130.0
+      ],
+      [
+       893.8,
+       148.0
+      ],
+      [
+       973.9,
+       197.5
+      ],
+      [
+       1031.4,
+       268.0
+      ],
+      [
+       1064.1,
+       347.2
+      ]
+     ],
+     "curved": true,
+     "arrow": true
+    }
+   ]
+  },
+  {
+   "say": "Now it flies so far that the Earth curves away beneath it as it falls.",
+   "marks": [
+    {
+     "kind": "trace",
+     "points": [
+      [
+       800.0,
+       130.0
+      ],
+      [
+       905.3,
+       147.3
+      ],
+      [
+       998.5,
+       196.3
+      ],
+      [
+       1070.4,
+       269.6
+      ],
+      [
+       1116.2,
+       357.3
+      ],
+      [
+       1135.3,
+       449.7
+      ],
+      [
+       1129.9,
+       539.0
+      ]
+     ],
+     "curved": true,
+     "arrow": true
+    }
+   ]
+  },
+  {
+   "say": "At about seven point nine kilometres per second, ignoring the air, it falls all the way around and never lands.",
+   "marks": [
+    {
+     "kind": "trace",
+     "points": [
+      [
+       800.0,
+       130.0
+      ],
+      [
+       907.4,
+       144.1
+      ],
+      [
+       1007.5,
+       185.6
+      ],
+      [
+       1093.4,
+       251.6
+      ],
+      [
+       1159.4,
+       337.5
+      ],
+      [
+       1200.9,
+       437.6
+      ],
+      [
+       1215.0,
+       545.0
+      ],
+      [
+       1200.9,
+       652.4
+      ],
+      [
+       1159.4,
+       752.5
+      ],
+      [
+       1093.4,
+       838.4
+      ],
+      [
+       1007.5,
+       904.4
+      ],
+      [
+       907.4,
+       945.9
+      ],
+      [
+       800.0,
+       960.0
+      ],
+      [
+       692.6,
+       945.9
+      ],
+      [
+       592.5,
+       904.4
+      ],
+      [
+       506.6,
+       838.4
+      ],
+      [
+       440.6,
+       752.5
+      ],
+      [
+       399.1,
+       652.4
+      ],
+      [
+       385.0,
+       545.0
+      ],
+      [
+       399.1,
+       437.6
+      ],
+      [
+       440.6,
+       337.5
+      ],
+      [
+       506.6,
+       251.6
+      ],
+      [
+       592.5,
+       185.6
+      ],
+      [
+       692.6,
+       144.1
+      ]
+     ],
+     "curved": true,
+     "tone": "strong",
+     "bold": true,
+     "closed": true,
+     "moving": true
+    },
+    {
+     "kind": "note",
+     "x": 800,
+     "y": 525,
+     "text": "7.9 km/s",
+     "size": "huge",
+     "tone": "strong",
+     "align": "middle"
+    },
+    {
+     "kind": "note",
+     "x": 800,
+     "y": 620,
+     "text": "with no air in the way",
+     "tone": "main",
+     "align": "middle"
+    }
+   ]
+  },
+  {
+   "say": "That is an orbit: satellites stay up because they keep falling, and keep missing.",
+   "marks": [
+    {
+     "kind": "note",
+     "x": 1260,
+     "y": 215,
+     "text": "orbit",
+     "size": "large",
+     "tone": "strong"
+    }
+   ]
+  }
+ ]
+}

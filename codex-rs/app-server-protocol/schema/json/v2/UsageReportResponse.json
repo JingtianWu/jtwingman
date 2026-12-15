@@ -1,0 +1,544 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "UsageActivity": {
+      "description": "When runs started, by each run's first call in the period, in the user's local time.",
+      "properties": {
+        "activeDays": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "bestStreak": {
+          "description": "The most consecutive days with a run started.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "busiestHour": {
+          "description": "The first hour with the most runs, 0 to 23.",
+          "format": "uint8",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "busiestWeekday": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/UsageWeekday"
+            }
+          ],
+          "description": "The first weekday with the most runs."
+        },
+        "byHour": {
+          "description": "Twenty-four counts, midnight first.",
+          "items": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "byWeekday": {
+          "description": "Seven counts, Monday first.",
+          "items": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "activeDays",
+        "bestStreak",
+        "busiestHour",
+        "busiestWeekday",
+        "byHour",
+        "byWeekday"
+      ],
+      "type": "object"
+    },
+    "UsageCostStatus": {
+      "description": "How sure a cost is.",
+      "oneOf": [
+        {
+          "description": "Priced at the provider's list rates.",
+          "enum": [
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Covered by a ChatGPT sign-in; no invoice for the usage.",
+          "enum": [
+            "included"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Covered by another provider's subscription sign-in, which is not billed per token.",
+          "enum": [
+            "subscription"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "No price is known.",
+          "enum": [
+            "unknown"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "UsageModel": {
+      "properties": {
+        "apiCalls": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "costLabel": {
+          "type": "string"
+        },
+        "costNanos": {
+          "description": "The known part of the cost, in billionths of a US dollar; read with `costStatus`.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "costStatus": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/UsageCostStatus"
+            }
+          ],
+          "description": "The status of the model's latest call."
+        },
+        "hasPricing": {
+          "type": "boolean"
+        },
+        "model": {
+          "description": "The model's name without its provider prefix; \"unknown\" when it had none.",
+          "type": "string"
+        },
+        "runs": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "tokens": {
+          "$ref": "#/definitions/UsageTokens"
+        },
+        "toolCalls": {
+          "description": "The tool calls of the runs this model was the main model of.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "apiCalls",
+        "costLabel",
+        "costNanos",
+        "costStatus",
+        "hasPricing",
+        "model",
+        "runs",
+        "tokens",
+        "toolCalls"
+      ],
+      "type": "object"
+    },
+    "UsageNotableKind": {
+      "enum": [
+        "longestRun",
+        "mostTokens",
+        "mostToolCalls"
+      ],
+      "type": "string"
+    },
+    "UsageNotableRun": {
+      "properties": {
+        "kind": {
+          "$ref": "#/definitions/UsageNotableKind"
+        },
+        "run": {
+          "$ref": "#/definitions/UsageRun"
+        },
+        "startedAt": {
+          "description": "The run's first call in the period.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "value": {
+          "description": "Seconds for the longest run, input and output tokens, or tool calls.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "valueLabel": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "run",
+        "startedAt",
+        "value",
+        "valueLabel"
+      ],
+      "type": "object"
+    },
+    "UsageOverview": {
+      "description": "A run is a conversation (typed or spoken) or a background task with its retries.",
+      "properties": {
+        "activeSeconds": {
+          "description": "The runs' spans in the period added up, each from its first to its last call.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "activeTimeLabel": {
+          "type": "string"
+        },
+        "apiCalls": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "averageRunLabel": {
+          "type": "string"
+        },
+        "averageRunSeconds": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "averageTokensPerRun": {
+          "format": "double",
+          "type": "number"
+        },
+        "estimatedCostLabel": {
+          "description": "The estimated cost for display; under a cent it shows four decimals, never $0.00.",
+          "type": "string"
+        },
+        "estimatedCostNanos": {
+          "description": "The model table's estimated costs added up, in billionths of a US dollar.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "firstUsedAt": {
+          "description": "The period's first and last model calls.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "includedCostRuns": {
+          "description": "Runs whose main model a ChatGPT sign-in covers.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "lastUsedAt": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "modelsWithPricing": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "modelsWithoutPricing": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "runs": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "subscriptionCostRuns": {
+          "description": "Runs whose main model another provider's subscription sign-in covers, not billed per token.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "tokens": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/UsageTokens"
+            }
+          ],
+          "description": "The model table's sum, auxiliary calls included."
+        },
+        "toolCalls": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "unknownCostRuns": {
+          "description": "Runs whose main model has no known price.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "activeSeconds",
+        "activeTimeLabel",
+        "apiCalls",
+        "averageRunLabel",
+        "averageRunSeconds",
+        "averageTokensPerRun",
+        "estimatedCostLabel",
+        "estimatedCostNanos",
+        "firstUsedAt",
+        "includedCostRuns",
+        "lastUsedAt",
+        "modelsWithPricing",
+        "modelsWithoutPricing",
+        "runs",
+        "subscriptionCostRuns",
+        "tokens",
+        "toolCalls",
+        "unknownCostRuns"
+      ],
+      "type": "object"
+    },
+    "UsageRun": {
+      "properties": {
+        "id": {
+          "description": "The conversation's thread id, or the task's delegation id.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/UsageRunKind"
+        },
+        "name": {
+          "description": "The conversation's name or title, or the task's instruction; `null` when JT no longer has it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "UsageRunKind": {
+      "enum": [
+        "conversation",
+        "task"
+      ],
+      "type": "string"
+    },
+    "UsageSource": {
+      "description": "The kind of work usage came from.",
+      "oneOf": [
+        {
+          "description": "Slow thinking in a conversation, with its compaction and summaries.",
+          "enum": [
+            "conversation"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Voice replies and transcription.",
+          "enum": [
+            "voice"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A background task the user or JT started.",
+          "enum": [
+            "task"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A background task a schedule started.",
+          "enum": [
+            "scheduledRun"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "UsageSourceSummary": {
+      "properties": {
+        "apiCalls": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "runs": {
+          "description": "Runs with usage from this source.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/definitions/UsageSource"
+        },
+        "tokens": {
+          "$ref": "#/definitions/UsageTokens"
+        },
+        "toolCalls": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "apiCalls",
+        "runs",
+        "source",
+        "tokens",
+        "toolCalls"
+      ],
+      "type": "object"
+    },
+    "UsageTokens": {
+      "description": "Token counts in the buckets prices are quoted in.",
+      "properties": {
+        "cacheRead": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "cacheWrite": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "input": {
+          "description": "Input read neither from nor into the prompt cache.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "output": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "reasoning": {
+          "description": "The reasoning part of the output.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "total": {
+          "description": "Input, cache reads, cache writes and output.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cacheRead",
+        "cacheWrite",
+        "input",
+        "output",
+        "reasoning",
+        "total"
+      ],
+      "type": "object"
+    },
+    "UsageTool": {
+      "properties": {
+        "count": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "percentage": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "count",
+        "name",
+        "percentage"
+      ],
+      "type": "object"
+    },
+    "UsageWeekday": {
+      "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "type": "string"
+    }
+  },
+  "description": "What JT's model calls and tool calls came to over a period, by time of use. Counts and costs are JT's own and estimates at list prices; the provider's bill is the record.",
+  "properties": {
+    "activity": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/UsageActivity"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "days": {
+      "format": "uint32",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "generatedAt": {
+      "format": "int64",
+      "type": "integer"
+    },
+    "models": {
+      "description": "Most tokens first, then most runs.",
+      "items": {
+        "$ref": "#/definitions/UsageModel"
+      },
+      "type": "array"
+    },
+    "notable": {
+      "description": "The longest run, then the run with the most tokens and the one with the most tool calls, when it has any.",
+      "items": {
+        "$ref": "#/definitions/UsageNotableRun"
+      },
+      "type": "array"
+    },
+    "overview": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/UsageOverview"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "`null` when the period has no model calls; every list is then empty too."
+    },
+    "source": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/UsageSource"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sources": {
+      "description": "Most runs first.",
+      "items": {
+        "$ref": "#/definitions/UsageSourceSummary"
+      },
+      "type": "array"
+    },
+    "tools": {
+      "description": "Most calls first.",
+      "items": {
+        "$ref": "#/definitions/UsageTool"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "days",
+    "generatedAt",
+    "models",
+    "notable",
+    "sources",
+    "tools"
+  ],
+  "title": "UsageReportResponse",
+  "type": "object"
+}

@@ -1,0 +1,20 @@
+import { createRequire } from "node:module";
+import path from "node:path";
+import type { ConnectionOptions } from "node:tls";
+import type { URL } from "node:url";
+import type { ClientOptions as WsClientOptions } from "ws";
+// ws forwards TLS options to tls.connect; @types/ws omits servername and
+// incorrectly declares checkServerIdentity as a boolean callback over CertMeta.
+export type GatewayWebSocketClientOptions = Omit<WsClientOptions, "checkServerIdentity"> &
+  Pick<ConnectionOptions, "checkServerIdentity" | "servername">;
+
+type GatewayWebSocketConstructor = typeof import("ws").WebSocket &
+  (new (address: string | URL, options: GatewayWebSocketClientOptions) => WebSocket);
+
+// Load ws below its package entry so Bun cannot substitute its smaller built-in adapter.
+const require = createRequire(import.meta.url);
+const wsPackageRoot = path.dirname(require.resolve("ws/package.json"));
+export const WebSocket: GatewayWebSocketConstructor = require(
+  path.join(wsPackageRoot, "lib/websocket.js"),
+);
+export type WebSocket = import("ws").WebSocket;

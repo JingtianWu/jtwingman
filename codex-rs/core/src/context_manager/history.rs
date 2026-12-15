@@ -1,0 +1,984 @@
+use crate::context::ContextualUserFragment;
+use crate::context::ModelSwitchInstructions;
+use crate::context::is_contextual_user_block;
+use crate::context::world_state::PersistentModeState;
+use crate::context::world_state::WorldState;
+use crate::context::world_state::WorldStateSnapshot;
+use crate::context_manager::normalize;
+use crate::event_mapping::has_non_contextual_dev_message_content;
+use crate::event_mapping::is_contextual_dev_message_content;
+use crate::session::turn_context::TurnContext;
+use crate::utils::json::serialized_json_bytes;
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD as BASE64_STANDARD;
+use codex_context_fragments::set_annotated_content;
+use codex_context_fragments::to_annotated_content;
+use codex_extension_api::ConversationHistorySnapshot;
+use codex_history::RetainedContext;
+use codex_history::RetainedContextEvent;
+use codex_history::entry::AgentContent;
+use codex_history::entry::AgentMessageEntry;
+use codex_history::entry::ContextEntry;
+use codex_history::entry::ConversationEntry;
+use codex_history::entry::EntryBody;
+use codex_history::entry::EntryContent;
+use codex_history::entry::EntryOrigin;
+use codex_history::entry::MessageEntry;
+use codex_history::entry::MessageRole;
+use codex_history::entry::NewEntry;
+use codex_history::entry::ThinkingEntry;
+use codex_history::entry::ToolCallEntry;
+use codex_history::entry::ToolKind;
+use codex_history::entry::ToolOutput;
+use codex_history::entry::ToolOutputBlock;
+use codex_history::entry::ToolResultEntry;
+use codex_protocol::DEFAULT_FUNCTION_NAMESPACE;
+use codex_protocol::models::BaseInstructions;
+use codex_protocol::models::ImageDetail;
+use codex_protocol::openai_models::InputModality;
+use codex_protocol::protocol::TokenUsage;
+use codex_protocol::protocol::TokenUsageInfo;
+use codex_protocol::protocol::TurnContextItem;
+use codex_protocol::protocol::WorldStateItem;
+use codex_utils_audio::estimate_audio_token_count;
+use codex_utils_cache::BlockingLruCache;
+use codex_utils_cache::sha1_digest;
+use codex_utils_output_truncation::TruncationPolicy;
+use codex_utils_output_truncation::approx_bytes_for_tokens;
+use codex_utils_output_truncation::approx_token_count;
+use codex_utils_output_truncation::approx_tokens_from_byte_count_i64;
+use codex_utils_output_truncation::truncate_tool_output;
+use codex_utils_output_truncation::with_serialization_allowance;
+use std::num::NonZeroUsize;
+use std::sync::Arc;
+use std::sync::LazyLock;
+
+/// Transcript of thread history
+#[derive(Debug, Clone, Default)]
+pub(crate) struct ContextManager {
+    /// The oldest items are at the beginning of the vector. Snapshots share the vector until a
+    /// caller needs to mutate it, avoiding deep copies for read-only history consumers.
+    items: Arc<Vec<ConversationEntry>>,
+    /// Host facts independent of the model window; snapshots share immutable state.
+    retained_context: Arc<RetainedContext>,
+    /// Bumped whenever history is rewritten, such as compaction or rollback.
+    history_version: u64,
+    /// Monotonic user-input/reset revision, independent of compaction's history generation.
+    user_message_revision: u64,
+    token_info: Option<TokenUsageInfo>,
+    /// Reference context snapshot used for diffing and producing model-visible
+    /// settings update items.
+    ///
+    /// This is the baseline for the next regular model turn, and may already
+    /// match the current turn after context updates are persisted.
+    ///
+    /// When this is `None`, settings diffing treats the next turn as having no
+    /// baseline and emits a full reinjection of context state. Rollback may
+    /// also clear this when it trims a mixed initial-context developer bundle
+    /// whose non-diff fragments no longer exist in the surviving history.
+    reference_context_item: Option<TurnContextItem>,
+    /// World state most recently appended to model-visible history.
+    world_state_baseline: Option<WorldStateSnapshot>,
+}
+
+struct SharedConversationHistory {
+    items: Arc<Vec<ConversationEntry>>,
+    retained_context: Arc<RetainedContext>,
+    history_version: u64,
+    user_message_revision: u64,
+}
+
+pub(crate) enum HistoryReplacement {
+    Compaction,
+    Reset,
+}
+
+impl ConversationHistorySnapshot for SharedConversationHistory {
+    fn retained_context(&self) -> Option<&RetainedContext> {
+        Some(&self.retained_context)
+    }
+
+    fn history_version(&self) -> u64 {
+        self.history_version
+    }
+
+    fn user_message_revision(&self) -> u64 {
+        self.user_message_revision
+    }
+
+    fn items(&self) -> Box<dyn Iterator<Item = &ConversationEntry> + Send + '_> {
+        Box::new(self.items.iter().filter(|entry| {
+            !matches!(
+                &entry.body,
+                EntryBody::Message(MessageEntry {
+                    role: MessageRole::User,
+                    content,
+                    ..
+                }) if content.iter().any(is_contextual_user_block)
+            )
+        }))
+    }
+}
+
+impl ContextManager {
+    pub(crate) fn new() -> Self {
+        Self {
+            items: Arc::new(Vec::new()),
+            retained_context: Arc::default(),
+            history_version: 0,
+            user_message_revision: 0,
+            token_info: TokenUsageInfo::new_or_append(
+                &None, &None, /*model_context_window*/ None,
+            ),
+            reference_context_item: None,
+            world_state_baseline: None,
+        }
+    }
+
+    pub(crate) fn conversation_history_snapshot(&self) -> Arc<dyn ConversationHistorySnapshot> {
+        Arc::new(SharedConversationHistory {
+            items: Arc::clone(&self.items),
+            retained_context: Arc::clone(&self.retained_context),
+            history_version: self.history_version,
+            user_message_revision: self.user_message_revision,
+        })
+    }
+
+    pub(crate) fn retained_context(&self) -> &RetainedContext {
+        &self.retained_context
+    }
+
+    pub(crate) fn record_retained_context(&mut self, event: &RetainedContextEvent) -> bool {
+        if !Arc::make_mut(&mut self.retained_context).record(event) {
+            return false;
+        }
+        self.user_message_revision = self.user_message_revision.saturating_add(1);
+        true
+    }
+
+    pub(crate) fn restore_retained_context(&mut self, checkpoint: Option<&RetainedContext>) {
+        let items = Arc::clone(&self.items);
+        Arc::make_mut(&mut self.retained_context).restore(
+            checkpoint,
+            items.iter().filter_map(|entry| entry.harness.as_ref()),
+        );
+    }
+
+    pub(crate) fn token_info(&self) -> Option<TokenUsageInfo> {
+        self.token_info.clone()
+    }
+
+    pub(crate) fn set_token_info(&mut self, info: Option<TokenUsageInfo>) {
+        self.token_info = info;
+    }
+
+    pub(crate) fn set_reference_context_item(&mut self, item: Option<TurnContextItem>) {
+        self.reference_context_item = item;
+    }
+
+    pub(crate) fn reference_context_item(&self) -> Option<TurnContextItem> {
+        self.reference_context_item.clone()
+    }
+
+    pub(crate) fn update_world_state(
+        &mut self,
+        world_state: &WorldState,
+    ) -> (Vec<Box<dyn ContextualUserFragment>>, Option<WorldStateItem>) {
+        let snapshot = world_state.snapshot();
+        let fragments =
+            world_state.render_history_diff(self.world_state_baseline.as_ref(), self.items.iter());
+        let rollout_item = self.world_state_baseline.as_ref().map_or_else(
+            || Some(WorldStateItem::full(snapshot.clone().into_object())),
+            |previous| {
+                snapshot
+                    .merge_patch_from(previous)
+                    .map(WorldStateItem::patch)
+            },
+        );
+        self.world_state_baseline = Some(snapshot);
+        (fragments, rollout_item)
+    }
+
+    pub(crate) fn set_world_state_baseline(&mut self, snapshot: WorldStateSnapshot) {
+        self.world_state_baseline = Some(snapshot);
+    }
+
+    pub(crate) fn set_token_usage_full(&mut self, context_window: i64) {
+        match &mut self.token_info {
+            Some(info) => info.fill_to_context_window(context_window),
+            None => {
+                self.token_info = Some(TokenUsageInfo::full_context_window(context_window));
+            }
+        }
+    }
+
+    /// `items` is ordered from oldest to newest, recorded under `origin`.
+    /// Records new entries under `origin`, truncating tool results to the policy's budget (or the
+    /// tool's own override). A compaction trigger is a request control and settings are recorded
+    /// only when JT made them.
+    pub(crate) fn record_new_entries(
+        &mut self,
+        entries: impl IntoIterator<Item = NewEntry>,
+        policy: TruncationPolicy,
+        origin: &EntryOrigin,
+    ) {
+        let items = Arc::make_mut(&mut self.items);
+        for mut entry in entries {
+            if !entry.is_recordable() {
+                continue;
+            }
+            let override_limit = entry
+                .harness
+                .as_ref()
+                .and_then(|harness| harness.history_truncation_token_limit);
+            if let EntryBody::ToolResult(ToolResultEntry {
+                kind: ToolKind::Function | ToolKind::Freeform,
+                output,
+                ..
+            }) = &mut entry.body
+            {
+                // The override already includes the tool's serialization allowance.
+                let policy = override_limit
+                    .map(TruncationPolicy::Tokens)
+                    .unwrap_or_else(|| with_serialization_allowance(policy));
+                truncate_tool_output(output, policy, estimate_audio_token_count);
+            }
+            items.push(entry.recorded(origin.clone()));
+        }
+    }
+
+    /// Records items written in Responses form, for tests.
+    #[cfg(test)]
+    pub(crate) fn record_items<'a>(
+        &mut self,
+        items: impl IntoIterator<Item = &'a codex_protocol::models::ResponseItem>,
+        policy: TruncationPolicy,
+        origin: &EntryOrigin,
+    ) {
+        self.record_new_entries(
+            crate::history_entries::new_entries(items.into_iter().cloned()),
+            policy,
+            origin,
+        );
+    }
+
+    /// Records stored entries, keeping their origins.
+    pub(crate) fn record_entries(
+        &mut self,
+        entries: &[ConversationEntry],
+        policy: TruncationPolicy,
+    ) {
+        for entry in entries {
+            self.record_new_entries(
+                std::iter::once(NewEntry::from(entry.clone())),
+                policy,
+                &entry.origin,
+            );
+        }
+    }
+
+    /// Returns the history prepared for sending to the model. This applies a proper
+    /// normalization and drops un-suited items. Unsupported image and audio content
+    /// is stripped from messages and tool outputs according to `input_modalities`.
+    /// `reader` is the provider, API and model the prompt is for; provider state replays only
+    /// to it, and a reasoning reader reads voice's part as a transcript.
+    pub(crate) fn for_prompt(
+        self,
+        input_modalities: &[InputModality],
+        reader: &EntryOrigin,
+    ) -> Vec<ConversationEntry> {
+        let mut entries = self.into_entries();
+        super::voice_transcript::project_voice_for(&mut entries, reader);
+        normalize_history(&mut entries, input_modalities);
+        super::replay_guard::replay_provider_state_for(&mut entries, reader);
+        entries
+    }
+
+    /// Prepares voice's full view for its summary writer. The writer's provider replay
+    /// fence still applies, but voice's messages and tool results must remain available.
+    pub(crate) fn for_voice_summary(
+        self,
+        input_modalities: &[InputModality],
+        reader: &EntryOrigin,
+    ) -> Vec<ConversationEntry> {
+        let mut entries = self.into_entries();
+        normalize_history(&mut entries, input_modalities);
+        super::replay_guard::replay_provider_state_for(&mut entries, reader);
+        entries
+    }
+
+    #[cfg(test)]
+    fn normalize_history(&mut self, input_modalities: &[InputModality]) {
+        let mut entries = Arc::unwrap_or_clone(std::mem::take(&mut self.items));
+        normalize_history(&mut entries, input_modalities);
+        self.set_entries(entries);
+    }
+
+    /// The history's entries, oldest first.
+    pub(crate) fn entries(&self) -> &[ConversationEntry] {
+        &self.items
+    }
+
+    pub(crate) fn into_entries(self) -> Vec<ConversationEntry> {
+        Arc::unwrap_or_clone(self.items)
+    }
+
+    /// The history's entries as they are stored: images that last only for their turn are
+    /// placeholders.
+    pub(crate) fn stored_entries(&self) -> Vec<ConversationEntry> {
+        let mut entries = self.items.to_vec();
+        for entry in &mut entries {
+            normalize::omit_turn_scoped_images(entry);
+        }
+        entries
+    }
+
+    /// The turn `turn_id` ended: its results' images that lasted only for it become
+    /// placeholders, so later turns never see them.
+    pub(crate) fn release_turn_scoped_images(&mut self, turn_id: &str) {
+        let ends = |entry: &ConversationEntry| {
+            entry.turn_id() == Some(turn_id) && normalize::has_turn_scoped_images(entry)
+        };
+        if !self.items.iter().any(ends) {
+            return;
+        }
+        for entry in Arc::make_mut(&mut self.items)
+            .iter_mut()
+            .filter(|entry| ends(entry))
+        {
+            normalize::omit_turn_scoped_images(entry);
+        }
+    }
+
+    /// The history as Responses items, for tests written in that form.
+    #[cfg(test)]
+    pub(crate) fn raw_items(&self) -> std::vec::IntoIter<codex_protocol::models::ResponseItem> {
+        self.annotated_items()
+            .into_iter()
+            .map(|envelope| envelope.item)
+            .collect::<Vec<_>>()
+            .into_iter()
+    }
+
+    /// [`Self::for_prompt`] as Responses items, for tests written in that form.
+    #[cfg(test)]
+    pub(crate) fn for_prompt_items(
+        self,
+        input_modalities: &[InputModality],
+        reader: &EntryOrigin,
+    ) -> Vec<codex_protocol::models::ResponseItem> {
+        self.for_prompt_annotated(input_modalities, reader)
+            .into_iter()
+            .map(|envelope| envelope.item)
+            .collect()
+    }
+
+    /// [`Self::for_prompt`] as Responses items with the harness's facts, for tests.
+    #[cfg(test)]
+    pub(crate) fn for_prompt_annotated(
+        self,
+        input_modalities: &[InputModality],
+        reader: &EntryOrigin,
+    ) -> Vec<codex_history::ResponseItemEnvelope> {
+        crate::history_entries::to_envelopes(&self.for_prompt(input_modalities, reader))
+    }
+
+    /// Records items in Responses form with the harness's facts, for tests.
+    #[cfg(test)]
+    pub(crate) fn record_annotated_items(
+        &mut self,
+        items: &[codex_history::ResponseItemEnvelope],
+        policy: TruncationPolicy,
+        origin: &EntryOrigin,
+    ) {
+        self.record_new_entries(
+            crate::history_entries::new_entries(items.iter().cloned()),
+            policy,
+            origin,
+        );
+    }
+
+    /// The history as Responses items, for tests.
+    #[cfg(test)]
+    pub(crate) fn into_raw_items(self) -> Vec<codex_protocol::models::ResponseItem> {
+        self.raw_items().collect()
+    }
+
+    /// The history as Responses items with the harness's facts, for tests written in that form.
+    #[cfg(test)]
+    pub(crate) fn annotated_items(&self) -> Vec<codex_history::ResponseItemEnvelope> {
+        crate::history_entries::to_envelopes(self.items.iter())
+    }
+
+    fn set_entries(&mut self, entries: Vec<ConversationEntry>) {
+        self.items = Arc::new(entries);
+    }
+
+    // Estimate token usage using byte-based heuristics from the truncation helpers.
+    // This is a coarse lower bound, not a tokenizer-accurate count.
+    pub(crate) fn estimate_token_count(&self, turn_context: &TurnContext) -> Option<i64> {
+        let model_info = &turn_context.model_info();
+        let personality = turn_context
+            .personality()
+            .or(turn_context.config.personality);
+        let base_instructions = BaseInstructions {
+            text: model_info.get_model_instructions(personality),
+            provenance: None,
+        };
+        self.estimate_token_count_with_base_instructions(&base_instructions)
+    }
+
+    pub(crate) fn estimate_token_count_with_base_instructions(
+        &self,
+        base_instructions: &BaseInstructions,
+    ) -> Option<i64> {
+        let base_tokens =
+            i64::try_from(approx_token_count(&base_instructions.text)).unwrap_or(i64::MAX);
+
+        let items_tokens = self
+            .items
+            .iter()
+            .map(estimate_entry_token_count)
+            .fold(0i64, i64::saturating_add);
+
+        Some(base_tokens.saturating_add(items_tokens))
+    }
+
+    pub(crate) fn remove_first_item(&mut self) {
+        if !self.items.is_empty() {
+            // Remove the oldest item (front of the list). Items are ordered from
+            // oldest → newest, so index 0 is the first entry recorded.
+            let mut entries = Arc::unwrap_or_clone(std::mem::take(&mut self.items));
+            let removed = entries.remove(0);
+            // If the removed item participates in a call/output pair, also remove
+            // its corresponding counterpart to keep the invariants intact without
+            // running a full normalization pass.
+            normalize::remove_corresponding_for(&mut entries, &removed);
+            self.set_entries(entries);
+            self.world_state_baseline = None;
+        }
+    }
+
+    #[cfg(test)]
+    /// Replaces the history with items written in Responses form, for tests.
+    #[cfg(test)]
+    pub(crate) fn replace(&mut self, items: Vec<codex_protocol::models::ResponseItem>) {
+        self.replace_annotated(
+            items
+                .into_iter()
+                .map(codex_history::ResponseItemEnvelope::new)
+                .collect(),
+        );
+    }
+
+    /// [`Self::replace`] for items with the harness's facts, for tests.
+    #[cfg(test)]
+    pub(crate) fn replace_annotated(&mut self, items: Vec<codex_history::ResponseItemEnvelope>) {
+        let entries = crate::history_entries::entries_from(
+            &self.items,
+            items,
+            &EntryOrigin::unrecorded_responses(),
+        );
+        self.replace_entries(entries);
+    }
+
+    /// Replaces the history with stored entries, keeping their origins.
+    pub(crate) fn replace_entries(&mut self, entries: Vec<ConversationEntry>) {
+        self.retained_context = Arc::default();
+        self.user_message_revision = self.user_message_revision.saturating_add(1);
+        self.set_entries(entries);
+        self.history_version = self.history_version.saturating_add(1);
+        self.world_state_baseline = None;
+    }
+
+    /// Compaction changes the model's history without changing the user's authorization.
+    pub(crate) fn replace_compacted_entries(&mut self, entries: Vec<ConversationEntry>) {
+        self.set_entries(entries);
+        self.history_version = self.history_version.saturating_add(1);
+        self.world_state_baseline = None;
+    }
+
+    /// Drop the last `num_turns` instruction turns from this history.
+    ///
+    /// Instruction turns are history messages that should behave like a new prompt boundary:
+    /// ordinary user messages and structured assistant inter-agent instructions.
+    ///
+    /// This mirrors thread-rollback semantics:
+    /// - `num_turns == 0` is a no-op
+    /// - if there are no user turns, this is a no-op
+    /// - if `num_turns` exceeds the number of user turns, all user turns are dropped while
+    ///   preserving any items that occurred before the first user message.
+    ///
+    /// If rollback trims a pre-turn developer message that mixes contextual fragments with
+    /// persistent developer text from `build_initial_context`, this also clears
+    /// `reference_context_item`. The surviving history no longer contains the full bundle that
+    /// established the prior baseline, so future turns must fall back to full reinjection instead
+    /// of diffing against stale state.
+    pub(crate) fn drop_last_n_user_turns(&mut self, num_turns: u32) {
+        if num_turns == 0 {
+            return;
+        }
+
+        let user_positions = user_message_positions(&self.items);
+        let Some(&first_instruction_turn_idx) = user_positions.first() else {
+            let retained_context = Arc::clone(&self.retained_context);
+            self.replace_entries(self.items.to_vec());
+            self.retained_context = retained_context;
+            return;
+        };
+
+        let n_from_end = usize::try_from(num_turns).unwrap_or(usize::MAX);
+        let mut cut_idx = if n_from_end >= user_positions.len() {
+            first_instruction_turn_idx
+        } else {
+            user_positions[user_positions.len() - n_from_end]
+        };
+
+        cut_idx = self.trim_pre_turn_context_updates(first_instruction_turn_idx, cut_idx);
+
+        let snapshot = Arc::clone(&self.items);
+        let mut retained_entries = snapshot[..cut_idx].to_vec();
+        if cut_idx == first_instruction_turn_idx
+            && let Some(first_turn_id) = snapshot[first_instruction_turn_idx].turn_id()
+        {
+            retained_entries.retain_mut(|entry| {
+                if entry.turn_id() == Some(first_turn_id)
+                    && matches!(&entry.body, EntryBody::Context(_))
+                {
+                    let Some(mut content) = to_annotated_content(entry) else {
+                        return false;
+                    };
+                    content.retain(|content| {
+                        // Rebuild these from the next step's model and effort after rollback.
+                        !matches!(
+                            content.content(),
+                            EntryContent::Text { text }
+                                if ModelSwitchInstructions::matches_text(text)
+                                    || PersistentModeState::matches_text(text)
+                        )
+                    });
+                    !content.is_empty() && set_annotated_content(entry, content).is_some()
+                } else {
+                    true
+                }
+            });
+        }
+
+        let mut retained_context = Arc::clone(&self.retained_context);
+        let removed_turns = snapshot[cut_idx..]
+            .iter()
+            .filter_map(ConversationEntry::turn_id)
+            .collect::<Vec<_>>();
+        {
+            Arc::make_mut(&mut retained_context).retain_answers(|answer| {
+                // Legacy answers follow their original call, not later steers in the same turn.
+                if let Some(source_index) = snapshot.iter().rposition(|entry| {
+                    entry.turn_id() == Some(answer.turn_id.as_str())
+                        && matches!(&entry.body, EntryBody::ToolCall(ToolCallEntry {
+                            kind: ToolKind::Function,
+                            call_id: Some(call_id),
+                            ..
+                        }) if call_id == &answer.call_id)
+                }) {
+                    return source_index < cut_idx;
+                }
+                !removed_turns.contains(&answer.turn_id.as_str())
+            });
+        }
+        self.replace_entries(retained_entries);
+        self.retained_context = retained_context;
+    }
+
+    pub(crate) fn update_token_info(
+        &mut self,
+        usage: &TokenUsage,
+        model_context_window: Option<i64>,
+    ) {
+        self.token_info = TokenUsageInfo::new_or_append(
+            &self.token_info,
+            &Some(usage.clone()),
+            model_context_window,
+        );
+    }
+
+    fn get_non_last_reasoning_items_tokens(&self) -> i64 {
+        // Get reasoning items excluding all the ones after the last instruction boundary.
+        let Some(last_user_index) = self.items.iter().rposition(entry_is_user_turn_boundary) else {
+            return 0;
+        };
+
+        self.items
+            .iter()
+            .take(last_user_index)
+            .filter(|entry| {
+                matches!(
+                    &entry.body,
+                    EntryBody::Thinking(ThinkingEntry {
+                        signature: Some(_),
+                        ..
+                    })
+                )
+            })
+            .map(estimate_entry_token_count)
+            .fold(0i64, i64::saturating_add)
+    }
+
+    // These are local items added after the most recent model-emitted item.
+    // They are not reflected in `last_token_usage.total_tokens`.
+    fn items_after_last_model_generated_item(
+        &self,
+    ) -> impl Clone + ExactSizeIterator<Item = &ConversationEntry> + DoubleEndedIterator {
+        let start = self
+            .items
+            .iter()
+            .rposition(entry_is_model_generated)
+            .map_or(self.items.len(), |index| index.saturating_add(1));
+        self.items[start..].iter()
+    }
+
+    /// When true, the server already accounted for past reasoning tokens and
+    /// the client should not re-estimate them.
+    pub(crate) fn get_total_token_usage(&self, server_reasoning_included: bool) -> i64 {
+        let last_tokens = self
+            .token_info
+            .as_ref()
+            .map(|info| info.last_token_usage.total_tokens)
+            .unwrap_or(0);
+        let items_after_last_model_generated_tokens = self
+            .items_after_last_model_generated_item()
+            .map(estimate_entry_token_count)
+            .fold(0i64, i64::saturating_add);
+        if server_reasoning_included {
+            last_tokens.saturating_add(items_after_last_model_generated_tokens)
+        } else {
+            last_tokens
+                .saturating_add(self.get_non_last_reasoning_items_tokens())
+                .saturating_add(items_after_last_model_generated_tokens)
+        }
+    }
+
+    /// Walk backward from a rollback cut and trim contiguous pre-turn context-update items.
+    ///
+    /// Returns the adjusted cut index after removing contextual developer/user items immediately
+    /// above the rolled-back turn boundary.
+    ///
+    /// `first_instruction_turn_idx` is the earliest rollback-eligible instruction-turn boundary
+    /// in `snapshot`; the trim walk never crosses it so any session-prefix items that predate the
+    /// first real turn survive rollback.
+    ///
+    /// `cut_idx` is the tentative slice boundary after dropping the requested number of
+    /// instruction turns, before stripping contextual pre-turn items that sit immediately above
+    /// that boundary.
+    ///
+    /// If any trimmed developer message was a mixed `build_initial_context` bundle containing both
+    /// rollback-trimmable contextual fragments and persistent developer text, this also clears the
+    /// stored `reference_context_item` baseline so the next real turn falls back to full
+    /// reinjection.
+    fn trim_pre_turn_context_updates(
+        &mut self,
+        first_instruction_turn_idx: usize,
+        mut cut_idx: usize,
+    ) -> usize {
+        while cut_idx > first_instruction_turn_idx {
+            match &self.items[cut_idx - 1].body {
+                EntryBody::Context(ContextEntry { content })
+                    if is_contextual_dev_message_content(content) =>
+                {
+                    if has_non_contextual_dev_message_content(content) {
+                        // Mixed `build_initial_context` bundles are not reconstructible from
+                        // steady-state diffs once trimmed, so the next real turn must fully
+                        // reinject context instead of diffing against a stale baseline.
+                        self.reference_context_item = None;
+                    }
+                    cut_idx -= 1;
+                }
+                EntryBody::Message(MessageEntry {
+                    role: MessageRole::User,
+                    content,
+                    ..
+                }) if content.iter().any(is_contextual_user_block) => {
+                    cut_idx -= 1;
+                }
+                _ => break,
+            }
+        }
+        cut_idx
+    }
+}
+
+pub(crate) fn estimate_reasoning_length(encoded_len: usize) -> usize {
+    encoded_len
+        .saturating_mul(3)
+        .checked_div(4)
+        .unwrap_or(0)
+        .saturating_sub(650)
+}
+
+pub(crate) fn estimate_encrypted_function_output_length(encoded_len: usize) -> usize {
+    encoded_len.saturating_mul(9).div_ceil(16)
+}
+
+/// The coarse, model-visible token estimate of an entry, used for full history estimates.
+///
+/// Counts content directly, excluding transport IDs, metadata, and outer JSON escaping.
+pub(crate) fn estimate_entry_token_count(entry: &ConversationEntry) -> i64 {
+    approx_tokens_from_byte_count_i64(estimate_entry_model_visible_bytes(entry))
+}
+
+fn encrypted_bytes(len: usize) -> i64 {
+    i64::try_from(estimate_encrypted_function_output_length(len)).unwrap_or(i64::MAX)
+}
+
+fn estimate_content_bytes(content: &[EntryContent]) -> i64 {
+    content
+        .iter()
+        .map(|block| match block {
+            EntryContent::Text { text } => text_bytes(text),
+            EntryContent::Image { url, detail } => estimate_image_bytes(url, *detail),
+            EntryContent::Audio { url } => estimate_audio_bytes(url),
+        })
+        .fold(0i64, i64::saturating_add)
+}
+
+fn estimate_tool_output_bytes(output: &ToolOutput) -> i64 {
+    match output {
+        ToolOutput::Text(text) => text_bytes(text),
+        ToolOutput::Blocks(blocks) => blocks
+            .iter()
+            .map(|block| match block {
+                ToolOutputBlock::Text { text } => text_bytes(text),
+                ToolOutputBlock::Image { url, detail } => estimate_image_bytes(url, *detail),
+                ToolOutputBlock::Audio { url } => estimate_audio_bytes(url),
+                ToolOutputBlock::ProviderState(state) => encrypted_bytes(state.data.len()),
+            })
+            .fold(0i64, i64::saturating_add),
+    }
+}
+
+fn estimate_entry_model_visible_bytes(entry: &ConversationEntry) -> i64 {
+    match &entry.body {
+        EntryBody::Message(MessageEntry { content, .. })
+        | EntryBody::Context(ContextEntry { content, .. }) => estimate_content_bytes(content),
+        // Sent as an assistant message holding its text.
+        EntryBody::AgentMessage(AgentMessageEntry {
+            carried_as_message: Some(carried),
+            ..
+        }) => text_bytes(&carried.text),
+        EntryBody::AgentMessage(agent) => agent
+            .content
+            .iter()
+            .map(|part| match part {
+                AgentContent::Text { text } => text_bytes(text),
+                AgentContent::ProviderState(state) => encrypted_bytes(state.data.len()),
+            })
+            .fold(
+                text_bytes(&agent.author).saturating_add(text_bytes(&agent.recipient)),
+                i64::saturating_add,
+            ),
+        EntryBody::ToolCall(call) => match call.kind {
+            ToolKind::Function | ToolKind::Freeform => text_bytes(&call.name)
+                .saturating_add(text_bytes(
+                    call.namespace
+                        .as_deref()
+                        .unwrap_or(DEFAULT_FUNCTION_NAMESPACE),
+                ))
+                .saturating_add(text_bytes(&call.arguments)),
+            // The arguments are JSON, kept with their syntax.
+            ToolKind::Search => text_bytes(&call.arguments),
+        },
+        EntryBody::ToolResult(ToolResultEntry {
+            kind: ToolKind::Search,
+            output,
+            ..
+        }) => estimate_tool_output_bytes(output),
+        EntryBody::ToolResult(result) => estimate_tool_output_bytes(&result.output)
+            .saturating_add(text_bytes(result.call_id.as_deref().unwrap_or_default()))
+            .saturating_add(text_bytes(result.name.as_deref().unwrap_or_default()))
+            .saturating_add(text_bytes(result.namespace.as_deref().unwrap_or_default())),
+        EntryBody::Configuration(_) => 0,
+        // Plaintext reasoning is excluded from replay accounting.
+        EntryBody::Thinking(_)
+        | EntryBody::HostedTool(_)
+        | EntryBody::Compaction(_)
+        | EntryBody::Provider(_) => crate::responses_records::record_model_visible_bytes(entry),
+    }
+}
+
+/// Whether the model made the entry.
+pub(super) fn entry_is_model_generated(entry: &ConversationEntry) -> bool {
+    match &entry.body {
+        EntryBody::Message(message) => message.role == MessageRole::Assistant,
+        // Sent as an assistant message.
+        EntryBody::AgentMessage(agent) => agent.carried_as_message.is_some(),
+        EntryBody::Thinking(_) | EntryBody::ToolCall(_) => true,
+        EntryBody::HostedTool(_) | EntryBody::Compaction(_) | EntryBody::Provider(_) => {
+            crate::responses_records::record_is_model_generated(entry)
+        }
+        EntryBody::Context(_) | EntryBody::ToolResult(_) | EntryBody::Configuration(_) => false,
+    }
+}
+
+/// Approximate model-visible byte cost for one image input.
+///
+/// The estimator later converts bytes to tokens using a 4-bytes/token heuristic
+/// with ceiling division, so 7,373 bytes maps to approximately 1,844 tokens.
+pub(crate) const RESIZED_IMAGE_BYTES_ESTIMATE: i64 = 7373;
+// See https://platform.openai.com/docs/guides/images-vision#calculating-costs.
+// Use a direct 32px patch count only for `detail: "original"`;
+// all other image inputs continue to use `RESIZED_IMAGE_BYTES_ESTIMATE`.
+const ORIGINAL_IMAGE_PATCH_SIZE: u32 = 32;
+// See https://platform.openai.com/docs/guides/images-vision#model-sizing-behavior.
+// Keep this hard-coded for now; move it into model capabilities if the patch
+// budget starts changing often across model releases.
+const ORIGINAL_IMAGE_MAX_PATCHES: usize = 10_000;
+const ORIGINAL_IMAGE_ESTIMATE_CACHE_SIZE: usize = 32;
+
+static ORIGINAL_IMAGE_ESTIMATE_CACHE: LazyLock<BlockingLruCache<[u8; 20], Option<i64>>> =
+    LazyLock::new(|| {
+        BlockingLruCache::new(
+            NonZeroUsize::new(ORIGINAL_IMAGE_ESTIMATE_CACHE_SIZE).unwrap_or(NonZeroUsize::MIN),
+        )
+    });
+
+pub(crate) fn text_bytes(text: &str) -> i64 {
+    i64::try_from(text.len()).unwrap_or(i64::MAX)
+}
+
+pub(crate) fn json_content_bytes(value: &(impl serde::Serialize + ?Sized)) -> i64 {
+    serialized_json_bytes(value)
+        .map(|len| i64::try_from(len).unwrap_or(i64::MAX))
+        .unwrap_or_default()
+}
+
+/// Extracts inline image bytes for the original-detail dimension estimate.
+fn parse_base64_image_data_url(url: &str) -> Option<&str> {
+    if !url
+        .get(.."data:".len())
+        .is_some_and(|prefix| prefix.eq_ignore_ascii_case("data:"))
+    {
+        return None;
+    }
+    let comma_index = url.find(',')?;
+    let metadata = &url[..comma_index];
+    let payload = &url[comma_index + 1..];
+    // Parse the media type and parameters without decoding. This keeps the
+    // estimator cheap while ensuring we only apply modality heuristics to
+    // appropriately typed base64 data URLs.
+    let metadata_without_scheme = &metadata["data:".len()..];
+    let mut metadata_parts = metadata_without_scheme.split(';');
+    let mime_type = metadata_parts.next().unwrap_or_default();
+    let has_base64_marker = metadata_parts.any(|part| part.eq_ignore_ascii_case("base64"));
+    if !mime_type
+        .get(.."image/".len())
+        .is_some_and(|prefix| prefix.eq_ignore_ascii_case("image/"))
+    {
+        return None;
+    }
+    if !has_base64_marker {
+        return None;
+    }
+    Some(payload)
+}
+
+fn estimate_original_image_bytes(image_url: &str) -> Option<i64> {
+    let key = sha1_digest(image_url.as_bytes());
+    ORIGINAL_IMAGE_ESTIMATE_CACHE.get_or_insert_with(key, || {
+        let payload = match parse_base64_image_data_url(image_url) {
+            Some(payload) => payload,
+            None => {
+                tracing::trace!("skipping original-detail estimate for non-base64 image data URL");
+                return None;
+            }
+        };
+        let bytes = match BASE64_STANDARD.decode(payload) {
+            Ok(bytes) => bytes,
+            Err(error) => {
+                tracing::trace!("failed to decode original-detail image payload: {error}");
+                return None;
+            }
+        };
+        let dynamic = match image::load_from_memory(&bytes) {
+            Ok(dynamic) => dynamic,
+            Err(error) => {
+                tracing::trace!("failed to decode original-detail image bytes: {error}");
+                return None;
+            }
+        };
+        let width = i64::from(dynamic.width());
+        let height = i64::from(dynamic.height());
+        let patch_size = i64::from(ORIGINAL_IMAGE_PATCH_SIZE);
+        let patches_wide = width.saturating_add(patch_size.saturating_sub(1)) / patch_size;
+        let patches_high = height.saturating_add(patch_size.saturating_sub(1)) / patch_size;
+        let patch_count = patches_wide.saturating_mul(patches_high);
+        let patch_count = usize::try_from(patch_count).unwrap_or(usize::MAX);
+        let patch_count = patch_count.min(ORIGINAL_IMAGE_MAX_PATCHES);
+        Some(i64::try_from(approx_bytes_for_tokens(patch_count)).unwrap_or(i64::MAX))
+    })
+}
+
+/// Shared image estimate, excluding message framing.
+pub(crate) fn estimate_image_bytes(image_url: &str, detail: Option<ImageDetail>) -> i64 {
+    match detail {
+        Some(ImageDetail::Original) => {
+            estimate_original_image_bytes(image_url).unwrap_or(RESIZED_IMAGE_BYTES_ESTIMATE)
+        }
+        _ => RESIZED_IMAGE_BYTES_ESTIMATE,
+    }
+}
+
+pub(crate) fn estimate_audio_bytes(audio_url: &str) -> i64 {
+    i64::try_from(approx_bytes_for_tokens(estimate_audio_token_count(
+        audio_url,
+    )))
+    .unwrap_or(i64::MAX)
+}
+
+/// Whether an entry starts a user turn: an agent message, or a user message that is not
+/// contextual.
+pub(crate) fn entry_is_user_turn_boundary(entry: &ConversationEntry) -> bool {
+    body_is_user_turn_boundary(&entry.body)
+}
+
+/// [`entry_is_user_turn_boundary`] for an entry's body.
+pub(crate) fn body_is_user_turn_boundary(body: &EntryBody) -> bool {
+    match body {
+        EntryBody::AgentMessage(_) => true,
+        EntryBody::Message(MessageEntry {
+            role: MessageRole::User,
+            content,
+            ..
+        }) => !content.iter().any(is_contextual_user_block),
+        _ => false,
+    }
+}
+
+/// This function enforces a couple of invariants on the history sent to the model:
+/// 1. every call (function/custom) has a corresponding output entry
+/// 2. every output has a corresponding call entry or names an external tool event
+/// 3. unsupported image and audio content is stripped from messages and tool outputs
+fn normalize_history(entries: &mut Vec<ConversationEntry>, input_modalities: &[InputModality]) {
+    // all function/tool calls must have a corresponding output
+    normalize::ensure_call_outputs_present(entries);
+
+    // Paired outputs must have a corresponding call; named external outputs stand alone.
+    normalize::remove_orphan_outputs(entries);
+
+    // strip images when model does not support them
+    normalize::strip_images_when_unsupported(input_modalities, entries);
+
+    // strip audio when model does not support it
+    normalize::strip_audio_when_unsupported(input_modalities, entries);
+}
+
+fn user_message_positions(entries: &[ConversationEntry]) -> Vec<usize> {
+    entries
+        .iter()
+        .enumerate()
+        .filter(|(_, entry)| entry_is_user_turn_boundary(entry))
+        .map(|(idx, _)| idx)
+        .collect()
+}
+
+#[cfg(test)]
+#[path = "history_tests.rs"]
+mod tests;

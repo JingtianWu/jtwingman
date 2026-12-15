@@ -1,0 +1,53 @@
+[package]
+name = "codex-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-channel = { workspace = true }
+base64 = { workspace = true }
+bytes = { workspace = true }
+chrono = { workspace = true }
+codex-client = { workspace = true }
+codex-history = { workspace = true }
+codex-http-client = { workspace = true }
+codex-protocol = { workspace = true }
+codex-utils-rustls-provider = { workspace = true }
+codex-voice = { workspace = true }
+codex-websocket-client = { workspace = true }
+futures = { workspace = true }
+http = { workspace = true }
+image = { workspace = true, features = ["jpeg", "png"] }
+schemars = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true, features = ["raw_value"] }
+sha1 = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["fs", "macros", "net", "rt", "sync", "time"] }
+tokio-tungstenite = { workspace = true }
+tungstenite = { workspace = true }
+tracing = { workspace = true }
+eventsource-stream = { workspace = true }
+regex-lite = { workspace = true }
+regex = { workspace = true }
+unicode-normalization = { workspace = true }
+tokio-util = { workspace = true, features = ["codec", "io"] }
+url = { workspace = true }
+uuid = { workspace = true, features = ["v4"] }
+
+[dev-dependencies]
+anyhow = { workspace = true }
+assert_matches = { workspace = true }
+codex-voice-test-support = { workspace = true }
+pretty_assertions = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+tokio-test = { workspace = true }
+wiremock = { workspace = true }
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false

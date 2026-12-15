@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>JT</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.jtwingman.jt</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>JT</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>0</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSUIElement</key>
+    <true/>
+
+    <key>JTGitCommit</key>
+    <string></string>
+
+    <key>NSMicrophoneUsageDescription</key>
+    <string>JT listens through the microphone when you talk to it: while you hold the talk keys, after you say “Hey JT” when that is on, or during a voice session in Always Listening.</string>
+
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>When “Hey JT” is on, JT listens for it with speech recognition on this Mac only; nothing you say is sent anywhere until JT hears it.</string>
+
+    <key>NSRemindersFullAccessUsageDescription</key>
+    <string>JT adds, lists and completes items in your Reminders lists when you ask, for example “add milk to my shopping list”. It asks only for Reminders, never your calendars.</string>
+
+    <key>NSAppleEventsUsageDescription</key>
+    <string>JT controls Notes, and the music app you chose, only when you ask: to note something down or play a playlist. It runs only its own fixed scripts.</string>
+</dict>
+</plist>

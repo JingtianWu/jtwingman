@@ -1,0 +1,152 @@
+use super::sanitize_user_agent;
+use super::*;
+use core_test_support::skip_if_no_network;
+use pretty_assertions::assert_eq;
+
+#[test]
+fn test_get_codex_user_agent() {
+    let user_agent = get_codex_user_agent();
+    let originator = originator().value;
+    let prefix = format!("{originator}/");
+    assert!(user_agent.starts_with(&prefix));
+}
+
+#[test]
+fn add_originator_header_inserts_non_default_originator() {
+    let default_originator = originator();
+    let thread_originator = if default_originator.value == "chatgpt_cca" {
+        "codex_work_cca"
+    } else {
+        "chatgpt_cca"
+    };
+    let mut headers = HeaderMap::new();
+
+    add_originator_header(&mut headers, thread_originator);
+
+    assert_eq!(
+        headers
+            .get("originator")
+            .and_then(|value| value.to_str().ok()),
+        Some(thread_originator)
+    );
+}
+
+#[test]
+fn add_originator_header_preserves_provider_default() {
+    let default_originator = originator();
+    let mut headers = HeaderMap::new();
+    headers.insert(
+        "originator",
+        HeaderValue::from_static("provider-originator"),
+    );
+
+    add_originator_header(&mut headers, &default_originator.value);
+
+    assert_eq!(
+        headers
+            .get("originator")
+            .and_then(|value| value.to_str().ok()),
+        Some("provider-originator")
+    );
+}
+
+#[test]
+fn add_originator_header_omits_invalid_originator() {
+    let mut headers = HeaderMap::new();
+
+    add_originator_header(&mut headers, "invalid\noriginator");
+
+    assert!(headers.is_empty());
+}
+
+#[tokio::test]
+async fn test_create_client_sets_default_headers() {
+    skip_if_no_network!();
+
+    set_default_client_residency_requirement(Some(ResidencyRequirement::Us));
+
+    use wiremock::Mock;
+    use wiremock::MockServer;
+    use wiremock::ResponseTemplate;
+    use wiremock::matchers::method;
+    use wiremock::matchers::path;
+
+    let client = create_client();
+
+    // Spin up a local mock server and capture a request.
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .and(path("/"))
+        .respond_with(ResponseTemplate::new(200))
+        .mount(&server)
+        .await;
+
+    let resp = client
+        .get(server.uri())
+        .send()
+        .await
+        .expect("failed to send request");
+    assert!(resp.status().is_success());
+
+    let requests = server
+        .received_requests()
+        .await
+        .expect("failed to fetch received requests");
+    assert!(!requests.is_empty());
+    let headers = &requests[0].headers;
+
+    // originator header is set to the provided value
+    let originator_header = headers
+        .get("originator")
+        .expect("originator header missing");
+    assert_eq!(originator_header.to_str().unwrap(), originator().value);
+
+    // User-Agent matches the computed Codex UA for that originator
+    let expected_ua = get_codex_user_agent();
+    let ua_header = headers
+        .get("user-agent")
+        .expect("user-agent header missing");
+    assert_eq!(ua_header.to_str().unwrap(), expected_ua);
+
+    let residency_header = headers
+        .get(RESIDENCY_HEADER_NAME)
+        .expect("residency header missing");
+    assert_eq!(residency_header.to_str().unwrap(), "us");
+
+    set_default_client_residency_requirement(/*enforce_residency*/ None);
+}
+
+#[test]
+fn test_invalid_suffix_is_sanitized() {
+    let prefix = "codex_cli_rs/0.0.0";
+    let suffix = "bad\rsuffix";
+
+    assert_eq!(
+        sanitize_user_agent(format!("{prefix} ({suffix})"), prefix),
+        "codex_cli_rs/0.0.0 (bad_suffix)"
+    );
+}
+
+#[test]
+fn test_invalid_suffix_is_sanitized2() {
+    let prefix = "codex_cli_rs/0.0.0";
+    let suffix = "bad\0suffix";
+
+    assert_eq!(
+        sanitize_user_agent(format!("{prefix} ({suffix})"), prefix),
+        "codex_cli_rs/0.0.0 (bad_suffix)"
+    );
+}
+
+#[test]
+#[cfg(target_os = "macos")]
+fn test_macos() {
+    use regex_lite::Regex;
+    let user_agent = get_codex_user_agent();
+    let originator = regex_lite::escape(originator().value.as_str());
+    let re = Regex::new(&format!(
+        r"^{originator}/\d+\.\d+\.\d+ \(Mac OS \d+\.\d+\.\d+; (x86_64|arm64)\) (\S+)$"
+    ))
+    .unwrap();
+    assert!(re.is_match(&user_agent));
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Pause": {
+      "description": "Everything paused: what JT holds until the user resumes.",
+      "properties": {
+        "pausedAt": {
+          "description": "When everything was paused; none when the pause's file cannot be read, which still pauses.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pausedWork": {
+          "description": "The background work the pause paused, which resuming resumes.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "pausedWork"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "notPaused": {
+      "description": "The work in flight the pause could not pause.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "pause": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Pause"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The pause now, or none when everything runs."
+    }
+  },
+  "required": [
+    "notPaused"
+  ],
+  "title": "PauseSetResponse",
+  "type": "object"
+}

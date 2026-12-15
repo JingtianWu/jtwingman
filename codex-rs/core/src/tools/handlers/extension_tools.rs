@@ -1,0 +1,557 @@
+use std::marker::PhantomData;
+use std::sync::Arc;
+use std::sync::Weak;
+
+use codex_protocol::items::TurnItem;
+use codex_protocol::protocol::Event;
+use codex_protocol::protocol::EventMsg;
+use codex_tools::ConversationHistory;
+use codex_tools::ExtensionTurnItem;
+use codex_tools::NamespaceTool;
+use codex_tools::ToolCall as ExtensionToolCall;
+use codex_tools::ToolEnvironment;
+use codex_tools::ToolName;
+use codex_tools::ToolSearchInfo;
+use codex_tools::ToolSpec;
+use codex_tools::TurnItemEmissionFuture;
+use codex_tools::TurnItemEmitter;
+use codex_utils_string::to_ascii_json_string;
+
+use crate::sandboxing::SandboxPermissions;
+use crate::session::session::Session;
+use crate::session::turn_context::TurnContext;
+use crate::tools::context::ToolInvocation;
+use crate::tools::context::ToolPayload;
+use crate::tools::handlers::apply_granted_turn_permissions;
+use crate::tools::lifecycle::extension_tool_call_source;
+use crate::tools::registry::CoreToolRuntime;
+use crate::tools::registry::ToolExecutor;
+use crate::tools::worker_gate;
+use crate::turn_metadata::ExecutionMetadata;
+
+pub(crate) struct ExtensionToolAdapter(
+    Arc<dyn for<'call> codex_tools::ToolExecutor<ExtensionToolCall<'call>>>,
+);
+
+impl ExtensionToolAdapter {
+    pub(crate) fn new(
+        executor: Arc<dyn for<'call> codex_tools::ToolExecutor<ExtensionToolCall<'call>>>,
+    ) -> Self {
+        Self(executor)
+    }
+}
+
+impl ToolExecutor<ToolInvocation> for ExtensionToolAdapter {
+    fn tool_name(&self) -> ToolName {
+        self.0.tool_name()
+    }
+
+    fn spec(&self) -> ToolSpec {
+        self.0.spec()
+    }
+
+    fn exposure(&self) -> crate::tools::registry::ToolExposure {
+        self.0.exposure()
+    }
+
+    fn supports_parallel_tool_calls(&self) -> bool {
+        self.0.supports_parallel_tool_calls()
+    }
+
+    fn shows_own_item(&self) -> bool {
+        self.0.shows_own_item()
+    }
+
+    fn search_info(&self) -> Option<ToolSearchInfo> {
+        self.0.search_info()
+    }
+
+    fn handle<'a>(&'a self, mut invocation: ToolInvocation) -> codex_tools::ToolExecutorFuture<'a>
+    where
+        ToolInvocation: 'a,
+    {
+        Box::pin(async move {
+            // A `computer_use` task's quick tools pass JT's own checks first.
+            worker_gate::before_quick_tool(&mut invocation, &self.0.tool_name()).await?;
+            self.0.handle(to_extension_call(&invocation).await).await
+        })
+    }
+}
+
+impl CoreToolRuntime for ExtensionToolAdapter {
+    fn matches_kind(&self, payload: &ToolPayload) -> bool {
+        match payload {
+            ToolPayload::Function { .. } => true,
+            ToolPayload::Freeform { .. } => match self.0.spec() {
+                ToolSpec::Freeform(_) => true,
+                ToolSpec::Namespace(namespace) => namespace.tools.iter().any(|tool| {
+                    matches!(
+                        tool,
+                        NamespaceTool::Freeform(tool)
+                            if tool.name == self.0.tool_name().name
+                    )
+                }),
+                ToolSpec::Function(_) | ToolSpec::ToolSearch { .. } | ToolSpec::WebSearch(_) => {
+                    false
+                }
+            },
+            ToolPayload::ToolSearch { .. } => false,
+        }
+    }
+}
+
+struct CoreTurnItemEmitter {
+    session: Weak<Session>,
+    turn: Weak<TurnContext>,
+}
+
+async fn emit_legacy_events(session: &Session, turn: &TurnContext, legacy_events: Vec<EventMsg>) {
+    for msg in legacy_events {
+        session
+            .send_event_raw(Event {
+                id: turn.sub_id.clone(),
+                msg,
+            })
+            .await;
+    }
+}
+
+impl TurnItemEmitter for CoreTurnItemEmitter {
+    fn emit_started<'a>(&'a self, item: ExtensionTurnItem) -> TurnItemEmissionFuture<'a> {
+        Box::pin(async move {
+            let (Some(session), Some(turn)) = (self.session.upgrade(), self.turn.upgrade()) else {
+                return;
+            };
+            let ExtensionTurnItem {
+                item,
+                legacy_events,
+            } = item;
+            let item = TurnItem::Extension(item);
+            session.emit_turn_item_started(turn.as_ref(), &item).await;
+            emit_legacy_events(session.as_ref(), turn.as_ref(), legacy_events).await;
+        })
+    }
+
+    fn emit_completed<'a>(&'a self, item: ExtensionTurnItem) -> TurnItemEmissionFuture<'a> {
+        Box::pin(async move {
+            let (Some(session), Some(turn)) = (self.session.upgrade(), self.turn.upgrade()) else {
+                return;
+            };
+            let ExtensionTurnItem {
+                item,
+                legacy_events,
+            } = item;
+            let item = TurnItem::Extension(item);
+            session.emit_turn_item_completed(turn.as_ref(), item).await;
+            emit_legacy_events(session.as_ref(), turn.as_ref(), legacy_events).await;
+        })
+    }
+}
+
+async fn to_extension_call(invocation: &ToolInvocation) -> ExtensionToolCall<'_> {
+    let conversation_history =
+        ConversationHistory::new(invocation.session.clone_history().await.into_entries());
+    let settings = &invocation.step_context.settings;
+    let codex_turn_metadata = invocation
+        .turn
+        .turn_metadata_state
+        .current_meta_value_for_mcp_request(ExecutionMetadata::from_settings(
+            &invocation.step_context.settings,
+        ))
+        .and_then(|metadata| to_ascii_json_string(&metadata).ok());
+    let mut environments = Vec::new();
+    for environment in invocation.step_context.environments.turn_environments() {
+        // TODO(anp): Migrate extension ToolEnvironment and granted-permission lookup to PathUri
+        // so extensions can receive foreign environment cwd values.
+        let Ok(native_cwd) = environment.cwd().to_abs_path() else {
+            continue;
+        };
+        let additional_permissions = apply_granted_turn_permissions(
+            invocation.session.as_ref(),
+            &invocation.step_context.turn,
+            environment,
+            environment.cwd(),
+            SandboxPermissions::UseDefault,
+            /*additional_permissions*/ None,
+        )
+        .await
+        .additional_permissions;
+        let file_system_sandbox_context = environment.sandbox_context(additional_permissions);
+        environments.push(ToolEnvironment {
+            _lifetime: PhantomData,
+            environment_id: environment.selection.environment_id.clone(),
+            cwd: native_cwd,
+            file_system: environment.environment.get_filesystem(),
+            file_system_sandbox_context,
+        });
+    }
+    ExtensionToolCall {
+        turn_id: invocation.turn.sub_id.clone(),
+        call_id: invocation.call_id.clone(),
+        tool_name: invocation.tool_name.clone(),
+        model: settings.model_info.slug.clone(),
+        codex_turn_metadata,
+        truncation_policy: settings.model_info.truncation_policy.into(),
+        source: extension_tool_call_source(invocation.source.clone()),
+        conversation_history,
+        turn_item_emitter: Arc::new(CoreTurnItemEmitter {
+            session: Arc::downgrade(&invocation.session),
+            turn: Arc::downgrade(&invocation.turn),
+        }),
+        environments,
+        payload: invocation.payload.clone(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::sync::Arc;
+
+    use codex_extension_items::ExtensionItem;
+    use codex_extension_items::web_search::WebSearchItem;
+    use codex_protocol::items::TurnItem;
+    use codex_protocol::models::ContentItem;
+    use codex_protocol::models::ResponseItem;
+    use codex_protocol::protocol::EventMsg;
+    use codex_protocol::protocol::WebSearchBeginEvent;
+    use codex_protocol::protocol::WebSearchEndEvent;
+    use codex_tools::ExtensionTurnItem;
+    use codex_tools::ToolCallSource as ExtensionToolCallSource;
+    use codex_utils_path_uri::PathUri;
+    use core_test_support::responses::strip_response_item_id;
+    use core_test_support::responses::strip_response_item_ids;
+    use pretty_assertions::assert_eq;
+    use serde_json::json;
+    use tokio::sync::Mutex;
+
+    use super::CoreTurnItemEmitter;
+    use super::ExtensionToolAdapter;
+    use crate::session::step_context::StepContext;
+    use crate::tools::context::ToolCallSource;
+    use crate::tools::context::ToolInvocation;
+    use crate::tools::context::ToolPayload;
+    use crate::tools::registry::CoreToolRuntime;
+    use crate::turn_diff_tracker::TurnDiffTracker;
+
+    struct StubExtensionExecutor;
+
+    impl<'call> codex_extension_api::ToolExecutor<codex_tools::ToolCall<'call>>
+        for StubExtensionExecutor
+    {
+        fn tool_name(&self) -> codex_tools::ToolName {
+            codex_tools::ToolName::plain("extension_echo")
+        }
+
+        fn spec(&self) -> codex_tools::ToolSpec {
+            codex_tools::ToolSpec::Function(codex_tools::FunctionTool {
+                name: "extension_echo".to_string(),
+                description: "Echoes arguments.".to_string(),
+                strict: true,
+                parameters: codex_tools::parse_tool_input_schema(&json!({
+                    "type": "object",
+                    "properties": {
+                        "message": { "type": "string" },
+                    },
+                    "required": ["message"],
+                    "additionalProperties": false,
+                }))
+                .expect("extension schema should parse"),
+                output_schema: None,
+                deferred: false,
+            })
+        }
+
+        fn handle<'a>(
+            &'a self,
+            _call: codex_tools::ToolCall<'call>,
+        ) -> codex_tools::ToolExecutorFuture<'a>
+        where
+            'call: 'a,
+        {
+            Box::pin(async {
+                Ok(
+                    Box::new(codex_tools::JsonToolOutput::new(json!({ "ok": true })))
+                        as Box<dyn codex_tools::ToolOutput>,
+                )
+            })
+        }
+    }
+
+    struct CapturingExtensionExecutor {
+        captured_call: Arc<Mutex<Option<codex_tools::ToolCall<'static>>>>,
+        captured_sandbox_cwds: Arc<Mutex<Vec<Option<PathUri>>>>,
+    }
+
+    impl<'call> codex_extension_api::ToolExecutor<codex_tools::ToolCall<'call>>
+        for CapturingExtensionExecutor
+    {
+        fn tool_name(&self) -> codex_tools::ToolName {
+            codex_tools::ToolName::plain("extension_echo")
+        }
+
+        fn spec(&self) -> codex_tools::ToolSpec {
+            codex_tools::ToolSpec::Function(codex_tools::FunctionTool {
+                name: "extension_echo".to_string(),
+                description: "Captures arguments.".to_string(),
+                strict: false,
+                parameters: codex_tools::JsonSchema::default(),
+                output_schema: None,
+                deferred: false,
+            })
+        }
+
+        fn handle<'a>(
+            &'a self,
+            call: codex_tools::ToolCall<'call>,
+        ) -> codex_tools::ToolExecutorFuture<'a>
+        where
+            'call: 'a,
+        {
+            Box::pin(self.handle_call(call))
+        }
+    }
+
+    impl CapturingExtensionExecutor {
+        async fn handle_call(
+            &self,
+            call: codex_tools::ToolCall<'_>,
+        ) -> Result<Box<dyn codex_tools::ToolOutput>, codex_tools::FunctionCallError> {
+            call.turn_item_emitter
+                .emit_started(ExtensionTurnItem {
+                    item: ExtensionItem::WebSearch(WebSearchItem {
+                        id: call.call_id.clone(),
+                        query: String::new(),
+                        action: None,
+                        results: None,
+                    }),
+                    legacy_events: Vec::new(),
+                })
+                .await;
+            // Record owned metadata only; the invocation lifetime belongs to this callback.
+            *self.captured_sandbox_cwds.lock().await = call
+                .environments
+                .iter()
+                .map(|environment| environment.file_system_sandbox_context.cwd.clone())
+                .collect();
+            let call = codex_tools::ToolCall {
+                environments: Vec::new(),
+                ..call
+            };
+            *self.captured_call.lock().await = Some(call);
+            Ok(
+                Box::new(codex_tools::JsonToolOutput::new(json!({ "ok": true })))
+                    as Box<dyn codex_tools::ToolOutput>,
+            )
+        }
+    }
+
+    #[test]
+    fn function_extensions_reject_custom_payloads() {
+        let handler = ExtensionToolAdapter::new(Arc::new(StubExtensionExecutor));
+
+        assert!(handler.matches_kind(&ToolPayload::Function {
+            arguments: "{}".to_string(),
+        }));
+        assert!(!handler.matches_kind(&ToolPayload::Freeform {
+            input: "raw input".to_string(),
+        }));
+    }
+
+    #[tokio::test]
+    async fn passes_step_metadata_and_scoped_turn_item_emitter_to_extension_call() {
+        let captured_call = Arc::new(Mutex::new(None));
+        let captured_sandbox_cwds = Arc::new(Mutex::new(Vec::new()));
+        let handler = ExtensionToolAdapter::new(Arc::new(CapturingExtensionExecutor {
+            captured_call: Arc::clone(&captured_call),
+            captured_sandbox_cwds: Arc::clone(&captured_sandbox_cwds),
+        }));
+        let (session, turn, rx) = crate::session::tests::make_session_and_context_with_rx().await;
+        let weak_session = Arc::downgrade(&session);
+        let weak_turn = Arc::downgrade(&turn);
+        let turn_id = turn.sub_id.clone();
+        let truncation_policy = turn.model_info().truncation_policy.into();
+        let expected_sandbox_cwds = turn
+            .environments
+            .turn_environments()
+            .map(|environment| Some(environment.cwd().clone()))
+            .collect::<Vec<_>>();
+        let history_item = ResponseItem::Message {
+            id: None,
+            role: "user".to_string(),
+            content: vec![ContentItem::InputText {
+                text: "extension history".to_string(),
+            }],
+            phase: None,
+            internal_chat_message_metadata_passthrough: None,
+        };
+        session
+            .record_response_items(&turn, std::slice::from_ref(&history_item))
+            .await;
+        let expected_history_item = strip_response_item_id(
+            session
+                .clone_history()
+                .await
+                .raw_items()
+                .next()
+                .expect("history item"),
+        );
+        let mut step_context = StepContext::for_test(Arc::clone(&turn));
+        let settings = Arc::make_mut(
+            &mut Arc::get_mut(&mut step_context)
+                .expect("unshared step")
+                .settings,
+        );
+        let model_info = Arc::make_mut(&mut settings.model_info);
+        model_info.slug = "step-model".to_string();
+        let invocation = ToolInvocation {
+            session,
+            step_context,
+            turn,
+            cancellation_token: tokio_util::sync::CancellationToken::new(),
+            tracker: Arc::new(tokio::sync::Mutex::new(TurnDiffTracker::new())),
+            call_id: "call-extension".to_string(),
+            tool_name: codex_tools::ToolName::plain("extension_echo"),
+            source: ToolCallSource::CodeMode {
+                cell_id: "cell-1".to_string(),
+                runtime_tool_call_id: "nested-call-1".to_string(),
+            },
+            payload: ToolPayload::Function {
+                arguments: json!({ "message": "hello" }).to_string(),
+            },
+        };
+
+        crate::tools::registry::ToolExecutor::handle(&handler, invocation)
+            .await
+            .expect("extension call should succeed");
+
+        let captured_call = captured_call.lock().await.clone().expect("captured call");
+        assert!(weak_session.upgrade().is_none());
+        assert!(weak_turn.upgrade().is_none());
+        assert_eq!(captured_call.turn_id, turn_id);
+        assert_eq!(captured_call.call_id, "call-extension");
+        assert_eq!(
+            captured_call.tool_name,
+            codex_tools::ToolName::plain("extension_echo")
+        );
+        assert_eq!(captured_call.model, "step-model");
+        assert_eq!(captured_call.truncation_policy, truncation_policy);
+        let metadata: serde_json::Value = serde_json::from_str(
+            captured_call
+                .codex_turn_metadata
+                .as_deref()
+                .expect("turn metadata"),
+        )
+        .expect("metadata JSON");
+        assert_eq!(metadata["model"], json!("step-model"));
+        assert_eq!(
+            captured_call.source,
+            ExtensionToolCallSource::CodeMode {
+                cell_id: "cell-1".to_string(),
+                runtime_tool_call_id: "nested-call-1".to_string(),
+            }
+        );
+        assert_eq!(*captured_sandbox_cwds.lock().await, expected_sandbox_cwds);
+        assert_eq!(
+            strip_response_item_ids(
+                &crate::history_entries::to_envelopes(captured_call.conversation_history.items())
+                    .into_iter()
+                    .map(|envelope| envelope.item)
+                    .collect::<Vec<_>>()
+            ),
+            vec![expected_history_item]
+        );
+        match captured_call.payload {
+            ToolPayload::Function { arguments } => {
+                assert_eq!(arguments, json!({ "message": "hello" }).to_string());
+            }
+            payload => panic!("expected function payload, got {payload:?}"),
+        }
+
+        let started = rx.recv().await.expect("item started event");
+        let EventMsg::ItemStarted(started) = started.msg else {
+            panic!("expected item started event");
+        };
+        let TurnItem::Extension(ExtensionItem::WebSearch(started_item)) = started.item else {
+            panic!("expected extension web search item");
+        };
+        assert_eq!(
+            started_item,
+            WebSearchItem {
+                id: "call-extension".to_string(),
+                query: String::new(),
+                action: None,
+                results: None,
+            }
+        );
+    }
+
+    #[tokio::test]
+    async fn extension_publication_preserves_started_and_completed_items() {
+        let (session, turn, rx) = crate::session::tests::make_session_and_context_with_rx().await;
+        let emitter = CoreTurnItemEmitter {
+            session: Arc::downgrade(&session),
+            turn: Arc::downgrade(&turn),
+        };
+        let expected_started_item = ExtensionItem::WebSearch(WebSearchItem {
+            id: "call-search".to_string(),
+            query: "docs".to_string(),
+            action: None,
+            results: None,
+        });
+        let expected_completed_item = ExtensionItem::WebSearch(WebSearchItem {
+            id: "call-search".to_string(),
+            query: "docs".to_string(),
+            action: Some(codex_extension_items::web_search::WebSearchAction::Other),
+            results: Some(vec![
+                json!({"title": "Result", "url": "https://example.com"}),
+            ]),
+        });
+        codex_tools::TurnItemEmitter::emit_started(
+            &emitter,
+            ExtensionTurnItem {
+                item: expected_started_item.clone(),
+                legacy_events: vec![EventMsg::WebSearchBegin(WebSearchBeginEvent {
+                    call_id: "call-search".to_string(),
+                })],
+            },
+        )
+        .await;
+        codex_tools::TurnItemEmitter::emit_completed(
+            &emitter,
+            ExtensionTurnItem {
+                item: expected_completed_item.clone(),
+                legacy_events: vec![EventMsg::WebSearchEnd(WebSearchEndEvent {
+                    call_id: "call-search".to_string(),
+                    query: "docs".to_string(),
+                    action: codex_protocol::models::WebSearchAction::Other,
+                    results: Some(vec![
+                        json!({"title": "Result", "url": "https://example.com"}),
+                    ]),
+                })],
+            },
+        )
+        .await;
+
+        let started = rx.recv().await.expect("item started event");
+        let EventMsg::ItemStarted(started) = started.msg else {
+            panic!("expected item started event");
+        };
+        let TurnItem::Extension(started_item) = started.item else {
+            panic!("expected extension item");
+        };
+        let begin = rx.recv().await.expect("legacy search start event");
+        assert!(matches!(begin.msg, EventMsg::WebSearchBegin(_)));
+        let completed = rx.recv().await.expect("item completed event");
+        let EventMsg::ItemCompleted(completed) = completed.msg else {
+            panic!("expected item completed event");
+        };
+        let TurnItem::Extension(completed_item) = completed.item else {
+            panic!("expected extension item");
+        };
+        let end = rx.recv().await.expect("legacy search end event");
+        assert!(matches!(end.msg, EventMsg::WebSearchEnd(_)));
+
+        assert_eq!(started_item, expected_started_item);
+        assert_eq!(completed_item, expected_completed_item);
+    }
+}

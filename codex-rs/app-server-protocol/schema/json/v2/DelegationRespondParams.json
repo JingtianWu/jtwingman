@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "The user's answer to one of their background work's waiting requests.",
+  "properties": {
+    "draftHash": {
+      "description": "For a request with a draft: the `hash` of the draft the user answers, as shown in `waitingDraft`. Approving a draft needs it, and is taken only from JT.app itself; an answer that names another version is refused.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "optionId": {
+      "description": "The chosen option's `id` in that request: one the request offers. The same answer again is accepted without effect; a different one, once the request is answered, is refused.",
+      "type": "string"
+    },
+    "requestId": {
+      "description": "The request's `id` in `waitingFor`.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "optionId",
+    "requestId"
+  ],
+  "title": "DelegationRespondParams",
+  "type": "object"
+}

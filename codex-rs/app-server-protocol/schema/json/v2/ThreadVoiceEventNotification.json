@@ -1,0 +1,2279 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "AudioEncoding": {
+      "oneOf": [
+        {
+          "description": "Signed 16-bit little-endian PCM.",
+          "enum": [
+            "pcm16"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "AudioFormat": {
+      "properties": {
+        "channels": {
+          "format": "uint16",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "encoding": {
+          "$ref": "#/definitions/AudioEncoding"
+        },
+        "sampleRateHz": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "channels",
+        "encoding",
+        "sampleRateHz"
+      ],
+      "type": "object"
+    },
+    "ContextEditing": {
+      "description": "How far the provider's copy of the conversation can be changed during a session.",
+      "oneOf": [
+        {
+          "description": "Context is set when the session starts and cannot be changed.",
+          "enum": [
+            "fixed"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Items can be added after the ones already there.",
+          "enum": [
+            "append"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Items can be added anywhere and removed.",
+          "enum": [
+            "edit"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "RealtimeAudioPosition": {
+      "description": "The provider audio part whose source frames are consumed by the native player.",
+      "properties": {
+        "itemId": {
+          "type": "string"
+        },
+        "part": {
+          "description": "The part's index within its item.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "replyId": {
+          "description": "The voice reply the part belongs to.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "itemId",
+        "part",
+        "replyId"
+      ],
+      "type": "object"
+    },
+    "RealtimeItemKind": {
+      "description": "What an item added to the voice model's conversation holds.",
+      "oneOf": [
+        {
+          "enum": [
+            "other"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "What the user said.",
+          "enum": [
+            "user_speech"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Something in the user's role that was not spoken, such as typed text.",
+          "enum": [
+            "user_message"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A message of the voice model's.",
+          "enum": [
+            "assistant_message"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "SketchAlign": {
+      "enum": [
+        "start",
+        "middle",
+        "end"
+      ],
+      "type": "string"
+    },
+    "SketchAxis": {
+      "enum": [
+        "x",
+        "y",
+        "z",
+        "-x",
+        "-y",
+        "-z"
+      ],
+      "type": "string"
+    },
+    "SketchBeat": {
+      "description": "One sentence of an explanation and what is drawn while it plays.",
+      "properties": {
+        "continues": {
+          "description": "The sketch adds to the drawing already shown, instead of replacing it.",
+          "type": "boolean"
+        },
+        "count": {
+          "description": "How many beats the sketch has.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "index": {
+          "description": "The beat's place in its sketch, from 0.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "marks": {
+          "items": {
+            "$ref": "#/definitions/SketchMark"
+          },
+          "type": "array"
+        },
+        "replyId": {
+          "description": "The voice reply that speaks the sentence; its playback times the drawing.",
+          "type": "string"
+        },
+        "sketchId": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "continues",
+        "count",
+        "index",
+        "marks",
+        "replyId",
+        "sketchId",
+        "text",
+        "title"
+      ],
+      "type": "object"
+    },
+    "SketchCopies": {
+      "oneOf": [
+        {
+          "properties": {
+            "count": {
+              "format": "uint32",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "layout": {
+              "enum": [
+                "row"
+              ],
+              "type": "string"
+            },
+            "step": {
+              "items": {
+                "$ref": "#/definitions/SketchNumber"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "count",
+            "layout",
+            "step"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "About an axis through the origin of the part's group, over `sweep` degrees.",
+          "properties": {
+            "axis": {
+              "$ref": "#/definitions/SketchAxis"
+            },
+            "count": {
+              "format": "uint32",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "layout": {
+              "enum": [
+                "around"
+              ],
+              "type": "string"
+            },
+            "sweep": {
+              "$ref": "#/definitions/SketchNumber"
+            }
+          },
+          "required": [
+            "axis",
+            "count",
+            "layout",
+            "sweep"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Evenly along the path the part travels.",
+          "properties": {
+            "count": {
+              "format": "uint32",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "layout": {
+              "enum": [
+                "spread"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "count",
+            "layout"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SketchEnd": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/definitions/SketchNumber"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      ],
+      "description": "A part, which the end follows, or a point."
+    },
+    "SketchFocus": {
+      "oneOf": [
+        {
+          "enum": [
+            "underline",
+            "shade"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Corner brackets around the area.",
+          "enum": [
+            "brackets"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "SketchMark": {
+      "description": "One drawing of a beat.",
+      "oneOf": [
+        {
+          "description": "A box with cut corners.",
+          "properties": {
+            "filled": {
+              "type": "boolean"
+            },
+            "h": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "shape": {
+              "enum": [
+                "block"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "w": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "x": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "y": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "filled",
+            "h",
+            "shape",
+            "w",
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An ellipse inside its box.",
+          "properties": {
+            "filled": {
+              "type": "boolean"
+            },
+            "h": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "shape": {
+              "enum": [
+                "orb"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "w": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "x": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "y": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "filled",
+            "h",
+            "shape",
+            "w",
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A line through points.",
+          "properties": {
+            "arrow": {
+              "type": "boolean"
+            },
+            "closed": {
+              "type": "boolean"
+            },
+            "curved": {
+              "type": "boolean"
+            },
+            "filled": {
+              "type": "boolean"
+            },
+            "moving": {
+              "default": false,
+              "description": "A bright ball goes along it, again and again, once it is drawn.",
+              "type": "boolean"
+            },
+            "points": {
+              "items": {
+                "$ref": "#/definitions/SketchPoint"
+              },
+              "type": "array"
+            },
+            "shape": {
+              "enum": [
+                "trace"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "arrow",
+            "closed",
+            "curved",
+            "filled",
+            "points",
+            "shape"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An arrow, bowed sideways by `bend`.",
+          "properties": {
+            "bend": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "from": {
+              "$ref": "#/definitions/SketchPoint"
+            },
+            "shape": {
+              "enum": [
+                "link"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "to": {
+              "$ref": "#/definitions/SketchPoint"
+            }
+          },
+          "required": [
+            "bend",
+            "from",
+            "shape",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Words on their own, centred vertically on `y`.",
+          "properties": {
+            "align": {
+              "$ref": "#/definitions/SketchAlign"
+            },
+            "shape": {
+              "enum": [
+                "note"
+              ],
+              "type": "string"
+            },
+            "size": {
+              "$ref": "#/definitions/SketchTextSize"
+            },
+            "text": {
+              "type": "string"
+            },
+            "x": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "y": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "align",
+            "shape",
+            "size",
+            "text",
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Attention drawn to an area.",
+          "properties": {
+            "h": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "shape": {
+              "enum": [
+                "focus"
+              ],
+              "type": "string"
+            },
+            "style": {
+              "$ref": "#/definitions/SketchFocus"
+            },
+            "w": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "x": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "y": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "h",
+            "shape",
+            "style",
+            "w",
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A row of equal cells.",
+          "properties": {
+            "h": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "shape": {
+              "enum": [
+                "cells"
+              ],
+              "type": "string"
+            },
+            "values": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "w": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "x": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "y": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "h",
+            "shape",
+            "values",
+            "w",
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A 3D model, seen inside its box.",
+          "properties": {
+            "h": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "parts": {
+              "items": {
+                "$ref": "#/definitions/SketchPart"
+              },
+              "type": "array"
+            },
+            "play": {
+              "description": "The seconds of its movement that pass while the sentence is spoken, from one to the other; none lets it go on at its own pace.",
+              "items": {
+                "$ref": "#/definitions/SketchNumber"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "shape": {
+              "enum": [
+                "model"
+              ],
+              "type": "string"
+            },
+            "view": {
+              "$ref": "#/definitions/SketchView"
+            },
+            "w": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "x": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "y": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "h",
+            "id",
+            "parts",
+            "shape",
+            "view",
+            "w",
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A change to a model on the board.",
+          "properties": {
+            "edits": {
+              "items": {
+                "$ref": "#/definitions/SketchPartEdit"
+              },
+              "type": "array"
+            },
+            "highlight": {
+              "description": "The parts that stand out from now on; none when that stays as it was.",
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "parts": {
+              "items": {
+                "$ref": "#/definitions/SketchPart"
+              },
+              "type": "array"
+            },
+            "play": {
+              "description": "As a model's own; a change without it lets the movement go on.",
+              "items": {
+                "$ref": "#/definitions/SketchNumber"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "remove": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "shape": {
+              "enum": [
+                "change"
+              ],
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "view": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/SketchView"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "edits",
+            "parts",
+            "remove",
+            "shape",
+            "target"
+          ],
+          "type": "object"
+        }
+      ],
+      "properties": {
+        "bold": {
+          "description": "Drawn heavier, for what matters most.",
+          "type": "boolean"
+        },
+        "dashed": {
+          "type": "boolean"
+        },
+        "tone": {
+          "$ref": "#/definitions/SketchTone"
+        }
+      },
+      "required": [
+        "bold",
+        "dashed",
+        "tone"
+      ],
+      "type": "object"
+    },
+    "SketchMaterial": {
+      "oneOf": [
+        {
+          "enum": [
+            "metal",
+            "gold",
+            "shiny",
+            "matte",
+            "glass",
+            "glow"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "JT's own: a near-black body with gold edges.",
+          "enum": [
+            "dark"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "SketchMotion": {
+      "description": "Movement that goes on while the model shows.",
+      "oneOf": [
+        {
+          "properties": {
+            "axis": {
+              "$ref": "#/definitions/SketchAxis"
+            },
+            "motion": {
+              "enum": [
+                "spin"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "axis",
+            "motion"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Around a part, or around the origin of its own group.",
+          "properties": {
+            "around": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "axis": {
+              "$ref": "#/definitions/SketchAxis"
+            },
+            "motion": {
+              "enum": [
+                "orbit"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "axis",
+            "motion"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "closed": {
+              "type": "boolean"
+            },
+            "curved": {
+              "type": "boolean"
+            },
+            "motion": {
+              "enum": [
+                "travel"
+              ],
+              "type": "string"
+            },
+            "points": {
+              "items": {
+                "items": {
+                  "$ref": "#/definitions/SketchNumber"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "closed",
+            "curved",
+            "motion",
+            "points"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "To `by` from its place and back. With `rod`, as a crank drives it through a rod that long.",
+          "properties": {
+            "by": {
+              "items": {
+                "$ref": "#/definitions/SketchNumber"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "motion": {
+              "enum": [
+                "bob"
+              ],
+              "type": "string"
+            },
+            "rod": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/SketchNumber"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "by",
+            "motion"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Grows and shrinks by `amount` of its size.",
+          "properties": {
+            "amount": {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            "motion": {
+              "enum": [
+                "pulse"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "amount",
+            "motion"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Seen only `during` its share of the round.",
+          "properties": {
+            "motion": {
+              "enum": [
+                "show"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "motion"
+          ],
+          "title": "ShowSketchMotion",
+          "type": "object"
+        }
+      ],
+      "properties": {
+        "during": {
+          "description": "The share of its round it happens in, from 0 to 1; for the rest of it the part waits.",
+          "items": {
+            "$ref": "#/definitions/SketchNumber"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "every": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/SketchNumber"
+            }
+          ],
+          "description": "The seconds one round takes; below zero it runs backward."
+        },
+        "phase": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/SketchNumber"
+            }
+          ],
+          "description": "Where in its round it starts, from 0 to 1."
+        }
+      },
+      "required": [
+        "every",
+        "phase"
+      ],
+      "type": "object"
+    },
+    "SketchNumber": {
+      "description": "A finite number. JSON has no other kind, and the checks before this type refuse the rest.",
+      "format": "float",
+      "type": "number"
+    },
+    "SketchPart": {
+      "description": "One part of a model.",
+      "oneOf": [
+        {
+          "description": "Nothing of its own: it places, copies and moves the parts in it.",
+          "properties": {
+            "solid": {
+              "enum": [
+                "group"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "solid"
+          ],
+          "title": "GroupSketchPart",
+          "type": "object"
+        },
+        {
+          "properties": {
+            "hollow": {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            "size": {
+              "items": {
+                "$ref": "#/definitions/SketchNumber"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "solid": {
+              "enum": [
+                "box"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "hollow",
+            "size",
+            "solid"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "hollow": {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            "size": {
+              "items": {
+                "$ref": "#/definitions/SketchNumber"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "solid": {
+              "enum": [
+                "ball"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "hollow",
+            "size",
+            "solid"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "hollow": {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            "size": {
+              "items": {
+                "$ref": "#/definitions/SketchNumber"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "solid": {
+              "enum": [
+                "cylinder"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "hollow",
+            "size",
+            "solid"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`top` is the far end's width as a share of the near end's.",
+          "properties": {
+            "hollow": {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            "size": {
+              "items": {
+                "$ref": "#/definitions/SketchNumber"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "solid": {
+              "enum": [
+                "cone"
+              ],
+              "type": "string"
+            },
+            "top": {
+              "$ref": "#/definitions/SketchNumber"
+            }
+          },
+          "required": [
+            "hollow",
+            "size",
+            "solid",
+            "top"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Open at both ends; `hollow` is the hole's share of its width.",
+          "properties": {
+            "hollow": {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            "size": {
+              "items": {
+                "$ref": "#/definitions/SketchNumber"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "solid": {
+              "enum": [
+                "tube"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "hollow",
+            "size",
+            "solid"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "size": {
+              "items": {
+                "$ref": "#/definitions/SketchNumber"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "solid": {
+              "enum": [
+                "ring"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "size",
+            "solid"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "hollow": {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            "size": {
+              "items": {
+                "$ref": "#/definitions/SketchNumber"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "solid": {
+              "enum": [
+                "capsule"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "hollow",
+            "size",
+            "solid"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A round pipe along points.",
+          "properties": {
+            "closed": {
+              "type": "boolean"
+            },
+            "curved": {
+              "type": "boolean"
+            },
+            "points": {
+              "items": {
+                "items": {
+                  "$ref": "#/definitions/SketchNumber"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "solid": {
+              "enum": [
+                "pipe"
+              ],
+              "type": "string"
+            },
+            "thick": {
+              "$ref": "#/definitions/SketchNumber"
+            }
+          },
+          "required": [
+            "closed",
+            "curved",
+            "points",
+            "solid",
+            "thick"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A straight pipe whose ends stay joined to parts.",
+          "properties": {
+            "from": {
+              "$ref": "#/definitions/SketchEnd"
+            },
+            "solid": {
+              "enum": [
+                "rod"
+              ],
+              "type": "string"
+            },
+            "thick": {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            "to": {
+              "$ref": "#/definitions/SketchEnd"
+            }
+          },
+          "required": [
+            "from",
+            "solid",
+            "thick",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "from": {
+              "$ref": "#/definitions/SketchEnd"
+            },
+            "solid": {
+              "enum": [
+                "arrow"
+              ],
+              "type": "string"
+            },
+            "thick": {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            "to": {
+              "$ref": "#/definitions/SketchEnd"
+            }
+          },
+          "required": [
+            "from",
+            "solid",
+            "thick",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A flat outline given thickness.",
+          "properties": {
+            "curved": {
+              "type": "boolean"
+            },
+            "outline": {
+              "items": {
+                "items": {
+                  "$ref": "#/definitions/SketchNumber"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "solid": {
+              "enum": [
+                "plate"
+              ],
+              "type": "string"
+            },
+            "thick": {
+              "$ref": "#/definitions/SketchNumber"
+            }
+          },
+          "required": [
+            "curved",
+            "outline",
+            "solid",
+            "thick"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A profile of distances from the axis and heights along it, turned about the axis.",
+          "properties": {
+            "curved": {
+              "type": "boolean"
+            },
+            "hollow": {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            "profile": {
+              "items": {
+                "items": {
+                  "$ref": "#/definitions/SketchNumber"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "solid": {
+              "enum": [
+                "turned"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "curved",
+            "hollow",
+            "profile",
+            "solid"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An area painted on a ball, in degrees east and north of its front.",
+          "properties": {
+            "on": {
+              "type": "string"
+            },
+            "outline": {
+              "items": {
+                "items": {
+                  "$ref": "#/definitions/SketchNumber"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "solid": {
+              "enum": [
+                "patch"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "on",
+            "outline",
+            "solid"
+          ],
+          "type": "object"
+        }
+      ],
+      "properties": {
+        "at": {
+          "items": {
+            "$ref": "#/definitions/SketchNumber"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "axis": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/SketchAxis"
+            }
+          ],
+          "description": "The way its length, or a plate's thickness, points."
+        },
+        "copies": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SketchCopies"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cut": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/SketchNumber"
+            }
+          ],
+          "description": "Degrees taken out of the side toward the viewer."
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "material": {
+          "$ref": "#/definitions/SketchMaterial"
+        },
+        "motions": {
+          "items": {
+            "$ref": "#/definitions/SketchMotion"
+          },
+          "type": "array"
+        },
+        "parent": {
+          "description": "The group the part is in, whose origin its place is measured from.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SketchTint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "turn": {
+          "description": "Degrees about x, then y, then z.",
+          "items": {
+            "$ref": "#/definitions/SketchNumber"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "at",
+        "axis",
+        "cut",
+        "id",
+        "material",
+        "motions",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "SketchPartEdit": {
+      "description": "What a later beat changes about a part; what is missing stays as it was.",
+      "properties": {
+        "at": {
+          "items": {
+            "$ref": "#/definitions/SketchNumber"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "cut": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "description": "Empty takes the label away.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "material": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SketchMaterial"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "motions": {
+          "items": {
+            "$ref": "#/definitions/SketchMotion"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SketchNumber"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tint": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SketchTint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "turn": {
+          "items": {
+            "$ref": "#/definitions/SketchNumber"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "SketchPoint": {
+      "properties": {
+        "x": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "y": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "SketchTextSize": {
+      "oneOf": [
+        {
+          "enum": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "For the one number or word that matters most.",
+          "enum": [
+            "huge"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "SketchTint": {
+      "enum": [
+        "gold",
+        "white",
+        "gray",
+        "black",
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "purple",
+        "pink",
+        "brown"
+      ],
+      "type": "string"
+    },
+    "SketchTone": {
+      "description": "What a mark means, which its colour shows.",
+      "enum": [
+        "main",
+        "strong",
+        "quiet",
+        "good",
+        "bad"
+      ],
+      "type": "string"
+    },
+    "SketchView": {
+      "description": "Where a model is seen from, in degrees: `turn` around it, `tilt` from level to above.",
+      "properties": {
+        "light": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SketchAxis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The side sunlight comes from, or even light."
+        },
+        "look": {
+          "description": "The part in the middle, or the whole model.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tilt": {
+          "$ref": "#/definitions/SketchNumber"
+        },
+        "turn": {
+          "$ref": "#/definitions/SketchNumber"
+        },
+        "zoom": {
+          "$ref": "#/definitions/SketchNumber"
+        }
+      },
+      "required": [
+        "tilt",
+        "turn",
+        "zoom"
+      ],
+      "type": "object"
+    },
+    "ThreadVoiceAudioChunk": {
+      "description": "EXPERIMENTAL - thread realtime audio chunk.",
+      "properties": {
+        "data": {
+          "type": "string"
+        },
+        "itemId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numChannels": {
+          "format": "uint16",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RealtimeAudioPosition"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sampleRate": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "samplesPerChannel": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "data",
+        "numChannels",
+        "sampleRate"
+      ],
+      "type": "object"
+    },
+    "ThreadVoiceErrorKind": {
+      "description": "EXPERIMENTAL - what a thread realtime error means for recovery.",
+      "oneOf": [
+        {
+          "description": "Reconnecting can repair the connection.",
+          "enum": [
+            "transient"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The native player could not play output audio; reconnecting replaces the session.",
+          "enum": [
+            "playback"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Authentication, quota or billing failure that reconnecting cannot repair.",
+          "enum": [
+            "permanent"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The provider ended the session because nothing happened in it for too long. Voice rests until the user next asks for it, rather than reconnecting.",
+          "enum": [
+            "idle"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "ThreadVoiceTranscriptRole": {
+      "enum": [
+        "user",
+        "assistant"
+      ],
+      "type": "string"
+    },
+    "VoiceCapabilities": {
+      "description": "What an adapter's provider can do.",
+      "properties": {
+        "audioOutput": {
+          "description": "The provider speaks its replies.",
+          "type": "boolean"
+        },
+        "autoToolReplyGeneration": {
+          "description": "The provider replies by itself once a tool's result arrives.",
+          "type": "boolean"
+        },
+        "canDisableTurnDetection": {
+          "description": "That detection can be switched off so JT decides when a turn ends.",
+          "type": "boolean"
+        },
+        "contextEditing": {
+          "$ref": "#/definitions/ContextEditing"
+        },
+        "handlesInputAudioBargeIn": {
+          "description": "The provider stops its reply itself when the user starts speaking.",
+          "type": "boolean"
+        },
+        "imageInput": {
+          "description": "Images in the conversation reach the model.",
+          "type": "boolean"
+        },
+        "inputAudioFormats": {
+          "items": {
+            "$ref": "#/definitions/AudioFormat"
+          },
+          "type": "array"
+        },
+        "manualFunctionCalls": {
+          "description": "A tool call already in the context can be answered later.",
+          "type": "boolean"
+        },
+        "maxSayChars": {
+          "description": "The most characters the provider speaks word for word at once; longer text goes in parts. None when it sets no limit.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "messageTruncation": {
+          "description": "A reply cut off while playing can be truncated to what was heard.",
+          "type": "boolean"
+        },
+        "mutableInstructions": {
+          "type": "boolean"
+        },
+        "mutableTools": {
+          "type": "boolean"
+        },
+        "outputAudioFormats": {
+          "items": {
+            "$ref": "#/definitions/AudioFormat"
+          },
+          "type": "array"
+        },
+        "perResponseToolChoice": {
+          "description": "Instructions and tool choice can be given for one reply.",
+          "type": "boolean"
+        },
+        "providerNativeDelegation": {
+          "description": "The provider can hand a request to another model itself.",
+          "type": "boolean"
+        },
+        "supportsImageDescription": {
+          "description": "Where the model takes no images, the provider answers a question about one as text, through a session of its own.",
+          "type": "boolean"
+        },
+        "supportsOverlappingSpeech": {
+          "description": "The model and the user may speak at once, the model deciding when to yield.",
+          "type": "boolean"
+        },
+        "supportsSay": {
+          "description": "The provider can speak given text word for word.",
+          "type": "boolean"
+        },
+        "supportsSessionResumption": {
+          "description": "A dropped session can be resumed with what the provider kept.",
+          "type": "boolean"
+        },
+        "supportsToolCalls": {
+          "type": "boolean"
+        },
+        "supportsVideoFrames": {
+          "type": "boolean"
+        },
+        "turnDetection": {
+          "description": "The provider detects when the user starts and stops speaking.",
+          "type": "boolean"
+        },
+        "userTranscription": {
+          "description": "The provider transcribes what the user says.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "audioOutput",
+        "autoToolReplyGeneration",
+        "canDisableTurnDetection",
+        "contextEditing",
+        "handlesInputAudioBargeIn",
+        "imageInput",
+        "inputAudioFormats",
+        "manualFunctionCalls",
+        "messageTruncation",
+        "mutableInstructions",
+        "mutableTools",
+        "outputAudioFormats",
+        "perResponseToolChoice",
+        "providerNativeDelegation",
+        "supportsImageDescription",
+        "supportsOverlappingSpeech",
+        "supportsSay",
+        "supportsSessionResumption",
+        "supportsToolCalls",
+        "supportsVideoFrames",
+        "turnDetection",
+        "userTranscription"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "EXPERIMENTAL - one voice event of a thread's voice session: the event's `type` and fields sit beside the thread and session ids.",
+  "oneOf": [
+    {
+      "description": "The session is open: what its provider can do and the audio it takes and speaks, with the adapter and model as metadata.",
+      "properties": {
+        "capabilities": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/VoiceCapabilities"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputAudio": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/AudioFormat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outputAudio": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/AudioFormat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "enum": [
+            "ready"
+          ],
+          "title": "Readyv2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Readyv2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "A chunk of the reply's audio.",
+      "properties": {
+        "audio": {
+          "$ref": "#/definitions/ThreadVoiceAudioChunk"
+        },
+        "type": {
+          "enum": [
+            "audio"
+          ],
+          "title": "Audiov2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audio",
+        "type"
+      ],
+      "title": "Audiov2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "A reply's audio part started playing at the provider.",
+      "properties": {
+        "position": {
+          "$ref": "#/definitions/RealtimeAudioPosition"
+        },
+        "type": {
+          "enum": [
+            "audioStarted"
+          ],
+          "title": "AudioStartedv2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "position",
+        "type"
+      ],
+      "title": "AudioStartedv2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "A reply's audio part is complete.",
+      "properties": {
+        "position": {
+          "$ref": "#/definitions/RealtimeAudioPosition"
+        },
+        "type": {
+          "enum": [
+            "audioDone"
+          ],
+          "title": "AudioDonev2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "position",
+        "type"
+      ],
+      "title": "AudioDonev2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "The next audio speaks one sentence of an explanation JT draws, in the reply the beat names; the client draws the beat as that audio plays.",
+      "properties": {
+        "beat": {
+          "$ref": "#/definitions/SketchBeat"
+        },
+        "type": {
+          "enum": [
+            "sketchBeat"
+          ],
+          "title": "SketchBeatv2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "beat",
+        "type"
+      ],
+      "title": "SketchBeatv2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "What the user or voice said: an increment while `final` is false, then the whole text.",
+      "properties": {
+        "final": {
+          "type": "boolean"
+        },
+        "role": {
+          "$ref": "#/definitions/ThreadVoiceTranscriptRole"
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "transcript"
+          ],
+          "title": "Transcriptv2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "final",
+        "role",
+        "text",
+        "type"
+      ],
+      "title": "Transcriptv2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "The user started speaking.",
+      "properties": {
+        "itemId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "enum": [
+            "speechStarted"
+          ],
+          "title": "SpeechStartedv2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "SpeechStartedv2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "The user stopped speaking.",
+      "properties": {
+        "itemId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "enum": [
+            "speechStopped"
+          ],
+          "title": "SpeechStoppedv2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "SpeechStoppedv2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "A push-to-talk turn ended.",
+      "properties": {
+        "discarded": {
+          "type": "boolean"
+        },
+        "replyRequested": {
+          "type": "boolean"
+        },
+        "type": {
+          "enum": [
+            "turnEnded"
+          ],
+          "title": "TurnEndedv2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "discarded",
+        "replyRequested",
+        "type"
+      ],
+      "title": "TurnEndedv2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "A reply was cancelled.",
+      "properties": {
+        "replyId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "enum": [
+            "replyCancelled"
+          ],
+          "title": "ReplyCancelledv2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "ReplyCancelledv2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "A reply finished; a tool call's continuation follows when it awaits a tool result.",
+      "properties": {
+        "awaitsToolResult": {
+          "type": "boolean"
+        },
+        "replyId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "enum": [
+            "replyDone"
+          ],
+          "title": "ReplyDonev2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "awaitsToolResult",
+        "type"
+      ],
+      "title": "ReplyDonev2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "An item joined the voice provider's conversation.",
+      "properties": {
+        "itemId": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/RealtimeItemKind"
+        },
+        "type": {
+          "enum": [
+            "itemAdded"
+          ],
+          "title": "ItemAddedv2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "itemId",
+        "kind",
+        "type"
+      ],
+      "title": "ItemAddedv2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "Voice called a tool.",
+      "properties": {
+        "callId": {
+          "type": "string"
+        },
+        "itemId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "toolCall"
+          ],
+          "title": "ToolCallv2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "callId",
+        "itemId",
+        "name",
+        "type"
+      ],
+      "title": "ToolCallv2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "The session failed, or the provider ended it for idleness (kind `idle`).",
+      "properties": {
+        "kind": {
+          "$ref": "#/definitions/ThreadVoiceErrorKind"
+        },
+        "message": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "error"
+          ],
+          "title": "Errorv2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "message",
+        "type"
+      ],
+      "title": "Errorv2::ThreadVoiceEventNotification",
+      "type": "object"
+    },
+    {
+      "description": "The session closed.",
+      "properties": {
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "enum": [
+            "close"
+          ],
+          "title": "Closev2::ThreadVoiceEventNotificationType",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Closev2::ThreadVoiceEventNotification",
+      "type": "object"
+    }
+  ],
+  "properties": {
+    "threadId": {
+      "type": "string"
+    },
+    "voiceSessionId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "threadId"
+  ],
+  "title": "ThreadVoiceEventNotification",
+  "type": "object"
+}

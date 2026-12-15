@@ -1,0 +1,113 @@
+/* =============================================
+   USAGE DIALOG
+   ============================================= */
+.jt-modal.jt-modal--usage {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+}
+
+.usage-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.usage-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+}
+
+.usage-stats--wide {
+  grid-template-columns: 1fr;
+}
+
+.usage-stat {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.usage-stat dt {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.usage-stat dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-table th {
+  color: var(--dim);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-align: right;
+  padding: 4px 0 4px var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.usage-table tr + tr td {
+  border-top: 1px solid var(--border-soft);
+}
+
+.usage-table td {
+  text-align: right;
+  padding: 4px 0 4px var(--space-2);
+}
+
+.usage-table th:first-child,
+.usage-table td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.usage-name {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.usage-weekdays {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.usage-weekday {
+  display: grid;
+  grid-template-columns: 32px 1fr 40px;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-weekday > span:last-child {
+  text-align: right;
+}
+
+.usage-bar {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--border-soft);
+  overflow: hidden;
+}
+
+.usage-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}

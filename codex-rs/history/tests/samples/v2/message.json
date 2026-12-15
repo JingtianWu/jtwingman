@@ -1,0 +1,43 @@
+{
+  "id": "msg_1",
+  "origin": {
+    "runtime": "reasoning",
+    "provider": "openai",
+    "api": "openai-responses",
+    "model": "gpt-6-astra"
+  },
+  "metadata": {
+    "turn_id": "turn_1",
+    "create_time": 1760000000.25,
+    "content_item_kinds": [
+      "text"
+    ]
+  },
+  "harness": {
+    "client_authored": true,
+    "fallback_token_limit_override": 4000,
+    "harness_authored_configuration": true,
+    "compaction_model_hash": "hash",
+    "user_input_order": 7,
+    "inherited_user_message": true
+  },
+  "body": {
+    "type": "message",
+    "role": "user",
+    "content": [
+      {
+        "type": "text",
+        "text": "look at this"
+      },
+      {
+        "type": "image",
+        "url": "data:image/png;base64,aGk=",
+        "detail": "high"
+      },
+      {
+        "type": "audio",
+        "url": "data:audio/wav;base64,aGk="
+      }
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+.chat-reply-context-menu {
+  position: fixed;
+  z-index: 9999;
+  padding: var(--menu-padding);
+  border: 1px solid var(--overlay-border);
+  border-radius: var(--menu-radius);
+  background: var(--overlay-fill);
+  box-shadow: var(--overlay-shadow);
+  min-width: 160px;
+  animation: menu-in 140ms var(--ease-out);
+  outline: none;
+}
+
+.chat-reply-context-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--text);
+  font-size: 13.5px;
+  min-height: var(--menu-item-height);
+  border-radius: var(--menu-item-radius);
+  text-align: left;
+}
+
+.chat-reply-context-menu button:hover,
+.chat-reply-context-menu button:focus-visible {
+  border-color: var(--border-faint);
+  background: var(--surface-raised);
+  outline: none;
+}
+
+.chat-group:hover .chat-group-footer-actions button:disabled,
+.chat-reply-context-menu button:disabled,
+.chat-comment-preview__actions button:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.chat-confirm-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.chat-confirm-popover {
+  position: fixed;
+  background: var(--overlay-fill);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 12px;
+  min-width: 200px;
+  max-width: calc(100vw - 48px);
+  box-shadow: var(--overlay-shadow);
+  /* Above the still-connected .chat-reply-context-menu (9999). */
+  z-index: 10000;
+  animation: scale-in 0.15s ease-out;
+  transform-origin: top right;
+}
+
+.chat-confirm-popover__text {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.chat-confirm-popover__remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-bottom: 10px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.chat-confirm-popover__check {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+}
+
+.chat-confirm-popover__actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.chat-confirm-popover__cancel,
+.chat-confirm-popover__yes {
+  min-height: 28px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background 120ms ease-out;
+}
+
+.chat-confirm-popover__cancel {
+  background: var(--surface-raised);
+  color: var(--muted);
+}
+
+.chat-confirm-popover__cancel:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.chat-confirm-popover__yes {
+  background: var(--danger-fill);
+  color: var(--danger);
+}
+
+.chat-confirm-popover__yes:hover {
+  background: var(--danger-fill-hover);
+}
+
+.chat-reply-context-menu,
+.chat-confirm-popover {
+  --menu-padding: 8px;
+  --menu-radius: var(--radius-xl);
+  --menu-item-height: 34px;
+  --menu-item-radius: var(--radius-md);
+  --overlay-border: var(--border);
+  overflow: auto;
+}
+.chat-reply-context-menu > span {
+  display: block;
+}
+.chat-reply-context-menu button {
+  font-family: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+}
+.chat-reply-context-menu button [data-shortcut-hint] {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

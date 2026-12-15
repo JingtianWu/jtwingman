@@ -1,0 +1,41 @@
+load("//:defs.bzl", "codex_rust_crate")
+
+codex_rust_crate(
+    name = "core",
+    compile_data = glob(["assets/**"]),
+    crate_name = "codex_core",
+    extra_binaries = [
+        "//codex-rs/code-mode-host:codex-code-mode-host",
+        "//codex-rs/rmcp-client:test_stdio_server",
+        "//codex-rs/rmcp-client:test_streamable_http_server",
+        "//codex-rs/app-server:codex-app-server",
+    ],
+    integration_compile_data_extra = glob(["assets/**"]),
+    integration_test_timeout = "long",
+    rustc_env = {
+        # Keep manifest-root path lookups inside the Bazel execroot for code
+        # that relies on env!("CARGO_MANIFEST_DIR").
+        "CARGO_MANIFEST_DIR": "codex-rs/core",
+    },
+    test_data_extra = [
+        "config.schema.json",
+        "//codex-rs/utils/pdf:tests/fixtures/invoice.pdf",
+        "//codex-rs/utils/pdf:tests/fixtures/long.pdf",
+        "//codex-rs/utils/pdf:tests/fixtures/mixed.pdf",
+        "//codex-rs/utils/pdf:tests/fixtures/scanned.pdf",
+        "//codex-rs/attachments:workbook_fixtures",
+    ] + glob([
+        "src/**/snapshots/**",
+        "tests/fixtures/**",
+    ]),
+    test_shard_counts = {
+        "core-all-test": 16,
+        "core-unit-tests": 8,
+    },
+    test_tags = ["no-sandbox"],
+    test_threads = select({
+        "@platforms//os:macos": 1,
+        "//conditions:default": 0,
+    }),
+    unit_test_timeout = "long",
+)

@@ -1,0 +1,10 @@
+{
+  "playabilityStatus": {
+    "status": "OK"
+  },
+  "videoDetails": {
+    "videoId": "madeupvideo",
+    "title": "A made-up video without captions",
+    "lengthSeconds": "288"
+  }
+}

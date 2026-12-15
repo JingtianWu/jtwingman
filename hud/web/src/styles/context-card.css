@@ -1,0 +1,143 @@
+/* =============================================
+   DAILY CONTEXT
+   ============================================= */
+jt-context-card {
+  display: block;
+  flex: none;
+  pointer-events: none;
+}
+
+.context-card {
+  height: var(--upper-panel-height);
+}
+
+/* These boxes reach past the card's narrower upper part, where the desktop is: the drawn shape
+   takes the pointer for them, and the reminder for its full name. */
+.context-card > :is(.panel-head, .context-day) {
+  pointer-events: none;
+}
+
+.context-line--reminder {
+  pointer-events: auto;
+}
+
+.context-day {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.context-date {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  width: 149px;
+  margin: 4px 0;
+  border-right: 1px solid var(--border);
+  font-size: 18px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.context-date__month {
+  color: var(--gold-hot);
+  letter-spacing: 2.15px;
+  white-space: nowrap;
+}
+
+.context-date__day {
+  margin-left: -4px;
+  color: var(--gold-hot);
+  font-size: 78px;
+  font-weight: 700;
+  line-height: 84px;
+  letter-spacing: -1px;
+  text-shadow: 0 0 22px var(--glow-soft);
+}
+
+.context-date__weekday {
+  color: var(--muted);
+  letter-spacing: 1.6px;
+  white-space: nowrap;
+}
+
+.context-now {
+  flex: 1;
+  min-width: 0;
+  padding-left: 26px;
+}
+
+.context-time {
+  width: 148px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+  color: var(--gold-hot);
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  line-height: 40px;
+  letter-spacing: 1.4px;
+  white-space: nowrap;
+}
+
+.context-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 27px;
+  /* Clear of the mailbox tile. */
+  margin-right: 42px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.context-line > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--gold);
+}
+
+.context-line__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.context-line__when {
+  flex: none;
+  margin-left: -4px;
+}
+
+.hud-panel > .context-mailbox {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+
+.hud-tile.context-mailbox[aria-expanded="true"] {
+  border-color: var(--gold-hot);
+}
+
+.context-mailbox__count {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--gold-hot);
+  box-shadow: 0 0 8px var(--glow);
+  color: var(--accent-foreground);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 19px;
+  text-align: center;
+}

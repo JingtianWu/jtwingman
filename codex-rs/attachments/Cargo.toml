@@ -1,0 +1,36 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "codex-attachments"
+version.workspace = true
+
+[lib]
+doctest = false
+name = "codex_attachments"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+calamine = { workspace = true }
+cfb = { workspace = true }
+codex-protocol = { workspace = true }
+codex-utils-pdf = { workspace = true }
+encoding_rs = { workspace = true }
+futures = { workspace = true, features = ["std"] }
+infer = { workspace = true }
+quick-xml = { workspace = true }
+rand = { workspace = true }
+regex = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["fs", "process", "rt", "time"] }
+tracing = { workspace = true }
+uuid = { workspace = true, features = ["v7"] }
+zip = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

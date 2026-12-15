@@ -1,0 +1,210 @@
+/* =============================================
+   MAILBOX, beside the left panel
+   ============================================= */
+jt-mailbox {
+  display: contents;
+}
+
+/* Drawn over the middle of the display, so it takes the pointer there; it leaves the bottom centre
+   to JT's captions. */
+.hud-panel.mailbox {
+  position: fixed;
+  z-index: 5;
+  top: var(--gap);
+  left: calc(var(--gap) + var(--panel-width) + 16px);
+  /* Between the two sides where there is room, and over the right one where there is not. */
+  width: clamp(350px, calc(100vw - 2 * (var(--gap) + var(--panel-width) + 16px)), 470px);
+  height: min(600px, calc(100vh - 2 * var(--gap)));
+  outline: none;
+}
+
+.mailbox__filters {
+  display: flex;
+  flex: none;
+  gap: 7px;
+  margin: 13px 0 5px;
+}
+
+.mailbox__list {
+  flex: 1 1 0;
+  min-height: 0;
+  /* The scroller sits in the panel's margin, so the rows keep the panel's full width. */
+  margin: 0 -12px 0 0;
+  padding: 0 6px 0 0;
+  overflow-y: scroll;
+  list-style: none;
+}
+
+.mailbox__empty {
+  display: grid;
+  flex: 1 1 0;
+  place-items: center;
+  color: var(--dim);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.inbox-off {
+  flex: none;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.mailbox__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  min-height: 41px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.mailbox__said {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* An item takes its kind's colour while it is new. */
+.notice {
+  --notice-color: var(--gold);
+
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  column-gap: 10px;
+  margin-top: 8px;
+  padding: 10px 10px 10px 12px;
+}
+
+.notice--ask {
+  --notice-color: var(--danger-line);
+}
+
+.notice--done {
+  --notice-color: var(--ok);
+}
+
+.notice--new {
+  border-color: color-mix(in srgb, var(--notice-color) 78%, transparent);
+  background: color-mix(in srgb, var(--notice-color) 5%, var(--surface));
+}
+
+.notice--new:hover {
+  border-color: var(--notice-color);
+  background: color-mix(in srgb, var(--notice-color) 12%, var(--surface));
+}
+
+.notice__icon {
+  margin-top: 2px;
+  color: var(--notice-color);
+}
+
+.notice__icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.notice__open {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: start;
+  cursor: var(--cursor-action);
+}
+
+.notice__title {
+  font-size: 14.5px;
+}
+
+.notice--new .notice__title {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.notice__body {
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.notice:not(.notice--open) :is(.notice__title, .notice__body) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notice--open :is(.notice__title, .notice__body) {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.notice--open .notice__body {
+  color: var(--muted);
+}
+
+/* The time, which gives way to what can be done with the item. */
+.notice__aside {
+  display: grid;
+  min-width: 60px;
+  height: 24px;
+  justify-items: end;
+}
+
+.notice__aside > * {
+  grid-area: 1 / 1;
+}
+
+.notice__aside time {
+  color: var(--dim);
+  font-size: 11px;
+  line-height: 21px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.notice__actions {
+  display: flex;
+  margin-top: -3px;
+  opacity: 0;
+}
+
+.notice:is(:hover, :focus-within, :has(.notice__snooze[aria-expanded="true"])) .notice__actions {
+  opacity: 1;
+}
+
+.notice:is(:hover, :focus-within, :has(.notice__snooze[aria-expanded="true"])) time:has(+ .notice__actions) {
+  visibility: hidden;
+}
+
+.notice__more {
+  grid-column: 2 / 4;
+}
+
+.notice__more .approval__actions {
+  margin-top: 9px;
+}
+
+.notice__review {
+  border-color: color-mix(in srgb, var(--ok) 72%, transparent);
+  background: var(--ok-fill);
+  color: var(--ok);
+}
+
+.notice__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}

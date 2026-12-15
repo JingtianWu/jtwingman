@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "JT.app names itself, and the desktop driver it runs, once attached. The backend knows JT.app and reaches the driver while this connection is open, and forgets both when it closes.",
+  "properties": {
+    "bundleId": {
+      "description": "JT.app's bundle id, which no `computer_use` task ever acts on.",
+      "type": "string"
+    },
+    "helperSocket": {
+      "description": "The absolute path of the Unix socket JT.app's desktop helper (`jt-desktop`) listens on; none while JT.app runs no helper.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pid": {
+      "description": "JT.app's process, whose windows no task acts on and a look leaves out.",
+      "format": "uint32",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "socket": {
+      "description": "The absolute path of the Unix socket the driver's daemon listens on; none while JT.app runs no driver.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "bundleId",
+    "pid"
+  ],
+  "title": "DesktopDriverAttachParams",
+  "type": "object"
+}

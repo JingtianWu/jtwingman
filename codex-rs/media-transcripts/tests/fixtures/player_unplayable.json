@@ -1,0 +1,27 @@
+{
+  "playabilityStatus": {
+    "status": "CUSTOM",
+    "reason": "Custom Reason",
+    "errorScreen": {
+      "playerErrorMessageRenderer": {
+        "reason": {
+          "runs": [
+            {
+              "text": "Custom Reason"
+            }
+          ]
+        },
+        "subreason": {
+          "runs": [
+            {
+              "text": "Sub Reason 1"
+            },
+            {
+              "text": "Sub Reason 2"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

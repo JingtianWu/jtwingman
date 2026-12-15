@@ -1,0 +1,100 @@
+use std::sync::Arc;
+use std::sync::OnceLock;
+
+use super::trim_function_call_history_to_fit_context_window;
+use crate::Prompt;
+use crate::client::CompactConversationRequestSettings;
+use crate::responses_metadata::CompactionTurnMetadata;
+use crate::session::session::Session;
+use crate::session::step_context::StepContext;
+use codex_protocol::auth::AuthMode;
+use codex_protocol::error::Result as CodexResult;
+use codex_protocol::models::ResponseItem;
+use codex_rollout_trace::CompactionTraceContext;
+use tracing::info;
+
+pub(super) struct RemoteCompactAttempt {
+    pub(super) new_history: Vec<ResponseItem>,
+    pub(super) trace_input_history: Option<Vec<ResponseItem>>,
+}
+
+pub(super) async fn run_remote_compact_attempt(
+    sess: &Arc<Session>,
+    step_context: &Arc<StepContext>,
+    turn_state: Option<Arc<OnceLock<String>>>,
+    compaction_trace: &CompactionTraceContext,
+    compaction_metadata: CompactionTurnMetadata,
+) -> CodexResult<RemoteCompactAttempt> {
+    let turn_context = &step_context.turn;
+    let mut history = sess.clone_history().await;
+    let base_instructions = sess.get_prompt_base_instructions().await;
+    let (rewritten_outputs, _) = trim_function_call_history_to_fit_context_window(
+        &mut history,
+        turn_context.as_ref(),
+        &base_instructions,
+    );
+    if rewritten_outputs > 0 {
+        info!(
+            turn_id = %turn_context.sub_id,
+            rewritten_outputs,
+            "rewrote history outputs before remote compaction"
+        );
+    }
+    let trace_input_history = compaction_trace.is_enabled().then(|| {
+        crate::history_entries::to_envelopes(history.entries())
+            .into_iter()
+            .map(|envelope| envelope.item)
+            .collect()
+    });
+    let prompt_input = history.for_prompt(
+        &turn_context.model_info().input_modalities,
+        &crate::history_entries::turn_origin(turn_context),
+    );
+    let tool_router = &step_context.tool_router;
+    let prompt = Prompt {
+        input: prompt_input,
+        tools: tool_router.model_visible_specs(),
+        parallel_tool_calls: true,
+        tool_choice: crate::client_common::PromptToolChoice::Auto,
+        base_instructions,
+        output_schema: None,
+        output_schema_strict: true,
+        max_output_tokens: None,
+        required_stop_reason: None,
+        executed_tool_calls: None,
+        compact: false,
+    };
+    let responses_metadata = sess
+        .compaction_responses_metadata(turn_context.as_ref(), compaction_metadata)
+        .await;
+    let new_history = sess
+        .services
+        .model_client
+        .compact_conversation_history(
+            &prompt,
+            turn_context.model_info(),
+            turn_state,
+            CompactConversationRequestSettings {
+                effort: turn_context.reasoning_effort().cloned(),
+                summary: turn_context.reasoning_summary(),
+                service_tier: if turn_context
+                    .provider
+                    .auth()
+                    .await
+                    .is_some_and(|auth| auth.auth_mode() == AuthMode::ApiKey)
+                {
+                    None
+                } else {
+                    step_context.settings.service_tier.clone()
+                },
+            },
+            &turn_context.session_telemetry,
+            compaction_trace,
+            &responses_metadata,
+        )
+        .await?;
+    Ok(RemoteCompactAttempt {
+        new_history,
+        trace_input_history,
+    })
+}

@@ -1,0 +1,124 @@
+{
+  "playabilityStatus": {
+    "status": "OK",
+    "playableInEmbed": true
+  },
+  "captions": {
+    "playerCaptionsTracklistRenderer": {
+      "captionTracks": [
+        {
+          "baseUrl": "https://www.youtube.com/api/timedtext?v=madeupvideo&caps=asr&exp=xpe&key=yt8&lang=zh&fmt=srv3",
+          "name": {
+            "runs": [
+              {
+                "text": "Chinese"
+              }
+            ]
+          },
+          "vssId": ".zh",
+          "languageCode": "zh",
+          "isTranslatable": true,
+          "trackName": ""
+        },
+        {
+          "baseUrl": "https://www.youtube.com/api/timedtext?v=madeupvideo&caps=asr&exp=xpe&key=yt8&lang=cs&fmt=srv3",
+          "name": {
+            "runs": [
+              {
+                "text": "Czech"
+              }
+            ]
+          },
+          "vssId": ".cs",
+          "languageCode": "cs",
+          "isTranslatable": true,
+          "trackName": ""
+        },
+        {
+          "baseUrl": "https://www.youtube.com/api/timedtext?v=madeupvideo&caps=asr&exp=xpe&key=yt8&lang=en&fmt=srv3",
+          "name": {
+            "runs": [
+              {
+                "text": "English"
+              }
+            ]
+          },
+          "vssId": ".en",
+          "languageCode": "en",
+          "isTranslatable": true,
+          "trackName": ""
+        },
+        {
+          "baseUrl": "https://www.youtube.com/api/timedtext?v=madeupvideo&caps=asr&exp=xpe&key=yt8&kind=asr&lang=en&fmt=srv3",
+          "name": {
+            "runs": [
+              {
+                "text": "English (auto-generated)"
+              }
+            ]
+          },
+          "vssId": "a.en",
+          "languageCode": "en",
+          "isTranslatable": true,
+          "trackName": "",
+          "kind": "asr"
+        },
+        {
+          "baseUrl": "https://www.youtube.com/api/timedtext?v=madeupvideo&caps=asr&exp=xpe&key=yt8&lang=de&fmt=srv3",
+          "name": {
+            "runs": [
+              {
+                "text": "German"
+              }
+            ]
+          },
+          "vssId": ".de",
+          "languageCode": "de",
+          "isTranslatable": true,
+          "trackName": ""
+        },
+        {
+          "baseUrl": "https://www.youtube.com/api/timedtext?v=madeupvideo&caps=asr&exp=xpe&key=yt8&lang=ja&fmt=srv3",
+          "name": {
+            "runs": [
+              {
+                "text": "Japanese"
+              }
+            ]
+          },
+          "vssId": ".ja",
+          "languageCode": "ja",
+          "isTranslatable": true,
+          "trackName": ""
+        }
+      ],
+      "translationLanguages": [
+        {
+          "languageCode": "en",
+          "languageName": {
+            "runs": [
+              {
+                "text": "English"
+              }
+            ]
+          }
+        },
+        {
+          "languageCode": "de",
+          "languageName": {
+            "runs": [
+              {
+                "text": "German"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "videoDetails": {
+    "videoId": "madeupvideo",
+    "title": "Example Tablet Review - It’s Small",
+    "lengthSeconds": "316"
+  }
+}

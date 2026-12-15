@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "ids": {
+      "description": "The notices to dismiss, at most 100, each named once. Waiting work not yet answered or withdrawn is not dismissed.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "ids"
+  ],
+  "title": "NoticeDismissParams",
+  "type": "object"
+}

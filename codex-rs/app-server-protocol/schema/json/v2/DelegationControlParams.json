@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "DelegationControlAction": {
+      "description": "What the user asks of their background work.",
+      "oneOf": [
+        {
+          "description": "From starting, running or waiting; on other work it changes nothing.",
+          "enum": [
+            "pause"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "From paused or interrupted.",
+          "enum": [
+            "resume"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "From any work that has not ended.",
+          "enum": [
+            "stop"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "From failed or interrupted.",
+          "enum": [
+            "retry"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Take control of what one of JT's background agents acts on, from starting, running, waiting or paused: the agent pauses before its next action, and its window comes forward. A second take changes nothing.",
+          "enum": [
+            "take"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Hand control back, only while the user has it: the agent looks again before it acts.",
+          "enum": [
+            "release"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "DelegationStatus": {
+      "oneOf": [
+        {
+          "enum": [
+            "starting"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A turn is running.",
+          "enum": [
+            "running"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A turn waits for the user's answer.",
+          "enum": [
+            "waiting"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The user paused it; it waits for them to resume it.",
+          "enum": [
+            "paused"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "JT stopped while it worked; it waits for the user to resume or retry it, and never runs again by itself.",
+          "enum": [
+            "interrupted"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "No turn is running; more can be sent.",
+          "enum": [
+            "idle"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The user stopped it.",
+          "enum": [
+            "stopped"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The executor failed or exited.",
+          "enum": [
+            "failed"
+          ],
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "properties": {
+    "action": {
+      "$ref": "#/definitions/DelegationControlAction"
+    },
+    "expectedStatus": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/DelegationStatus"
+        }
+      ],
+      "description": "The work's status as the user saw it; the control is refused if it has changed since."
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "action",
+    "expectedStatus",
+    "id"
+  ],
+  "title": "DelegationControlParams",
+  "type": "object"
+}

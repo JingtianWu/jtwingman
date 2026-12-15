@@ -1,0 +1,20 @@
+[package]
+name = "codex-voice-test-support"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "lib.rs"
+test = false
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+async-channel = { workspace = true }
+codex-history = { workspace = true }
+codex-protocol = { workspace = true }
+codex-voice = { workspace = true }
+tokio = { workspace = true, features = ["time"] }

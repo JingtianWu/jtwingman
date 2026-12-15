@@ -1,0 +1,7 @@
+load("//:defs.bzl", "codex_rust_crate")
+
+codex_rust_crate(
+    name = "usage",
+    compile_data = ["data/models-dev-snapshot.json"],
+    crate_name = "codex_usage",
+)

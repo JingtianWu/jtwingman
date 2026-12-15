@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in JTWingman doesn't work
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the existing issues first. If yours is already there, add a 👍 to it instead.
+
+        Remove API keys, personal details and private conversation text before you post. Issues are public.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include the full text of any error.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      description: Say whether you talked or typed, and what you asked JT.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: version
+    attributes:
+      label: macOS version and Mac
+      placeholder: macOS 26.1, Apple Silicon
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: JTWingman commit
+      description: The output of `git rev-parse --short HEAD` in the folder you built from.
+  - type: input
+    id: models
+    attributes:
+      label: Voice and reasoning models
+      description: The ones chosen in Settings, if they matter here.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: JT's log is at `~/Library/Logs/JT/JT.log`. It can hold private text, so paste only the lines that matter.

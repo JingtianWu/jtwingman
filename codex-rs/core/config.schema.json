@@ -1,0 +1,2811 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "AbsolutePathBuf": {
+      "description": "A path that is guaranteed to be absolute and normalized (though it is not guaranteed to be canonicalized or exist on the filesystem).\n\nIMPORTANT: When deserializing an `AbsolutePathBuf`, a base path must be set using [AbsolutePathBufGuard::new]. If no base path is set, the deserialization will fail unless the path being deserialized is already absolute.",
+      "type": "string"
+    },
+    "AgentsToml": {
+      "additionalProperties": false,
+      "properties": {
+        "interrupt_message": {
+          "description": "Whether to record a model-visible message when an agent turn is interrupted. Defaults to true.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "AllowedShortcut": {
+      "additionalProperties": false,
+      "description": "A shortcut the user allowed. A shortcut renamed, or another one given its name, needs allowing again.",
+      "properties": {
+        "identifier": {
+          "description": "The shortcut's identifier, as `shortcuts list --show-identifiers` shows it.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The shortcut's name in the Shortcuts app.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "identifier",
+        "name"
+      ],
+      "type": "object"
+    },
+    "AppToolApproval": {
+      "enum": [
+        "auto",
+        "prompt",
+        "writes",
+        "approve"
+      ],
+      "type": "string"
+    },
+    "ApprovalsReviewer": {
+      "description": "Who reviews approval requests, such as sandbox escapes, blocked network access and MCP approval prompts. `auto_review` has a reviewer sub-session gather the relevant context and apply a risk-based framework before approving or denying the request.",
+      "enum": [
+        "user",
+        "auto_review"
+      ],
+      "type": "string"
+    },
+    "AskForApproval": {
+      "description": "Determines the conditions under which the user is consulted to approve running the command proposed by Codex.",
+      "oneOf": [
+        {
+          "description": "The model decides when to ask the user for approval.",
+          "enum": [
+            "on-request"
+          ],
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Fine-grained controls for individual approval flows.\n\nWhen a field is `true`, commands in that category are allowed. When it is `false`, those requests are automatically rejected instead of shown to the user.",
+          "properties": {
+            "granular": {
+              "$ref": "#/definitions/GranularApprovalConfig"
+            }
+          },
+          "required": [
+            "granular"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Never ask the user to approve commands. Failures are immediately returned to the model, and never escalated to the user for approval.",
+          "enum": [
+            "never"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "AutoCompactTokenLimitScope": {
+      "description": "Selects which part of the active context is charged against `model_auto_compact_token_limit`.",
+      "oneOf": [
+        {
+          "description": "Count the full active context against the limit.",
+          "enum": [
+            "total"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Count sampled output and later growth after the carried window prefix.",
+          "enum": [
+            "body_after_prefix"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "BundledSkillsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "CodeModeConfigToml": {
+      "additionalProperties": false,
+      "properties": {
+        "default_exec_yield_time_ms": {
+          "description": "Default yield timeout for code-mode exec calls, in milliseconds.",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "direct_only_tool_namespaces": {
+          "description": "Exact tool namespaces to expose only as direct model tools. These tools bypass deferral, remain top-level in code-mode-only sessions, and are omitted from the nested code-mode tool surface.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "excluded_tool_namespaces": {
+          "description": "Exact tool namespaces to omit from the code-mode nested tool surface.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigProfile": {
+      "additionalProperties": false,
+      "description": "Collection of common configuration options that a user can define as a unit in `config.toml`.",
+      "properties": {
+        "approval_policy": {
+          "$ref": "#/definitions/AskForApproval"
+        },
+        "approvals_reviewer": {
+          "$ref": "#/definitions/ApprovalsReviewer"
+        },
+        "experimental_compact_prompt_file": {
+          "$ref": "#/definitions/AbsolutePathBuf"
+        },
+        "experimental_use_unified_exec_tool": {
+          "type": "boolean"
+        },
+        "features": {
+          "additionalProperties": false,
+          "default": null,
+          "description": "Optional feature toggles scoped to this profile.",
+          "properties": {
+            "apply_patch_preserve_line_endings": {
+              "type": "boolean"
+            },
+            "apply_patch_streaming_events": {
+              "type": "boolean"
+            },
+            "auth_elicitation": {
+              "type": "boolean"
+            },
+            "background_paginated_rollout_migration": {
+              "type": "boolean"
+            },
+            "code_mode": {
+              "$ref": "#/definitions/CodeModeConfigToml"
+            },
+            "code_mode_host": {
+              "type": "boolean"
+            },
+            "code_mode_interrupt": {
+              "type": "boolean"
+            },
+            "code_mode_prewarm": {
+              "type": "boolean"
+            },
+            "compaction_image_budget": {
+              "type": "boolean"
+            },
+            "concurrent_reasoning_summaries": {
+              "type": "boolean"
+            },
+            "content_item_kinds": {
+              "type": "boolean"
+            },
+            "current_time_reminder": {
+              "$ref": "#/definitions/FeatureToml_for_CurrentTimeReminderConfigToml"
+            },
+            "cwd_relative_turn_diffs": {
+              "type": "boolean"
+            },
+            "default_mode_request_user_input": {
+              "type": "boolean"
+            },
+            "deferred_tool_world_state": {
+              "type": "boolean"
+            },
+            "exec_permission_approvals": {
+              "type": "boolean"
+            },
+            "executed_tool_call_metadata": {
+              "type": "boolean"
+            },
+            "executor_capability_discovery": {
+              "type": "boolean"
+            },
+            "experimental_use_unified_exec_tool": {
+              "type": "boolean"
+            },
+            "fast_mode": {
+              "type": "boolean"
+            },
+            "full_tool_set": {
+              "type": "boolean"
+            },
+            "image_resize_notice": {
+              "type": "boolean"
+            },
+            "local_thread_store_compression": {
+              "type": "boolean"
+            },
+            "mcp_2026_07_28": {
+              "type": "boolean"
+            },
+            "mcp_oauth_refresh_coordination": {
+              "type": "boolean"
+            },
+            "memories": {
+              "type": "boolean"
+            },
+            "memory_tool": {
+              "type": "boolean"
+            },
+            "network_proxy": {
+              "$ref": "#/definitions/FeatureToml_for_NetworkProxyConfigToml"
+            },
+            "non_prefixed_mcp_tool_names": {
+              "$ref": "#/definitions/FeatureToml_for_NonPrefixedMcpToolNamesConfigToml"
+            },
+            "omit_app_server_notification_media": {
+              "type": "boolean"
+            },
+            "personality": {
+              "type": "boolean"
+            },
+            "plugins": {
+              "type": "boolean"
+            },
+            "powershell_shell_version": {
+              "type": "boolean"
+            },
+            "reasoning_effort_override": {
+              "type": "boolean"
+            },
+            "remote_compaction_v2": {
+              "type": "boolean"
+            },
+            "request_permissions": {
+              "type": "boolean"
+            },
+            "request_permissions_tool": {
+              "type": "boolean"
+            },
+            "respect_system_proxy": {
+              "type": "boolean"
+            },
+            "retain_client_developer_messages": {
+              "type": "boolean"
+            },
+            "rollout_budget": {
+              "$ref": "#/definitions/FeatureToml_for_RolloutBudgetConfigToml"
+            },
+            "runtime_metrics": {
+              "type": "boolean"
+            },
+            "secret_auth_storage": {
+              "type": "boolean"
+            },
+            "shell_snapshot": {
+              "type": "boolean"
+            },
+            "shell_snapshot_v2": {
+              "type": "boolean"
+            },
+            "shell_tool": {
+              "type": "boolean"
+            },
+            "skip_host_skill_discovery": {
+              "type": "boolean"
+            },
+            "standalone_web_search": {
+              "type": "boolean"
+            },
+            "step_model_switching": {
+              "type": "boolean"
+            },
+            "token_budget": {
+              "$ref": "#/definitions/FeatureToml_for_TokenBudgetConfigToml"
+            },
+            "tool_registry": {
+              "$ref": "#/definitions/ToolRegistryConfigToml"
+            },
+            "unbounded_connection_retries": {
+              "type": "boolean"
+            },
+            "unified_exec": {
+              "type": "boolean"
+            },
+            "unified_exec_tty": {
+              "type": "boolean"
+            },
+            "unified_image_budget": {
+              "type": "boolean"
+            },
+            "view_image": {
+              "type": "boolean"
+            },
+            "web_search": {
+              "type": "boolean"
+            },
+            "web_search_cached": {
+              "type": "boolean"
+            },
+            "web_search_request": {
+              "type": "boolean"
+            },
+            "write_stdin_approval": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "include_environment_context": {
+          "type": "boolean"
+        },
+        "include_permissions_instructions": {
+          "type": "boolean"
+        },
+        "model": {
+          "type": "string"
+        },
+        "model_catalog_json": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/AbsolutePathBuf"
+            }
+          ],
+          "description": "Optional path to a JSON model catalog (applied on startup only)."
+        },
+        "model_instructions_file": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/AbsolutePathBuf"
+            }
+          ],
+          "description": "Optional path to a file containing model instructions."
+        },
+        "model_provider": {
+          "description": "The key in the `model_providers` map identifying the [`ModelProviderInfo`] to use.",
+          "type": "string"
+        },
+        "model_reasoning_effort": {
+          "$ref": "#/definitions/ReasoningEffort"
+        },
+        "model_reasoning_summary": {
+          "$ref": "#/definitions/ReasoningSummary"
+        },
+        "model_verbosity": {
+          "$ref": "#/definitions/Verbosity"
+        },
+        "oss_provider": {
+          "type": "string"
+        },
+        "personality": {
+          "$ref": "#/definitions/Personality"
+        },
+        "sandbox_mode": {
+          "$ref": "#/definitions/SandboxMode"
+        },
+        "service_tier": {
+          "description": "Optional explicit service tier request id for new turns (for example `default`, `priority`, or `flex`; legacy `fast` also works).",
+          "type": "string"
+        },
+        "tools": {
+          "$ref": "#/definitions/ToolsToml"
+        },
+        "web_search": {
+          "$ref": "#/definitions/WebSearchMode"
+        }
+      },
+      "type": "object"
+    },
+    "CurrentTimeReminderConfigToml": {
+      "additionalProperties": false,
+      "properties": {
+        "clock_source": {
+          "$ref": "#/definitions/CurrentTimeSource"
+        },
+        "delivery_mode": {
+          "$ref": "#/definitions/CurrentTimeReminderDeliveryMode"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "reminder_interval_seconds": {
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "CurrentTimeReminderDeliveryMode": {
+      "description": "Which inference boundaries may receive current-time reminders.",
+      "oneOf": [
+        {
+          "description": "Allow a reminder before any inference request once the interval is due.",
+          "enum": [
+            "any_inference"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Allow reminders after user input or tool output; new context windows still force one.",
+          "enum": [
+            "after_user_or_tool_output"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "CurrentTimeSource": {
+      "enum": [
+        "system",
+        "external"
+      ],
+      "type": "string"
+    },
+    "ExperimentalRequestUserInput": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "FeatureToml_for_CurrentTimeReminderConfigToml": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/CurrentTimeReminderConfigToml"
+        }
+      ]
+    },
+    "FeatureToml_for_NetworkProxyConfigToml": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/NetworkProxyConfigToml"
+        }
+      ]
+    },
+    "FeatureToml_for_NonPrefixedMcpToolNamesConfigToml": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/NonPrefixedMcpToolNamesConfigToml"
+        }
+      ]
+    },
+    "FeatureToml_for_RolloutBudgetConfigToml": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/RolloutBudgetConfigToml"
+        }
+      ]
+    },
+    "FeatureToml_for_TokenBudgetConfigToml": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/TokenBudgetConfigToml"
+        }
+      ]
+    },
+    "FileSystemAccessMode": {
+      "description": "Access mode for a filesystem entry.\n\nWhen two equally specific entries target the same path, we compare these by conflict precedence rather than by capability breadth: `deny` beats `write`, and `write` beats `read`.",
+      "oneOf": [
+        {
+          "enum": [
+            "read",
+            "write"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "`none` is a legacy input alias retained temporarily for compatibility.",
+          "enum": [
+            "deny"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "FilesystemPermissionToml": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/FileSystemAccessMode"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/definitions/FileSystemAccessMode"
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "FilesystemPermissionsToml": {
+      "properties": {
+        "glob_scan_max_depth": {
+          "description": "Optional maximum depth for expanding unreadable glob patterns on platforms that snapshot glob matches before sandbox startup.",
+          "format": "uint",
+          "minimum": 1.0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "GranularApprovalConfig": {
+      "properties": {
+        "mcp_elicitations": {
+          "description": "Whether to allow MCP elicitation prompts.",
+          "type": "boolean"
+        },
+        "request_permissions": {
+          "default": false,
+          "description": "Whether to allow prompts triggered by the `request_permissions` tool.",
+          "type": "boolean"
+        },
+        "rules": {
+          "description": "Whether to allow prompts triggered by execpolicy `prompt` rules.",
+          "type": "boolean"
+        },
+        "sandbox_approval": {
+          "description": "Whether to allow shell command approval requests, including inline `with_additional_permissions` and `require_escalated` requests.",
+          "type": "boolean"
+        },
+        "skill_approval": {
+          "default": false,
+          "description": "Whether to allow approval prompts triggered by skill script execution.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mcp_elicitations",
+        "rules",
+        "sandbox_approval"
+      ],
+      "type": "object"
+    },
+    "LegacyAppPathString": {
+      "type": "string"
+    },
+    "MarketplaceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "default": null,
+          "description": "Git ref to check out when `source_type` is `git`.",
+          "type": "string"
+        },
+        "source": {
+          "default": null,
+          "description": "Source location used when the marketplace was added.",
+          "type": "string"
+        },
+        "source_type": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/MarketplaceSourceType"
+            }
+          ],
+          "default": null,
+          "description": "Source kind used to install this marketplace."
+        }
+      },
+      "type": "object"
+    },
+    "MarketplaceSourceType": {
+      "enum": [
+        "git",
+        "local"
+      ],
+      "type": "string"
+    },
+    "McpServerEnvVar": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "McpServerOAuthConfig": {
+      "additionalProperties": false,
+      "description": "OAuth client settings used when Codex launches an MCP OAuth flow.",
+      "properties": {
+        "callback_port": {
+          "description": "Fixed callback port that takes precedence over Codex's global OAuth callback port.",
+          "format": "uint16",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "callback_url": {
+          "description": "Registered callback URL associated with this OAuth client.",
+          "type": "string"
+        },
+        "client_id": {
+          "description": "Explicit OAuth client identifier to present during authorization and token exchange.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "McpServerToolConfig": {
+      "additionalProperties": false,
+      "description": "Per-tool settings for a single MCP server tool.",
+      "properties": {
+        "approval_mode": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/AppToolApproval"
+            }
+          ],
+          "description": "Approval mode for this tool."
+        },
+        "output_token_limit": {
+          "description": "Token budget for this tool's output, before the standard 20% serialization allowance.",
+          "format": "uint",
+          "minimum": 1.0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "MemoriesToml": {
+      "additionalProperties": false,
+      "description": "Memories settings loaded from config.toml.",
+      "properties": {
+        "consolidation_model": {
+          "description": "Model used for memory consolidation.",
+          "type": "string"
+        },
+        "dedicated_tools": {
+          "description": "When `true`, expose dedicated memory tools through the extension tool surface.",
+          "type": "boolean"
+        },
+        "disable_on_external_context": {
+          "description": "When `true`, external context sources mark the thread `memory_mode` as `\"polluted\"`.",
+          "type": "boolean"
+        },
+        "extract_model": {
+          "description": "Model used for thread summarisation.",
+          "type": "string"
+        },
+        "generate_memories": {
+          "description": "When `false`, newly created threads are stored with `memory_mode = \"disabled\"` in the state DB.",
+          "type": "boolean"
+        },
+        "max_raw_memories_for_consolidation": {
+          "description": "Maximum number of recent raw memories retained for global consolidation.",
+          "format": "uint",
+          "maximum": 4096.0,
+          "minimum": 1.0,
+          "type": "integer"
+        },
+        "max_rollout_age_days": {
+          "description": "Maximum age of the threads used for memories.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "max_rollouts_per_startup": {
+          "description": "Maximum number of rollout candidates processed per pass.",
+          "format": "uint",
+          "maximum": 128.0,
+          "minimum": 1.0,
+          "type": "integer"
+        },
+        "max_unused_days": {
+          "description": "Maximum number of days since a memory was last used before it becomes ineligible for phase 2 selection.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "min_rollout_idle_hours": {
+          "description": "Minimum idle time between last thread activity and memory creation (hours). > 12h recommended.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "use_memories": {
+          "description": "When `false`, skip injecting memory usage instructions into developer prompts.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ModelProviderAuthInfo": {
+      "additionalProperties": false,
+      "description": "Configuration for obtaining a provider bearer token from a command.",
+      "properties": {
+        "args": {
+          "default": [],
+          "description": "Command arguments.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "command": {
+          "description": "Command to execute. Bare names are resolved via `PATH`; paths are resolved against `cwd`.",
+          "type": "string"
+        },
+        "cwd": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/AbsolutePathBuf"
+            }
+          ],
+          "description": "Working directory used when running the token command."
+        },
+        "refresh_interval_ms": {
+          "default": 300000,
+          "description": "Maximum age for the cached token before rerunning the command. Set to `0` to disable proactive refresh and only rerun after a 401 retry path.",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "timeout_ms": {
+          "default": 5000,
+          "description": "Maximum time to wait for the token command to exit successfully.",
+          "format": "uint64",
+          "minimum": 1.0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "command"
+      ],
+      "type": "object"
+    },
+    "ModelProviderInfo": {
+      "additionalProperties": false,
+      "description": "Serializable representation of a provider definition.",
+      "properties": {
+        "auth": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ModelProviderAuthInfo"
+            }
+          ],
+          "description": "Command-backed bearer-token configuration for this provider."
+        },
+        "base_url": {
+          "description": "Base URL for the provider's OpenAI-compatible API.",
+          "type": "string"
+        },
+        "env_http_headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional HTTP headers to include in requests to this provider where the (key, value) pairs are the header name and _environment variable_ whose value should be used. If the environment variable is not set, or the value is empty, the header will not be included in the request.",
+          "type": "object"
+        },
+        "env_key": {
+          "description": "Environment variable that stores the user's API key for this provider.",
+          "type": "string"
+        },
+        "env_key_instructions": {
+          "description": "Optional instructions to help the user get a valid value for the variable and set it.",
+          "type": "string"
+        },
+        "experimental_bearer_token": {
+          "description": "Value to use with `Authorization: Bearer <token>` header. Use of this config is discouraged in favor of `env_key` for security reasons, but this may be necessary when using this programmatically.",
+          "type": "string"
+        },
+        "http_headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Additional HTTP headers to include in requests to this provider where the (key, value) pairs are the header name and value.",
+          "type": "object"
+        },
+        "name": {
+          "default": "",
+          "description": "Friendly display name.",
+          "type": "string"
+        },
+        "query_params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional query parameters to append to the base URL.",
+          "type": "object"
+        },
+        "request_max_retries": {
+          "description": "Maximum number of times to retry a failed HTTP request to this provider.",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "requires_openai_auth": {
+          "default": false,
+          "description": "Whether the provider takes OpenAI's credentials. Otherwise it uses its own credential profiles, else the provider's `env_key` when configured.",
+          "type": "boolean"
+        },
+        "stream_idle_timeout_ms": {
+          "description": "Idle timeout (in milliseconds) to wait for activity on a streaming response before treating the connection as lost.",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "stream_max_retries": {
+          "description": "Number of times to retry reconnecting a dropped streaming response before failing.",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "supports_standalone_web_search": {
+          "default": false,
+          "description": "Whether this provider supports the standalone web-search endpoint.",
+          "type": "boolean"
+        },
+        "supports_websockets": {
+          "default": false,
+          "description": "Whether this provider supports the Responses API WebSocket transport.",
+          "type": "boolean"
+        },
+        "websocket_connect_timeout_ms": {
+          "description": "Maximum time (in milliseconds) to wait for a websocket connection attempt before treating it as failed.",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "wire_api": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/WireApi"
+            }
+          ],
+          "default": "responses",
+          "description": "Which wire protocol this provider expects."
+        }
+      },
+      "type": "object"
+    },
+    "NetworkDomainPermissionToml": {
+      "enum": [
+        "allow",
+        "deny"
+      ],
+      "type": "string"
+    },
+    "NetworkDomainPermissionsToml": {
+      "type": "object"
+    },
+    "NetworkMitmActionToml": {
+      "properties": {
+        "inject_request_headers": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/NetworkMitmInjectedHeaderToml"
+          },
+          "type": "array"
+        },
+        "strip_request_headers": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkMitmHookToml": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "body": true,
+        "headers": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "default": {},
+          "type": "object"
+        },
+        "host": {
+          "type": "string"
+        },
+        "methods": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "query": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "default": {},
+          "type": "object"
+        }
+      },
+      "required": [
+        "action",
+        "host",
+        "methods",
+        "path_prefixes"
+      ],
+      "type": "object"
+    },
+    "NetworkMitmInjectedHeaderToml": {
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "prefix": {
+          "default": null,
+          "type": "string"
+        },
+        "secret_env_var": {
+          "default": null,
+          "type": "string"
+        },
+        "secret_file": {
+          "default": null,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkMitmToml": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "additionalProperties": {
+            "$ref": "#/definitions/NetworkMitmActionToml"
+          },
+          "type": "object"
+        },
+        "hooks": {
+          "additionalProperties": {
+            "$ref": "#/definitions/NetworkMitmHookToml"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkModeSchema": {
+      "enum": [
+        "limited",
+        "full"
+      ],
+      "type": "string"
+    },
+    "NetworkProxyConfigToml": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_local_binding": {
+          "type": "boolean"
+        },
+        "allow_upstream_proxy": {
+          "type": "boolean"
+        },
+        "credential_broker": {
+          "type": "boolean"
+        },
+        "dangerously_allow_all_unix_sockets": {
+          "type": "boolean"
+        },
+        "dangerously_allow_non_loopback_proxy": {
+          "type": "boolean"
+        },
+        "domains": {
+          "additionalProperties": {
+            "$ref": "#/definitions/NetworkProxyDomainPermissionToml"
+          },
+          "type": "object"
+        },
+        "enable_socks5": {
+          "type": "boolean"
+        },
+        "enable_socks5_udp": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "mode": {
+          "$ref": "#/definitions/NetworkProxyModeToml"
+        },
+        "proxy_url": {
+          "type": "string"
+        },
+        "socks_url": {
+          "type": "string"
+        },
+        "unix_sockets": {
+          "additionalProperties": {
+            "$ref": "#/definitions/NetworkProxyUnixSocketPermissionToml"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkProxyDomainPermissionToml": {
+      "enum": [
+        "allow",
+        "deny"
+      ],
+      "type": "string"
+    },
+    "NetworkProxyModeToml": {
+      "enum": [
+        "limited",
+        "full"
+      ],
+      "type": "string"
+    },
+    "NetworkProxyUnixSocketPermissionToml": {
+      "enum": [
+        "allow",
+        "deny"
+      ],
+      "type": "string"
+    },
+    "NetworkToml": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_local_binding": {
+          "type": "boolean"
+        },
+        "allow_upstream_proxy": {
+          "type": "boolean"
+        },
+        "dangerously_allow_all_unix_sockets": {
+          "type": "boolean"
+        },
+        "dangerously_allow_non_loopback_proxy": {
+          "type": "boolean"
+        },
+        "domains": {
+          "$ref": "#/definitions/NetworkDomainPermissionsToml"
+        },
+        "enable_socks5": {
+          "type": "boolean"
+        },
+        "enable_socks5_udp": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "mitm": {
+          "$ref": "#/definitions/NetworkMitmToml"
+        },
+        "mode": {
+          "$ref": "#/definitions/NetworkModeSchema"
+        },
+        "proxy_url": {
+          "type": "string"
+        },
+        "socks_url": {
+          "type": "string"
+        },
+        "unix_sockets": {
+          "$ref": "#/definitions/NetworkUnixSocketPermissionsToml"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkUnixSocketPermissionToml": {
+      "enum": [
+        "allow",
+        "deny"
+      ],
+      "type": "string"
+    },
+    "NetworkUnixSocketPermissionsToml": {
+      "type": "object"
+    },
+    "NonPrefixedMcpToolNamesConfigToml": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "server_names": {
+          "description": "MCP servers whose tools should omit the legacy `mcp__` namespace prefix.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "OAuthCredentialsStoreMode": {
+      "description": "Determine where Codex should store and read MCP credentials.",
+      "oneOf": [
+        {
+          "description": "Prefer `Keyring` and use `File` when keyring storage is unavailable. Once an MCP client loads credentials from one store, that client keeps the resolved store for its lifetime so refreshes cannot switch to a possibly stale credential source. Credentials stored in the keyring will only be readable by Codex unless the user explicitly grants access via OS-level keyring access.",
+          "enum": [
+            "auto"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "CODEX_HOME/.credentials.json This file will be readable to Codex and other applications running as the same user.",
+          "enum": [
+            "file"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Keyring when available, otherwise fail.",
+          "enum": [
+            "keyring"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "OtelConfigToml": {
+      "additionalProperties": false,
+      "description": "OTEL settings loaded from config.toml. Fields are optional so we can apply defaults.",
+      "properties": {
+        "environment": {
+          "description": "Mark traces with environment (dev, staging, prod, test). Defaults to dev.",
+          "type": "string"
+        },
+        "exporter": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/OtelExporterKind"
+            }
+          ],
+          "description": "Optional log exporter"
+        },
+        "log_user_prompt": {
+          "description": "Log user prompt in traces",
+          "type": "boolean"
+        },
+        "metrics_exporter": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/OtelExporterKind"
+            }
+          ],
+          "description": "Optional metrics exporter"
+        },
+        "span_attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Attributes to add to every exported trace span.",
+          "type": "object"
+        },
+        "tool_result": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ToolResultLogConfig"
+            }
+          ],
+          "default": {
+            "max_bytes": 2048
+          },
+          "description": "Byte limit for tool-result log output; independent of model-visible output."
+        },
+        "trace_exporter": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/OtelExporterKind"
+            }
+          ],
+          "description": "Optional trace exporter"
+        },
+        "tracestate": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "description": "Semicolon-separated `key:value` fields to upsert into W3C tracestate members.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "OtelExporterKind": {
+      "description": "Which OTEL exporter to use.",
+      "oneOf": [
+        {
+          "enum": [
+            "none"
+          ],
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "otlp-http": {
+              "additionalProperties": false,
+              "properties": {
+                "endpoint": {
+                  "type": "string"
+                },
+                "headers": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "default": {},
+                  "type": "object"
+                },
+                "protocol": {
+                  "$ref": "#/definitions/OtelHttpProtocol"
+                },
+                "tls": {
+                  "allOf": [
+                    {
+                      "$ref": "#/definitions/OtelTlsConfig"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "required": [
+                "endpoint",
+                "protocol"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "otlp-http"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "otlp-grpc": {
+              "additionalProperties": false,
+              "properties": {
+                "endpoint": {
+                  "type": "string"
+                },
+                "headers": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "default": {},
+                  "type": "object"
+                },
+                "tls": {
+                  "allOf": [
+                    {
+                      "$ref": "#/definitions/OtelTlsConfig"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "required": [
+                "endpoint"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "otlp-grpc"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "OtelHttpProtocol": {
+      "oneOf": [
+        {
+          "description": "Binary payload",
+          "enum": [
+            "binary"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "JSON payload",
+          "enum": [
+            "json"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "OtelTlsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "ca-certificate": {
+          "$ref": "#/definitions/AbsolutePathBuf"
+        },
+        "client-certificate": {
+          "$ref": "#/definitions/AbsolutePathBuf"
+        },
+        "client-private-key": {
+          "$ref": "#/definitions/AbsolutePathBuf"
+        }
+      },
+      "type": "object"
+    },
+    "PermissionProfileToml": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "extends": {
+          "type": "string"
+        },
+        "filesystem": {
+          "$ref": "#/definitions/FilesystemPermissionsToml"
+        },
+        "network": {
+          "$ref": "#/definitions/NetworkToml"
+        },
+        "workspace_roots": {
+          "$ref": "#/definitions/WorkspaceRootsToml"
+        }
+      },
+      "type": "object"
+    },
+    "PermissionsToml": {
+      "type": "object"
+    },
+    "Personality": {
+      "enum": [
+        "default",
+        "friendly",
+        "pragmatic"
+      ],
+      "type": "string"
+    },
+    "PluginConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mcp_servers": {
+          "additionalProperties": {
+            "$ref": "#/definitions/PluginMcpServerConfig"
+          },
+          "description": "Per-MCP-server policy overlays for MCP servers contributed by this plugin.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "PluginMcpServerConfig": {
+      "additionalProperties": false,
+      "description": "Policy settings for a plugin-provided MCP server.\n\nThis intentionally excludes transport settings: plugin manifests own how the MCP server is launched, while user config owns enablement and tool policy.",
+      "properties": {
+        "default_tools_approval_mode": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/AppToolApproval"
+            }
+          ],
+          "description": "Approval mode for tools in this server unless a tool override exists."
+        },
+        "disabled_tools": {
+          "description": "Explicit deny-list of tools. These tools are removed after applying `enabled_tools`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "enabled": {
+          "default": true,
+          "description": "When `false`, Codex skips initializing this plugin MCP server.",
+          "type": "boolean"
+        },
+        "enabled_tools": {
+          "description": "Explicit allow-list of tools exposed from this server.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tools": {
+          "additionalProperties": {
+            "$ref": "#/definitions/McpServerToolConfig"
+          },
+          "description": "Per-tool policy settings keyed by tool name.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "ProjectConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "trust_level": {
+          "$ref": "#/definitions/TrustLevel"
+        }
+      },
+      "type": "object"
+    },
+    "RawMcpServerConfig": {
+      "additionalProperties": false,
+      "description": "Raw MCP config shape used for deserialization and supported-field JSON Schema generation.\n\nFields that are accepted only to produce targeted validation errors should be skipped in the generated schema.\n\nKeep `TryFrom<RawMcpServerConfig> for McpServerConfig` exhaustively destructuring this struct so new TOML fields cannot be added here without updating the validation/mapping logic that produces [`McpServerConfig`].",
+      "properties": {
+        "args": {
+          "default": null,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "bearer_token_env_var": {
+          "type": "string"
+        },
+        "command": {
+          "type": "string"
+        },
+        "cwd": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/LegacyAppPathString"
+            }
+          ],
+          "default": null
+        },
+        "default_tools_approval_mode": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/AppToolApproval"
+            }
+          ],
+          "default": null
+        },
+        "disabled_tools": {
+          "default": null,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "enabled": {
+          "default": null,
+          "type": "boolean"
+        },
+        "enabled_tools": {
+          "default": null,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "env": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": null,
+          "type": "object"
+        },
+        "env_http_headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": null,
+          "type": "object"
+        },
+        "env_vars": {
+          "default": null,
+          "items": {
+            "$ref": "#/definitions/McpServerEnvVar"
+          },
+          "type": "array"
+        },
+        "environment_id": {
+          "default": null,
+          "type": "string"
+        },
+        "http_headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "http_headers_helper": {
+          "type": "string"
+        },
+        "name": {
+          "default": null,
+          "description": "Legacy display-name field accepted for backward compatibility.",
+          "type": "string"
+        },
+        "oauth": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/McpServerOAuthConfig"
+            }
+          ],
+          "default": null
+        },
+        "oauth_resource": {
+          "default": null,
+          "type": "string"
+        },
+        "omit_tools_from": {
+          "default": null,
+          "items": {
+            "$ref": "#/definitions/ToolExposureSurface"
+          },
+          "type": "array"
+        },
+        "required": {
+          "default": null,
+          "type": "boolean"
+        },
+        "scopes": {
+          "default": null,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "startup_timeout_ms": {
+          "default": null,
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "startup_timeout_sec": {
+          "default": null,
+          "format": "double",
+          "type": "number"
+        },
+        "supports_parallel_tool_calls": {
+          "default": null,
+          "type": "boolean"
+        },
+        "tool_timeout_sec": {
+          "default": null,
+          "format": "double",
+          "type": "number"
+        },
+        "tools": {
+          "additionalProperties": {
+            "$ref": "#/definitions/McpServerToolConfig"
+          },
+          "default": null,
+          "type": "object"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RealtimeToml": {
+      "additionalProperties": false,
+      "properties": {
+        "attachment_transcription_model": {
+          "description": "The model that transcribes audio the user attaches; the default when absent.",
+          "type": "string"
+        },
+        "screen_context": {
+          "description": "Whether each of the user's voice turns carries every display's screenshot as temporary context, on a voice that takes images and can remove them again; off unless set.",
+          "type": "boolean"
+        },
+        "tool_exposure": {
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "type": "object"
+        },
+        "transcription_model": {
+          "description": "The model that transcribes what the user says; the voice adapter's default when absent.",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/RealtimeWsMode"
+        },
+        "voice": {
+          "description": "The voice's name, one the voice adapter offers; its default when absent.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RealtimeWsMode": {
+      "enum": [
+        "conversational",
+        "transcription"
+      ],
+      "type": "string"
+    },
+    "ReasoningEffort": {
+      "description": "A non-empty reasoning effort value advertised by the model.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "ReasoningSummary": {
+      "description": "A summary of the reasoning performed by the model. This can be useful for debugging and understanding the model's reasoning process. See https://platform.openai.com/docs/guides/reasoning?api-mode=responses#reasoning-summaries",
+      "oneOf": [
+        {
+          "enum": [
+            "auto",
+            "concise",
+            "detailed"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Option to disable reasoning summaries.",
+          "enum": [
+            "none"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "RolloutBudgetConfigToml": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "limit_tokens": {
+          "format": "int64",
+          "minimum": 1.0,
+          "type": "integer"
+        },
+        "prefill_token_weight": {
+          "format": "double",
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "reminder_at_remaining_tokens": {
+          "description": "Remaining weighted-token values that trigger reminders when crossed.",
+          "items": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "sampling_token_weight": {
+          "format": "double",
+          "minimum": 0.0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "SandboxMode": {
+      "enum": [
+        "read-only",
+        "workspace-write",
+        "danger-full-access"
+      ],
+      "type": "string"
+    },
+    "SandboxWorkspaceWrite": {
+      "additionalProperties": false,
+      "properties": {
+        "exclude_slash_tmp": {
+          "default": false,
+          "type": "boolean"
+        },
+        "exclude_tmpdir_env_var": {
+          "default": false,
+          "type": "boolean"
+        },
+        "network_access": {
+          "default": false,
+          "type": "boolean"
+        },
+        "writable_roots": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/AbsolutePathBuf"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ShellEnvironmentPolicyFilter": {
+      "description": "Assigns a shell environment variable pattern to the include-only or exclude set. Includes do not re-add variables removed by another exclude pattern.",
+      "enum": [
+        "include",
+        "exclude"
+      ],
+      "type": "string"
+    },
+    "ShellEnvironmentPolicyInherit": {
+      "oneOf": [
+        {
+          "description": "\"Core\" environment variables for the platform. On UNIX, this would include HOME, LOGNAME, PATH, SHELL, and USER, among others.",
+          "enum": [
+            "core"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Inherits the full environment from the parent process.",
+          "enum": [
+            "all"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Do not inherit any environment variables from the parent process.",
+          "enum": [
+            "none"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "ShellEnvironmentPolicyToml": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "exclude",
+              "filters"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "filters",
+              "include_only"
+            ]
+          }
+        }
+      ],
+      "description": "Policy for building the `env` when spawning a process via shell-like tools.",
+      "properties": {
+        "exclude": {
+          "description": "Legacy list of regular expressions to exclude.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "experimental_use_profile": {
+          "type": "boolean"
+        },
+        "filters": {
+          "additionalProperties": {
+            "$ref": "#/definitions/ShellEnvironmentPolicyFilter"
+          },
+          "description": "Pattern actions used by the canonical table representation.\n\nOrdinary config keeps accepting the legacy arrays above during the migration. Requirements will accept only this keyed form, keeping array compatibility isolated so the legacy fields can be deprecated later. Pattern keys merge case-insensitively across config layers, matching how the resulting patterns match environment variable names.",
+          "type": "object"
+        },
+        "ignore_default_excludes": {
+          "type": "boolean"
+        },
+        "include_only": {
+          "description": "Legacy list of regular expressions to include.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "inherit": {
+          "$ref": "#/definitions/ShellEnvironmentPolicyInherit"
+        },
+        "passthrough": {
+          "description": "Provider key variables that commands may still inherit. JT withholds the key variables of every provider it knows from the commands it runs.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "set": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "ShortcutsToml": {
+      "additionalProperties": false,
+      "description": "The shortcuts from the Shortcuts app that JT may run.",
+      "properties": {
+        "allowed": {
+          "default": [],
+          "description": "The shortcuts JT runs without asking, each by its name and the identifier it had when the user allowed it. Empty by default, so nothing runs until the user allows it.",
+          "items": {
+            "$ref": "#/definitions/AllowedShortcut"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "SkillConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Name-based selector.",
+          "type": "string"
+        },
+        "path": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/AbsolutePathBuf"
+            }
+          ],
+          "description": "Path-based selector."
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "type": "object"
+    },
+    "SkillsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "bundled": {
+          "$ref": "#/definitions/BundledSkillsConfig"
+        },
+        "config": {
+          "items": {
+            "$ref": "#/definitions/SkillConfig"
+          },
+          "type": "array"
+        },
+        "include_instructions": {
+          "description": "Whether turns receive the automatic skills instructions block.",
+          "type": "boolean"
+        },
+        "max_context_tokens": {
+          "description": "Maximum tokens used by the available-skills catalog. Defaults to 2% of the model context window and is capped at 10,000 tokens when set.",
+          "format": "uint",
+          "minimum": 1.0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ThreadStoreToml": {
+      "oneOf": [
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "local"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TokenBudgetConfigToml": {
+      "additionalProperties": false,
+      "properties": {
+        "auto_compact_fallback_buffer_tokens": {
+          "description": "Additional tokens available after the compaction threshold for fallback note-taking.",
+          "format": "int64",
+          "minimum": 1.0,
+          "type": "integer"
+        },
+        "auto_compact_fallback_prompt": {
+          "description": "Developer message sampled before an automatic context-window rollover.",
+          "maxLength": 2000,
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "guidance_message": {
+          "description": "Guidance appended to the context-window metadata in a developer message.",
+          "maxLength": 2000,
+          "type": "string"
+        },
+        "reminder_message_template": {
+          "description": "Reminder template. `{n_remaining}` is replaced with the tokens remaining before auto-compaction.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "reminder_threshold_tokens": {
+          "description": "Number of tokens remaining before auto-compaction when the wrap-up reminder is emitted.",
+          "format": "int64",
+          "minimum": 1.0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ToolExposureSurface": {
+      "description": "A model-facing surface on which a tool can be exposed.",
+      "oneOf": [
+        {
+          "description": "Nested tools available to Code Mode scripts.",
+          "enum": [
+            "code_mode"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Tools discovered later through tool search.",
+          "enum": [
+            "deferred"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Tools present in the model's initial tool list.",
+          "enum": [
+            "direct"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "ToolRegistryConfigToml": {
+      "additionalProperties": false,
+      "properties": {
+        "error_on_tool_collisions": {
+          "description": "Fail the turn when multiple tools share the same effective name.",
+          "type": "boolean"
+        },
+        "turn_metadata_includes_tool_info": {
+          "description": "Include authoritative tool information in per-turn request metadata.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ToolResultLogConfig": {
+      "description": "Limit for the text included in `codex.tool_result` log records. This does not affect model-visible output. Raising it can expose more tool data to logs.",
+      "properties": {
+        "max_bytes": {
+          "default": 2048,
+          "description": "Maximum UTF-8 bytes before the truncation notice. Defaults to 2048.",
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ToolsToml": {
+      "additionalProperties": false,
+      "properties": {
+        "experimental_request_user_input": {
+          "$ref": "#/definitions/ExperimentalRequestUserInput"
+        },
+        "web_search": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/WebSearchToolConfig"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "TrustLevel": {
+      "description": "Represents the trust level for a project directory. This determines the approval policy and sandbox mode applied.",
+      "enum": [
+        "trusted",
+        "untrusted"
+      ],
+      "type": "string"
+    },
+    "Verbosity": {
+      "description": "Controls output length/detail on GPT-5 models via the Responses API. Serialized with lowercase values to match the OpenAI API.",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "type": "string"
+    },
+    "WebSearchContextSize": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "type": "string"
+    },
+    "WebSearchLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "WebSearchMode": {
+      "enum": [
+        "disabled",
+        "cached",
+        "indexed",
+        "live"
+      ],
+      "type": "string"
+    },
+    "WebSearchToolConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_domains": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "context_size": {
+          "$ref": "#/definitions/WebSearchContextSize"
+        },
+        "location": {
+          "$ref": "#/definitions/WebSearchLocation"
+        }
+      },
+      "type": "object"
+    },
+    "WireApi": {
+      "description": "Wire protocol that the provider speaks.",
+      "oneOf": [
+        {
+          "description": "The Responses API exposed by OpenAI at `/v1/responses`.",
+          "enum": [
+            "responses"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Anthropic's Messages API at `/v1/messages`.",
+          "enum": [
+            "anthropic_messages"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The Chat Completions API at `/chat/completions`, which OpenAI and many other providers speak.",
+          "enum": [
+            "chat_completions"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Ollama's native chat API at `/api/chat`.",
+          "enum": [
+            "ollama"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Pi's native message protocol at `/messages`, which Radius speaks.",
+          "enum": [
+            "pi_messages"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Apple's on-device model, through the Swift helper JT builds on the Mac.",
+          "enum": [
+            "apple_fm"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "The Gemini API's `streamGenerateContent`.",
+          "enum": [
+            "google_generative_ai"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Amazon Bedrock's Converse API at `/model/<id>/converse-stream`.",
+          "enum": [
+            "bedrock_converse"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "WorkspaceRootsToml": {
+      "type": "object"
+    }
+  },
+  "description": "Base config deserialized from ~/.jtwingman/config.toml.",
+  "properties": {
+    "agents": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/AgentsToml"
+        }
+      ],
+      "description": "Internal execution interruption settings."
+    },
+    "allow_login_shell": {
+      "description": "Whether the model may request a login shell for shell-based tools. Default to `true`\n\nIf `true`, the model may request a login shell (`login = true`), and omitting `login` defaults to using a login shell. If `false`, the model can never use a login shell: `login = true` requests are rejected, and omitting `login` defaults to a non-login shell.",
+      "type": "boolean"
+    },
+    "allow_symlinked_codex_home": {
+      "description": "Allow macOS sandbox writable roots at or beneath CODEX_HOME to traverse symlinks. Read only from the host's user config at startup; defaults to false. This grants no write access by itself, but trusts symlink targets even if they change between commands or lie outside CODEX_HOME. This setting has no effect on Linux or Windows.",
+      "type": "boolean"
+    },
+    "approval_policy": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/AskForApproval"
+        }
+      ],
+      "description": "Default approval policy for executing commands."
+    },
+    "approvals_reviewer": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ApprovalsReviewer"
+        }
+      ],
+      "description": "Who reviews approval requests once they have been escalated: the user, or the approvals reviewer, which asks the user only when it cannot decide."
+    },
+    "approvals_reviewer_model": {
+      "description": "Model the approvals reviewer uses; when absent, `claude-haiku-5-5` on the default provider, else the named provider's default model.",
+      "type": "string"
+    },
+    "approvals_reviewer_provider": {
+      "description": "Provider the approvals reviewer uses, from the model_providers map; `anthropic` when absent.",
+      "type": "string"
+    },
+    "approvals_reviewer_timeout_ms": {
+      "description": "How long the approvals reviewer may take before the user decides, in milliseconds; 30 seconds when absent, at least one second.",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "background_terminal_max_timeout": {
+      "description": "Maximum poll window for background terminal output (`write_stdin`), in milliseconds. Default: `300000` (5 minutes).",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "compact_prompt": {
+      "description": "Compact prompt used for history compaction.",
+      "type": "string"
+    },
+    "default_permissions": {
+      "description": "Default permissions profile to apply. Names starting with `:` refer to built-in profiles; other names are resolved from the `[permissions]` table.",
+      "type": "string"
+    },
+    "developer_instructions": {
+      "default": null,
+      "description": "Developer instructions inserted as a `developer` role message.",
+      "type": "string"
+    },
+    "experimental_compact_prompt_file": {
+      "$ref": "#/definitions/AbsolutePathBuf"
+    },
+    "experimental_qwen_realtime_ws_base_url": {
+      "description": "Experimental / do not use. Overrides the realtime conversation websocket base URL of Qwen's voice, in place of the endpoint of the Qwen key's region.",
+      "type": "string"
+    },
+    "experimental_realtime_ws_backend_prompt": {
+      "description": "Experimental / do not use. Overrides only the realtime conversation websocket transport instructions (the `Op::RealtimeConversation` `/ws` session.update instructions) without changing normal prompts.",
+      "type": "string"
+    },
+    "experimental_realtime_ws_base_url": {
+      "description": "Experimental / do not use. Overrides only the realtime conversation websocket transport base URL (the `Op::RealtimeConversation` `/v1/realtime` connection) without changing normal provider HTTP requests. OpenAI's voice only.",
+      "type": "string"
+    },
+    "experimental_realtime_ws_startup_context": {
+      "description": "Experimental / do not use. Replaces the synthesized realtime startup context appended to websocket session instructions. An empty string disables startup context injection entirely.",
+      "type": "string"
+    },
+    "experimental_thread_store": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ThreadStoreToml"
+        }
+      ],
+      "description": "Experimental / do not use. Selects the thread store implementation."
+    },
+    "experimental_use_unified_exec_tool": {
+      "type": "boolean"
+    },
+    "features": {
+      "additionalProperties": false,
+      "default": null,
+      "description": "Centralized feature flags (new). Prefer this over individual toggles.",
+      "properties": {
+        "apply_patch_preserve_line_endings": {
+          "type": "boolean"
+        },
+        "apply_patch_streaming_events": {
+          "type": "boolean"
+        },
+        "auth_elicitation": {
+          "type": "boolean"
+        },
+        "background_paginated_rollout_migration": {
+          "type": "boolean"
+        },
+        "code_mode": {
+          "$ref": "#/definitions/CodeModeConfigToml"
+        },
+        "code_mode_host": {
+          "type": "boolean"
+        },
+        "code_mode_interrupt": {
+          "type": "boolean"
+        },
+        "code_mode_prewarm": {
+          "type": "boolean"
+        },
+        "compaction_image_budget": {
+          "type": "boolean"
+        },
+        "concurrent_reasoning_summaries": {
+          "type": "boolean"
+        },
+        "content_item_kinds": {
+          "type": "boolean"
+        },
+        "current_time_reminder": {
+          "$ref": "#/definitions/FeatureToml_for_CurrentTimeReminderConfigToml"
+        },
+        "cwd_relative_turn_diffs": {
+          "type": "boolean"
+        },
+        "default_mode_request_user_input": {
+          "type": "boolean"
+        },
+        "deferred_tool_world_state": {
+          "type": "boolean"
+        },
+        "exec_permission_approvals": {
+          "type": "boolean"
+        },
+        "executed_tool_call_metadata": {
+          "type": "boolean"
+        },
+        "executor_capability_discovery": {
+          "type": "boolean"
+        },
+        "experimental_use_unified_exec_tool": {
+          "type": "boolean"
+        },
+        "fast_mode": {
+          "type": "boolean"
+        },
+        "full_tool_set": {
+          "type": "boolean"
+        },
+        "image_resize_notice": {
+          "type": "boolean"
+        },
+        "local_thread_store_compression": {
+          "type": "boolean"
+        },
+        "mcp_2026_07_28": {
+          "type": "boolean"
+        },
+        "mcp_oauth_refresh_coordination": {
+          "type": "boolean"
+        },
+        "memories": {
+          "type": "boolean"
+        },
+        "memory_tool": {
+          "type": "boolean"
+        },
+        "network_proxy": {
+          "$ref": "#/definitions/FeatureToml_for_NetworkProxyConfigToml"
+        },
+        "non_prefixed_mcp_tool_names": {
+          "$ref": "#/definitions/FeatureToml_for_NonPrefixedMcpToolNamesConfigToml"
+        },
+        "omit_app_server_notification_media": {
+          "type": "boolean"
+        },
+        "personality": {
+          "type": "boolean"
+        },
+        "plugins": {
+          "type": "boolean"
+        },
+        "powershell_shell_version": {
+          "type": "boolean"
+        },
+        "reasoning_effort_override": {
+          "type": "boolean"
+        },
+        "remote_compaction_v2": {
+          "type": "boolean"
+        },
+        "request_permissions": {
+          "type": "boolean"
+        },
+        "request_permissions_tool": {
+          "type": "boolean"
+        },
+        "respect_system_proxy": {
+          "type": "boolean"
+        },
+        "retain_client_developer_messages": {
+          "type": "boolean"
+        },
+        "rollout_budget": {
+          "$ref": "#/definitions/FeatureToml_for_RolloutBudgetConfigToml"
+        },
+        "runtime_metrics": {
+          "type": "boolean"
+        },
+        "secret_auth_storage": {
+          "type": "boolean"
+        },
+        "shell_snapshot": {
+          "type": "boolean"
+        },
+        "shell_snapshot_v2": {
+          "type": "boolean"
+        },
+        "shell_tool": {
+          "type": "boolean"
+        },
+        "skip_host_skill_discovery": {
+          "type": "boolean"
+        },
+        "standalone_web_search": {
+          "type": "boolean"
+        },
+        "step_model_switching": {
+          "type": "boolean"
+        },
+        "token_budget": {
+          "$ref": "#/definitions/FeatureToml_for_TokenBudgetConfigToml"
+        },
+        "tool_registry": {
+          "$ref": "#/definitions/ToolRegistryConfigToml"
+        },
+        "unbounded_connection_retries": {
+          "type": "boolean"
+        },
+        "unified_exec": {
+          "type": "boolean"
+        },
+        "unified_exec_tty": {
+          "type": "boolean"
+        },
+        "unified_image_budget": {
+          "type": "boolean"
+        },
+        "view_image": {
+          "type": "boolean"
+        },
+        "web_search": {
+          "type": "boolean"
+        },
+        "web_search_cached": {
+          "type": "boolean"
+        },
+        "web_search_request": {
+          "type": "boolean"
+        },
+        "write_stdin_approval": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "include_environment_context": {
+      "description": "Whether to inject the `<environment_context>` user block.",
+      "type": "boolean"
+    },
+    "include_permissions_instructions": {
+      "description": "Whether to inject the `<permissions instructions>` developer block.",
+      "type": "boolean"
+    },
+    "instructions": {
+      "description": "System instructions.",
+      "type": "string"
+    },
+    "log_dir": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/AbsolutePathBuf"
+        }
+      ],
+      "description": "Directory where the backend writes log files. Defaults to `$CODEX_HOME/log`."
+    },
+    "marketplaces": {
+      "additionalProperties": {
+        "$ref": "#/definitions/MarketplaceConfig"
+      },
+      "default": {},
+      "description": "User-level marketplace entries keyed by marketplace name.",
+      "type": "object"
+    },
+    "mcp_oauth_callback_port": {
+      "description": "Optional fixed port for the local HTTP callback server used during MCP OAuth login. When unset, Codex will bind to an ephemeral port chosen by the OS.",
+      "format": "uint16",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "mcp_oauth_callback_url": {
+      "description": "Optional redirect URI to use during MCP OAuth login. When set, this URI is used in the OAuth authorization request instead of the local listener address. The local callback listener still binds to 127.0.0.1 (using `mcp_oauth_callback_port` when provided).",
+      "type": "string"
+    },
+    "mcp_oauth_credentials_store": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/OAuthCredentialsStoreMode"
+        }
+      ],
+      "default": null,
+      "description": "Preferred backend for storing MCP OAuth credentials. keyring: Use an OS-specific keyring service. https://github.com/openai/codex/blob/main/codex-rs/rmcp-client/src/oauth.rs#L2 file: Use a file in the Codex home directory. auto (default): Use the OS-specific keyring service if available, otherwise use a file."
+    },
+    "mcp_optional_startup_grace_ms": {
+      "description": "Milliseconds to wait for optional MCP servers while building the initial tool catalog.\n\nDefaults to 1000. Set to 0 to disable the shared grace and wait for each server's configured `startup_timeout_sec` instead.",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "mcp_servers": {
+      "additionalProperties": {
+        "$ref": "#/definitions/RawMcpServerConfig"
+      },
+      "default": {},
+      "description": "Definition for MCP servers that Codex can reach out to for tool calls.",
+      "type": "object"
+    },
+    "memories": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/MemoriesToml"
+        }
+      ],
+      "description": "Memories subsystem settings."
+    },
+    "model": {
+      "description": "Optional override of model selection.",
+      "type": "string"
+    },
+    "model_auto_compact_token_limit": {
+      "description": "Token usage threshold triggering auto-compaction of conversation history.",
+      "format": "int64",
+      "type": "integer"
+    },
+    "model_auto_compact_token_limit_scope": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/AutoCompactTokenLimitScope"
+        }
+      ],
+      "description": "Controls whether the auto-compaction limit applies to the full context or only to tokens after the carried prefix in the current compaction window."
+    },
+    "model_catalog_json": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/AbsolutePathBuf"
+        }
+      ],
+      "description": "Optional path to a JSON model catalog (applied on startup only). Per-thread `config` overrides are accepted but do not reapply this (no-ops)."
+    },
+    "model_context_window": {
+      "description": "Size of the context window for the model, in tokens.",
+      "format": "int64",
+      "type": "integer"
+    },
+    "model_instructions_file": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/AbsolutePathBuf"
+        }
+      ],
+      "description": "Optional path to a file containing model instructions that will override the built-in instructions for the selected model. Users are STRONGLY DISCOURAGED from using this field, as deviating from the instructions sanctioned by Codex will likely degrade model performance."
+    },
+    "model_provider": {
+      "description": "Provider to use from the model_providers map.",
+      "type": "string"
+    },
+    "model_providers": {
+      "additionalProperties": {
+        "$ref": "#/definitions/ModelProviderInfo"
+      },
+      "default": {},
+      "description": "User-defined provider entries that extend the built-in list. Built-in IDs cannot be overridden.",
+      "type": "object"
+    },
+    "model_reasoning_effort": {
+      "$ref": "#/definitions/ReasoningEffort"
+    },
+    "model_reasoning_summary": {
+      "$ref": "#/definitions/ReasoningSummary"
+    },
+    "model_verbosity": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Verbosity"
+        }
+      ],
+      "description": "Optional verbosity control for GPT-5 models (Responses API `text.verbosity`)."
+    },
+    "openai_base_url": {
+      "description": "Base URL override for the built-in `openai` model provider.",
+      "type": "string"
+    },
+    "otel": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/OtelConfigToml"
+        }
+      ],
+      "description": "OTEL configuration."
+    },
+    "permissions": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/PermissionsToml"
+        }
+      ],
+      "default": null,
+      "description": "Named permissions profiles."
+    },
+    "personality": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Personality"
+        }
+      ],
+      "description": "Optionally specify a personality for the model"
+    },
+    "plugins": {
+      "additionalProperties": {
+        "$ref": "#/definitions/PluginConfig"
+      },
+      "default": {},
+      "description": "User-level plugin config entries keyed by plugin name.",
+      "type": "object"
+    },
+    "profile": {
+      "description": "Profile to use from the `profiles` map.",
+      "type": "string"
+    },
+    "profiles": {
+      "additionalProperties": {
+        "$ref": "#/definitions/ConfigProfile"
+      },
+      "default": {},
+      "description": "Named profiles to facilitate switching between different configurations.",
+      "type": "object"
+    },
+    "project_doc_fallback_filenames": {
+      "default": [],
+      "description": "Ordered list of fallback filenames to look for when AGENTS.md is missing.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "project_doc_max_bytes": {
+      "default": 32768,
+      "description": "Maximum total bytes of project instruction content across all selected environments.",
+      "format": "uint",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "project_root_markers": {
+      "default": null,
+      "description": "Markers used to detect the project root when searching parent directories for `.jtwingman` folders. Defaults to [\".git\"] when unset.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "projects": {
+      "additionalProperties": {
+        "$ref": "#/definitions/ProjectConfig"
+      },
+      "type": "object"
+    },
+    "realtime": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/RealtimeToml"
+        }
+      ],
+      "default": null,
+      "description": "Experimental / do not use. Realtime websocket session selection. Uses the public Realtime session configuration."
+    },
+    "responses_api_metadata": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Bounded, product-owned metadata attached to every Responses API request.",
+      "type": "object"
+    },
+    "sandbox_mode": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/SandboxMode"
+        }
+      ],
+      "description": "Sandbox mode to use."
+    },
+    "sandbox_workspace_write": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/SandboxWorkspaceWrite"
+        }
+      ],
+      "description": "Sandbox configuration to apply if `sandbox` is `WorkspaceWrite`."
+    },
+    "service_tier": {
+      "description": "Optional explicit service tier request id for new turns (for example `default`, `priority`, or `flex`; legacy `fast` also works).",
+      "type": "string"
+    },
+    "shell_environment_policy": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ShellEnvironmentPolicyToml"
+        }
+      ],
+      "default": {
+        "exclude": null,
+        "experimental_use_profile": null,
+        "filters": null,
+        "ignore_default_excludes": null,
+        "include_only": null,
+        "inherit": null,
+        "passthrough": null,
+        "set": null
+      }
+    },
+    "shortcuts": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ShortcutsToml"
+        }
+      ],
+      "description": "The shortcuts from the Shortcuts app that JT may run."
+    },
+    "show_raw_agent_reasoning": {
+      "description": "When set to `true`, `AgentReasoningRawContentEvent` events will be shown in the UI/output. Defaults to `false`.",
+      "type": "boolean"
+    },
+    "skills": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/SkillsConfig"
+        }
+      ],
+      "description": "User-level skill config entries keyed by SKILL.md path."
+    },
+    "sqlite_home": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/AbsolutePathBuf"
+        }
+      ],
+      "description": "Directory where Codex stores the SQLite state DB. Defaults to `$CODEX_SQLITE_HOME` when set. Otherwise uses `$CODEX_HOME`."
+    },
+    "suppress_unstable_features_warning": {
+      "description": "Suppress warnings about unstable (under development) features.",
+      "type": "boolean"
+    },
+    "thread_unload_delay_secs": {
+      "description": "Seconds a thread must have no subscribers and no activity before app-server unloads it. Defaults to 60; zero unloads immediately. Changes require a server restart.",
+      "format": "uint64",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "tool_output_token_limit": {
+      "description": "Token budget applied when storing tool/function outputs in the context manager.",
+      "format": "uint",
+      "minimum": 0.0,
+      "type": "integer"
+    },
+    "tools": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ToolsToml"
+        }
+      ],
+      "description": "Nested tools section for feature toggles"
+    },
+    "transcription_provider": {
+      "description": "Provider that transcribes attached audio, from the model_providers map; when absent, the reasoning provider if it speaks the Responses API, else `openai`.",
+      "type": "string"
+    },
+    "voice_model": {
+      "description": "The voice provider's model voice uses; the provider's default when absent.",
+      "type": "string"
+    },
+    "voice_provider": {
+      "description": "Provider voice uses, from the model_providers map; `openai` when absent.",
+      "type": "string"
+    },
+    "voice_summary_provider": {
+      "description": "Provider voice summaries use, from the model_providers map; when absent, the reasoning provider if it speaks the Responses API, else `openai`.",
+      "type": "string"
+    },
+    "web_search": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/WebSearchMode"
+        }
+      ],
+      "description": "Controls the web search tool mode: disabled, cached, indexed, or live."
+    },
+    "web_search_provider": {
+      "description": "Provider web search uses, from the model_providers map; when absent, the reasoning provider if it speaks the Responses API, else `openai`.",
+      "type": "string"
+    }
+  },
+  "title": "ConfigToml",
+  "type": "object"
+}

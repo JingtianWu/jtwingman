@@ -1,0 +1,7 @@
+load("//:defs.bzl", "codex_rust_crate")
+
+codex_rust_crate(
+    name = "chat-completions",
+    compile_data = ["src/html_entities.json"],
+    crate_name = "codex_chat_completions",
+)

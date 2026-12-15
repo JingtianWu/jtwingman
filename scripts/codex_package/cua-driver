@@ -1,0 +1,31 @@
+#!/usr/bin/env dotslash
+
+{
+  "name": "cua-driver",
+  "platforms": {
+    "macos-aarch64": {
+      "size": 45647953,
+      "hash": "sha256",
+      "digest": "8539eea9a9986ae76a897b0ce0c274a922398c9eb0c49039c5c1fdd11b5860ab",
+      "format": "tar.gz",
+      "path": "cua-driver",
+      "providers": [
+        {
+          "url": "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.76.3/cua-driver-rs-0.76.3-darwin-universal-binary.tar.gz"
+        }
+      ]
+    },
+    "macos-x86_64": {
+      "size": 45647953,
+      "hash": "sha256",
+      "digest": "8539eea9a9986ae76a897b0ce0c274a922398c9eb0c49039c5c1fdd11b5860ab",
+      "format": "tar.gz",
+      "path": "cua-driver",
+      "providers": [
+        {
+          "url": "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.76.3/cua-driver-rs-0.76.3-darwin-universal-binary.tar.gz"
+        }
+      ]
+    }
+  }
+}

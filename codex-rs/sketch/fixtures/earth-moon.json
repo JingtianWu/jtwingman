@@ -1,0 +1,22 @@
+{"title":"Why the Moon has phases","beats":[
+{"say":"The Moon circles the Earth about once a month, while the Earth spins once a day.","marks":[
+ {"kind":"model","id":"sky","parts":[
+  {"id":"earth","solid":"ball","size":[4,4,4],"material":"shiny","tint":"blue","turn":[0,0,-23],"motion":[{"kind":"spin","axis":"y","every":12}],"label":"Earth"},
+  {"solid":"patch","on":"earth","tint":"green","outline":[[-17,15],[-10,32],[10,37],[32,31],[43,12],[51,11],[40,-5],[35,-22],[20,-35],[12,-18],[9,3],[-8,5]]},
+  {"solid":"patch","on":"earth","tint":"green","outline":[[-10,37],[-9,44],[0,49],[8,54],[12,56],[10,63],[25,71],[60,69],[100,76],[140,72],[178,66],[160,60],[142,53],[135,43],[122,38],[120,28],[108,20],[104,9],[98,16],[88,22],[79,9],[72,20],[60,25],[48,30],[36,36],[27,38],[18,42],[8,44]]},
+  {"solid":"patch","on":"earth","tint":"green","outline":[[-166,65],[-130,70],[-95,70],[-80,62],[-60,52],[-70,43],[-81,30],[-90,30],[-97,22],[-85,12],[-95,16],[-110,24],[-124,40],[-130,54],[-150,60]]},
+  {"solid":"patch","on":"earth","tint":"green","outline":[[-80,8],[-62,10],[-50,0],[-35,-7],[-40,-22],[-55,-34],[-66,-50],[-73,-50],[-71,-20],[-81,-5]]},
+  {"solid":"patch","on":"earth","tint":"brown","outline":[[114,-22],[130,-13],[142,-11],[153,-27],[147,-38],[131,-32],[116,-34]]},
+  {"solid":"patch","on":"earth","tint":"white","outline":[[-180,-72],[-120,-74],[-60,-68],[0,-70],[60,-67],[120,-67],[180,-72],[180,-90],[0,-90],[-180,-90]]},
+  {"solid":"patch","on":"earth","tint":"white","outline":[[-55,60],[-45,60],[-22,70],[-20,80],[-40,83],[-65,77]]},
+  {"id":"path","solid":"ring","size":[13,0.04,13],"material":"gold"},
+  {"id":"moon","solid":"ball","size":1.3,"at":[6.5,0,0],"material":"matte","tint":"gray","motion":[{"kind":"orbit","around":"earth","axis":"y","every":18}],"label":"Moon"}
+ ],"view":{"turn":10,"tilt":24}}]},
+{"say":"Sunlight always arrives from one side, so half of the Moon is always lit.","marks":[
+ {"kind":"change","target":"sky","parts":[
+  {"id":"ray","solid":"arrow","from":[-12,0,0],"to":[-8.2,0,0],"thick":0.18,"material":"glow","tint":"yellow","label":"sunlight"},
+  {"solid":"arrow","from":[-12,0,-3],"to":[-8.2,0,-3],"thick":0.18,"material":"glow","tint":"yellow"},
+  {"solid":"arrow","from":[-12,0,3],"to":[-8.2,0,3],"thick":0.18,"material":"glow","tint":"yellow"}],"view":{"light":"-x"}}]},
+{"say":"What changes is how much of that bright half we can see from here.","marks":[
+ {"kind":"change","target":"sky","highlight":["moon","earth"],"view":{"turn":-20,"tilt":60}}]}
+]}

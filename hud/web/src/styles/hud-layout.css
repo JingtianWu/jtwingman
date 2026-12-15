@@ -1,0 +1,60 @@
+/* The window spans the display's visible frame; each side's panels sit at one edge, and the space
+   between is not the HUD. The bottom centre stays clear for JT's captions. */
+jt-left-panel,
+jt-right-panel {
+  position: fixed;
+  top: var(--gap);
+  bottom: var(--gap);
+  /* Only the panels inside take the pointer: between two of them the apps beneath do. */
+  pointer-events: none;
+}
+jt-left-panel {
+  left: var(--gap);
+}
+jt-right-panel {
+  right: var(--gap);
+}
+body[data-panels-open="false"] jt-left-panel,
+body[data-panels-open="false"] jt-right-panel,
+body[data-panels-open="false"] :is(jt-left-panel, jt-right-panel) * {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Collapses the HUD, from each side's main panel. */
+.collapse-arrow {
+  position: absolute !important;
+  top: calc(50% - 38px);
+  display: grid;
+  width: 16px;
+  height: 76px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--gold);
+}
+.collapse-arrow:hover {
+  background: var(--bg-hover);
+  color: var(--gold-hot);
+}
+.collapse-arrow svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+jt-left-panel .collapse-arrow {
+  right: 0;
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+}
+jt-right-panel .collapse-arrow {
+  left: 0;
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}

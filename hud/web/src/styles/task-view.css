@@ -1,0 +1,208 @@
+/* =============================================
+   TASK VIEW: a task over the dim
+   ============================================= */
+.jt-modal.jt-modal--task {
+  width: 100%;
+  max-width: min(40rem, calc(100vw * 11 / 12));
+  max-height: 90vh;
+}
+
+.task-view {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.task-view__header {
+  flex-shrink: 0;
+  padding: 24px 24px 0;
+}
+
+.task-view__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.task-view__meta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.task-view__body {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  margin: 0 8px 18px 0;
+  padding: 16px 16px 6px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.task-view__heading {
+  margin: 0 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.task-view__plan,
+.task-view__actions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-view__step,
+.task-view__action {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.task-view__step-mark,
+.task-view__action-icon {
+  flex: 0 0 16px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.task-view__step-mark svg,
+.task-view__action-icon svg {
+  width: 12px;
+  height: 12px;
+  vertical-align: -1px;
+}
+
+.task-view__step-text,
+.task-view__action-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.task-view__action-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.task-view__step-state,
+.task-view__action-outcome,
+.task-view__steps-done {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.task-view__step--done .task-view__step-text {
+  color: var(--muted);
+}
+
+.task-view__said,
+.task-view__result,
+.task-view__waiting {
+  font-size: var(--body-size);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.task-view__waiting {
+  color: var(--text-strong);
+}
+
+.task-view__action--succeeded .task-view__action-icon,
+.task-view__step--done .task-view__step-mark {
+  color: var(--ok);
+}
+
+.task-view__action--failed :is(.task-view__action-icon, .task-view__action-outcome) {
+  color: var(--danger);
+}
+
+.task-view__step--running .task-view__step-state {
+  color: var(--gold-hot);
+}
+
+/* A draft, its review's text and its answers, one under the other. */
+jt-draft-review {
+  display: block;
+}
+
+.draft-review__how {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* A request's options, under what it asks. */
+.task-view__request .approval__actions {
+  margin-bottom: var(--space-1);
+}
+
+/* A draft under review: every character as the agent would send it, wrapping, never cut. */
+.task-view__draft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: 13px;
+  border: 1px solid color-mix(in srgb, var(--gold) 72%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.task-view__draft-name,
+.task-view__draft-target,
+.task-view__draft-expiry {
+  color: var(--dim);
+  font-size: 10.5px;
+  letter-spacing: 1.2px;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+/* Where it goes and what it says are never set in capitals or cut. */
+:is(.task-view__draft-to, .task-view__draft-value) {
+  font-size: var(--body-size);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text-strong);
+}
+
+.task-view__error {
+  color: var(--danger);
+  font-size: var(--text-sm);
+}
+
+/* The controls the task's state allows, in a row under its state; a refusal takes a line of its
+   own below them. */
+.task-view__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--gap);
+}
+
+.task-view__controls .task-view__error {
+  flex-basis: 100%;
+}
+
+.task[role="button"] {
+  cursor: var(--cursor-action);
+}

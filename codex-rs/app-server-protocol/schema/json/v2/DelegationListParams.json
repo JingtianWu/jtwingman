@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "cursor": {
+      "description": "Opaque pagination cursor returned by a previous call.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limit": {
+      "description": "Optional page size; defaults to a reasonable server-side value.",
+      "format": "uint32",
+      "minimum": 0.0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "open": {
+      "description": "When true, only work in progress: starting, running, waiting, paused or interrupted.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "title": "DelegationListParams",
+  "type": "object"
+}

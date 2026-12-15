@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="836" viewBox="0 0 640 836" role="img" aria-labelledby="t d">
+<title id="t">How JTWingman works</title>
+<desc id="d">You send JT requests by voice or text, and JT sends back answers and drawings. Inside JT, fast thinking passes harder requests to slow thinking. JT performs quick actions on your Mac itself and hands longer tasks to agents: computer use, browser use, and coding agents (Codex, Claude Code, Gemini CLI). The agents act in apps, web pages, and projects on your Mac. Their results and questions reach you through the mailbox, and your approval or answer returns to them the same way. JT also puts reminders in the mailbox.</desc>
+<style>
+text{font-family:Helvetica,Arial,"Liberation Sans",sans-serif;font-size:19px;fill:#E6D8A5}
+.n{font-weight:700} .h{font-weight:700;font-size:23px;fill:#E0BC3D} .l{fill:#E6D8A5} .m{text-anchor:middle} .e{text-anchor:end}
+.a{stroke:#C9A227;stroke-width:2;fill:none} .p{fill:#C9A227}
+</style>
+<rect x=".75" y=".75" width="638.5" height="834.5" rx="12" fill="#0A0A0A" stroke="#716022" stroke-width="1.5"/>
+<path d="M34 160H606L620 174V688L606 702H34L20 688V174Z" fill="#0E0D0A" stroke="#8F7A2C" stroke-width="1.5"/>
+<text x="36" y="190" class="h">JTWingman</text>
+<path d="M50 204H326L340 218V422L326 436H50L36 422V218Z" fill="#15130C" stroke="#8F7A2C" stroke-width="1.5"/>
+<text x="52" y="234" class="h">JT</text>
+<path d="M106 512H590L604 526V672L590 686H106L92 672V526Z" fill="#15130C" stroke="#8F7A2C" stroke-width="1.5"/>
+<text x="108" y="542" class="h">Agents</text>
+<path d="M30 18H610L620 28V54L610 64H30L20 54V28Z" fill="#1C1910" stroke="#8F7A2C" stroke-width="1.5"/>
+<text x="320.0" y="47.5" class="m n">You</text>
+<path d="M62 246H314L324 256V296L314 306H62L52 296V256Z" fill="#1C1910" stroke="#8F7A2C" stroke-width="1.5"/>
+<text x="188.0" y="270.5" class="m n">Fast thinking</text>
+<text x="188.0" y="294.5" class="m">live voice</text>
+<path d="M62 360H314L324 370V410L314 420H62L52 410V370Z" fill="#1C1910" stroke="#8F7A2C" stroke-width="1.5"/>
+<text x="188.0" y="384.5" class="m n">Slow thinking</text>
+<text x="188.0" y="408.5" class="m">deeper reasoning</text>
+<path d="M462 290H594L604 300V340L594 350H462L452 340V300Z" fill="#1C1910" stroke="#8F7A2C" stroke-width="1.5"/>
+<text x="528.0" y="326.5" class="m n">Mailbox</text>
+<path d="M118 554H250L260 564V660L250 670H118L108 660V564Z" fill="#1C1910" stroke="#8F7A2C" stroke-width="1.5"/>
+<text x="184.0" y="606.5" class="m n">Computer use</text>
+<text x="184.0" y="630.5" class="m">your Mac apps</text>
+<path d="M282 554H414L424 564V660L414 670H282L272 660V564Z" fill="#1C1910" stroke="#8F7A2C" stroke-width="1.5"/>
+<text x="348.0" y="606.5" class="m n">Browser use</text>
+<text x="348.0" y="630.5" class="m">websites</text>
+<path d="M446 554H578L588 564V660L578 670H446L436 660V564Z" fill="#1C1910" stroke="#8F7A2C" stroke-width="1.5"/>
+<text x="512.0" y="582.5" class="m n">Coding agents</text>
+<text x="512.0" y="606.5" class="m">Codex,</text>
+<text x="512.0" y="630.5" class="m">Claude Code,</text>
+<text x="512.0" y="654.5" class="m">Gemini CLI</text>
+<path d="M30 772H610L620 782V808L610 818H30L20 808V782Z" fill="#1C1910" stroke="#8F7A2C" stroke-width="1.5"/>
+<text x="320.0" y="801.5" class="m n">Apps, web pages, and projects on your Mac</text>
+<path class="a" d="M190 64L190 194"/>
+<path class="p" d="M190 204L196 192L184 192Z"/>
+<text x="179" y="118" class="l e">Voice or text</text>
+<path class="a" d="M226 204L226 74"/>
+<path class="p" d="M226 64L220 76L232 76Z"/>
+<text x="237" y="106" class="l">Answers and</text>
+<text x="237" y="130" class="l">drawings</text>
+<path class="a" d="M150 306L150 350"/>
+<path class="p" d="M150 360L156 348L144 348Z"/>
+<text x="161" y="339" class="l">Harder requests</text>
+<path class="a" d="M528 74L528 280"/>
+<path class="p" d="M528 290L534 278L522 278Z"/>
+<path class="p" d="M528 64L522 76L534 76Z"/>
+<text x="517" y="106" class="l e">Results and</text>
+<text x="517" y="130" class="l e">questions</text>
+<text x="517" y="272" class="l e">Your approval</text>
+<path class="a" d="M340 320L442 320"/>
+<path class="p" d="M452 320L440 326L440 314Z"/>
+<text x="396" y="308" class="l m">Reminders</text>
+<path class="a" d="M528 360L528 502"/>
+<path class="p" d="M528 512L534 500L522 500Z"/>
+<path class="p" d="M528 350L522 362L534 362Z"/>
+<text x="517" y="384" class="l e">Results and</text>
+<text x="517" y="408" class="l e">questions</text>
+<text x="517" y="494" class="l e">Your approval</text>
+<path class="a" d="M64 436L64 762"/>
+<path class="p" d="M64 772L70 760L58 760Z"/>
+<text x="75" y="481" class="l">Quick actions</text>
+<path class="a" d="M250 436L250 502"/>
+<path class="p" d="M250 512L256 500L244 500Z"/>
+<text x="261" y="481" class="l">Longer tasks</text>
+<path class="a" d="M348 686L348 762"/>
+<path class="p" d="M348 772L354 760L342 760Z"/>
+<text x="359" y="743" class="l">Actions</text>
+</svg>

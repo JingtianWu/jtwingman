@@ -12,7 +12,7 @@ You talk. JT sees your screen, uses your apps, explains anything in live 3D, and
 
 **Watch the full demo, with sound:**
 
-https://github.com/user-attachments/assets/c1e6034d-f9de-473b-96a0-b3051a23ad92
+https://github.com/user-attachments/assets/68d9a48c-b181-43ea-9477-eb2e907771bf
 
 ## What it does
 
